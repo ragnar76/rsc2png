@@ -1,0 +1,97 @@
+{
+  "audit_policy": "Every ticket needs an auditor PASS before it can be closed.",
+  "backend": "files",
+  "commands": {
+    "build": "scripts/build.sh",
+    "check": "scripts/check.sh",
+    "lint": "scripts/lint.sh",
+    "test": "python3 -I tests/run_tests.py"
+  },
+  "layout": {
+    "docs": "docs/",
+    "source": "src/",
+    "tests": "tests/"
+  },
+  "optional_roles": [
+    "security",
+    "researcher"
+  ],
+  "owner_decisions": [
+    "Changes of scope (SPEC sections 1 to 3)",
+    "New dependencies other than libpng",
+    "Adopting code from ref/ (LGPL) or legacy/ into the source tree",
+    "Approval of the frozen reference PNGs",
+    "Changes of the licence (GPL-3.0-or-later) or of output formats and file names that users see"
+  ],
+  "project": {
+    "goal": "A GPL-3.0-or-later command-line tool that exports every image and icon of an Atari GEM .rsc file, of any colour depth, to one PNG file each.",
+    "name": "rsc2png"
+  },
+  "roles": {
+    "architect": {
+      "write_allow": [
+        "docs/"
+      ],
+      "write_deny": [
+        "docs/test-plan.md",
+        "docs/legacy-survey.md",
+        "rsrc/",
+        "ref/"
+      ]
+    },
+    "auditor": {
+      "write_allow": [
+        ".incipit/evidence/"
+      ],
+      "write_deny": []
+    },
+    "implementer": {
+      "write_allow": [
+        "."
+      ],
+      "write_deny": [
+        "tests/",
+        "SPEC.md",
+        "scripts/check.sh",
+        "docs/test-plan.md",
+        ".incipit/",
+        "legacy/",
+        "rsrc/",
+        "ref/",
+        "scripts/build.sh",
+        "scripts/lint.sh"
+      ]
+    },
+    "lead": {
+      "write_allow": [],
+      "write_deny": []
+    },
+    "researcher": {
+      "write_allow": [
+        "docs/research/"
+      ],
+      "write_deny": []
+    },
+    "security": {
+      "write_allow": [
+        ".incipit/evidence/"
+      ],
+      "write_deny": []
+    },
+    "tester": {
+      "write_allow": [
+        "tests/",
+        ".incipit/evidence/",
+        "docs/test-plan.md",
+        "scripts/check.sh",
+        "scripts/build.sh",
+        "scripts/lint.sh"
+      ],
+      "write_deny": [
+        "rsrc/",
+        "ref/"
+      ]
+    }
+  },
+  "security_policy": "Every ticket that reads data from an .rsc file or allocates memory based on it needs a security review before it can be closed."
+}

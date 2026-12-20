@@ -1,0 +1,31 @@
+#!/bin/sh
+# One command for all checks. Every stage prints exactly one summary line.
+# Exit code is non-zero if any stage failed or was skipped.
+cd "$(dirname "$0")/.." || exit 1
+LOG=$(mktemp -d)
+bad=0
+
+# stage NAME PREREQ_OK COMMAND...   (PREREQ_OK=1 runs it; 0 gives SKIPPED)
+# Exit code 77 or 2 or 3 means "skipped with a reason" (the reason is the last output line).
+stage() {
+  name=$1; ok=$2; shift 2
+  if [ "$ok" != 1 ]; then
+    printf '%-9s SKIPPED (%s)\n' "$name" "$ok"; bad=1; return 1
+  fi
+  "$@" >"$LOG/$name.out" 2>&1; rc=$?
+  last=$(tail -n 1 "$LOG/$name.out")
+  case $rc in
+    0) printf '%-9s PASS\n' "$name" ;;
+    2|3|77) printf '%-9s SKIPPED (%s)\n' "$name" "$last"; bad=1; return 2 ;;
+    *) printf '%-9s FAIL (%s) -> %s\n' "$name" "$last" "$LOG/$name.out"; bad=1; return 1 ;;
+  esac
+}
+
+stage build 1 scripts/build.sh;          build=$?
+if [ $build -eq 0 ]; then b=1; else b="build did not pass"; fi
+stage lint 1 scripts/lint.sh
+stage selftest 1 python3 -I tests/run_tests.py --selftest
+stage be-env 1 tests/be/selftest.sh
+stage test "$b" python3 -I tests/run_tests.py
+stage realfiles "$b" python3 -I tests/check_real.py
+exit $bad

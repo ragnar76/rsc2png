@@ -1,0 +1,10 @@
+.incipit/tasks/.lock
+.incipit/tasks/.*.tmp
+.claude/settings.local.json
+.DS_Store
+legacy/
+rsrc/
+ref/
+build/
+*.o
+__pycache__/

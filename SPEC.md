@@ -1,0 +1,116 @@
+# Specification
+
+Filled in by the grill session (`/incipit:grill`). Section numbers are stable:
+tickets refer to them as `SPEC.md#<number>`.
+
+## 1. Context and goal
+
+Context: standalone tool for Atari GEM resource files (`.rsc`). Not part of a larger project; no neighbouring projects to work with.
+
+Goal: a tool that exports every image and icon contained in an Atari GEM `.rsc` file, of any colour depth, to PNG: one PNG file per image or icon in the resource. Intended users: the owner and other people (public-use tool). Replaces the old single-file `rsc2png` (see section 10).
+
+## 2. Non-goals
+
+- Rendering dialogs, menus or texts.
+- Writing or modifying `.rsc` files (no PNG-to-RSC direction).
+- A graphical user interface.
+- Input formats other than `.rsc` (for example `.icn`, `.img`).
+
+## 3. Acceptance criteria
+
+Each criterion is checkable by a command, a measurement or an inspection of a
+named artifact. "Check path" says whether a concrete way to run the check in
+this environment is known: `proven` or `unproven`. The toolchain phase tries
+every unproven one.
+
+| Id | Criterion | How it is checked | Check path |
+|---|---|---|---|
+| AC-1 | For every G_ICON, G_CICON and G_IMAGE in an `.rsc` exactly one PNG file is written. | Compare the PNG count with the object count of a test file. | unproven |
+| AC-2 | Mono icons and mono images are exported pixel-exact. | Compare PNGs with reference images fixed beforehand. | unproven |
+| AC-3 | Colour icons with 1 to 8 planes and with 16, 24 and 32 bit are exported pixel-exact. | Compare PNGs with reference images. | unproven |
+| AC-4 | Transparency follows the icon's mask. | Check the alpha channel of the reference PNGs. | unproven |
+| AC-5 | The result is identical on little-endian and big-endian hosts, without a switch. | Build the tool with `m68k-atari-mint-gcc` (libpng from `/usr/m68k-atari-mint`), run it on an emulated Atari ST (Hatari with an EmuTOS image) and compare its PNGs with the Linux run. | proven |
+| AC-6 | A damaged or truncated `.rsc` gives an error message and a non-zero exit code, never a crash or endless loop. | Corrupted test files, run under a timeout and sanitizers. | proven |
+| AC-7 | A missing file or wrong arguments give a message and a non-zero exit code. | Shell invocation. | proven |
+| AC-8 | The tool builds without warnings under `-Wall -Wextra` and offers `--help` and `--version`. | Build command and invocation. | proven |
+
+## 4. Reference and oracle
+
+Test material: `rsrc/` holds 34 real `.rsc` files (about 3.6 MB) in folders `thgfnd`, `thing`, `thgicn`, `thgtxt` and `icons/{small,big,colortos,b&w,STMID}`, in different colour depths and sizes. Five `.inf` files sit next to the icon sets and are not input. No reference images exist.
+
+Documentation folder: `ref/` (about 127 MB, 3862 files, read-only reference): `tos.hyp/tos_hyp.pdf`, `atariprofibuch/` (ATARI Profibuch ST-STE-TT), `gemlib/` (GEM library sources; structures in `gemlib/mt_gem.h.in`), `windom-2.0.1/` (resource loading in `src/rsrc_xload.c`, colour icons in `src/cicon.c`), `mintlib/`, `fdlibm/`. Windom and gemlib are LGPL: reading is fine, copying code into this project carries licence obligations.
+
+Oracle decisions:
+- Authoritative for the format: `ref/tos.hyp/tos_hyp.pdf`, the ATARI Profibuch and the structures in `ref/gemlib/mt_gem.h.in`. Windom is a cross-check only: it is read, not copied.
+- Correctness is checked with (1) synthetic `.rsc` files with known pixels built by the tester, and (2) frozen PNGs of the real `rsrc/` files, which the owner looks at once and approves. No third-party converter is used as oracle.
+
+## 5. Constraints
+
+- Language: C (C99).
+- Platforms: Linux as the main platform; the code must be portable, including big-endian hosts (AC-5).
+- Dependencies: libpng only; nothing else required.
+- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`. The old switches `--noswap`, `--debug` and `--log` are dropped.
+- Licence of this project: GPL-3.0-or-later. LGPL code from `ref/` may be adapted into a GPL-3.0-or-later project only by owner decision (see section 9).
+
+## 6. Repository layout and version control
+
+- `src/`: source code.
+- `tests/`: tests, generators for synthetic `.rsc` files, frozen reference PNGs.
+- `docs/`: documentation.
+- `rsrc/` (test input) and `ref/` (documentation): read-only for all roles.
+- `legacy/`: read-only reference copy of the old `main.c`; not versioned.
+- Not in the repository (`.gitignore`): `legacy/`, `rsrc/`, `ref/`, build output (`build/`, object files, binary), PNGs produced by test runs. Frozen reference PNGs in `tests/` are versioned.
+- Consequence: tests that use `rsrc/` only run where that folder exists; the synthetic tests must run everywhere.
+- Branches and commits: no special rules.
+- The duplicate `main.c` in the project root was deleted (identical copy kept in `legacy/`).
+
+## 7. Toolchain
+
+- Build: `make` with gcc or clang, flags `-std=c99 -Wall -Wextra -Werror`.
+- Lint: cppcheck plus compiler warnings (toolchain phase supplies an alternative if cppcheck is missing).
+- Tests: shell and C test runner in `tests/`, plus runs under AddressSanitizer and UBSan.
+- Check command: `scripts/check.sh` runs build, lint and tests.
+- Big-endian check (AC-5): cross build with `m68k-atari-mint-gcc` 4.6.4 and run in Hatari 2.6.1 with an EmuTOS image (`RSC2PNG_TOS`, default `~/Schreibtisch/emutos-512k-1.4/etos512de.img`). The source must therefore compile with that compiler. Not in the repository: the EmuTOS image and the cross toolchain.
+
+## 8. Team, ticket backend, audit and security policy
+
+- Ticket backend: `files`.
+- Audit policy: every ticket needs an auditor PASS before it can be closed.
+- Roles: lead, architect, implementer, tester, auditor, plus the optional roles security reviewer and researcher.
+- Security reviewer: chosen because the tool reads untrusted binary files whose offsets and sizes come from the file itself. Security policy: every ticket that reads data from an `.rsc` file or allocates memory based on it needs a security review before it can be closed.
+- Researcher: chosen because `ref/` is a reference the team keeps consulting and the extended RSC format has open points (for example CICONBLK offsets).
+
+## 9. Owner decisions
+
+The team always brings these to the owner:
+
+1. Changes of scope (sections 1 to 3).
+2. New dependencies other than libpng.
+3. Adopting code from `ref/` (LGPL) or from `legacy/` into the source tree.
+4. Approval of the frozen reference PNGs.
+5. Changes of the licence (GPL-3.0-or-later) or of output formats and file names that users see.
+
+## 10. Existing work
+
+Only for projects with an imported `legacy/`. One row per component of
+`docs/legacy-survey.md`.
+
+| Component | Path under legacy/ | Decision | Notes |
+|---|---|---|---|
+| Struct definitions | legacy/main.c:13-19 | rewrite | Header layout unverified; BITBLK (G_IMAGE) and variable-size CICONBLK missing. |
+| Byte swap | legacy/main.c:23-24 | rewrite | Must work on big-endian hosts without a `--noswap` switch. |
+| Palette | legacy/main.c:26-30 | rewrite | Colours 16-255 must match the real VDI palette, not a grey ramp. |
+| PNG writer | legacy/main.c:32-45 | adopt | Complete; gets error handling and passes the same checks as new code. |
+| Mono export | legacy/main.c:47-68 | rewrite | Reads unchecked; G_IMAGE not covered. |
+| Colour export | legacy/main.c:70-109 | rewrite | Missing 9-15 and 24/32 planes; row buffer handling faulty. |
+| Main / parser | legacy/main.c:111-207 | rewrite | Offsets unchecked, CICON chain can loop forever, hand-written JSON. |
+
+Findings from the survey that stay valid as reference until the format specification says otherwise: mask bit 1 = opaque; mono data bit 1 = black; output names `icon_<i>_mono.png` and similar. The CICONBLK offset formula (`rss + spec*sizeof(CICONBLK)`) is unconfirmed.
+
+Licence: owner states `legacy/` is their own code; it is not versioned (ignored in git).
+
+## 11. Open points
+
+Points that came up and are not settled. One line each; a line is removed
+when it is settled. Empty, or explicitly deferred by the owner, before the
+spec is approved.

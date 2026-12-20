@@ -1,0 +1,4 @@
+source=/tmp/claude-1000/s/894518432594/scratchpad/rsc2png-src
+imported=2026-12-20T22:32:50Z
+files=1
+excluded=.git .hg .svn node_modules target build dist out .venv venv __pycache__ .gradle .next .cache .DS_Store
