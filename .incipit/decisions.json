@@ -1,0 +1,26 @@
+[
+  {
+    "id": "D-0001",
+    "at": "2026-12-20T23:47:30Z",
+    "kind": "note",
+    "text": "Ticket plan (first attempt T-0001..17 discarded, recreate here): R1 research core format (RSHDR/OBJECT/ICONBLK/BITBLK, bit polarity, free images, files without objects rsrc/thgtxt*), role researcher; R2 research colour icons (CICONBLK/CICON, ext RSC vrsn 4, VDI palette, 16/24/32 bit), role researcher; skeleton+CLI (AC-7, AC-8); tester: generators (G_IMAGE/G_ICON/no-object files; colour icons 1-8 planes + 16/24/32; broken files + cyclic CICON chain AC-6); implementer: PNG writer adopted from legacy/main.c:32-45, byte-safe reader + RSHDR/object validation, mono G_ICON with mask, G_IMAGE, CICON parsing with bounds checks and cycle-safe chain, colour icon export 1-8 planes, 16/24/32 bit; tester: Atari starter AC-5 (tests/be/), real-file runs on rsrc/ (AC-1, AC-6), big-endian run Hatari/EmuTOS, frozen reference PNGs (owner approval). All audit_required; reader/export/CICON tickets also security_required. Open owner questions: (a) exit code for no-object .rsc, (b) export free images?, (c) which CICON depths and file names, (d) 9-15 planes behaviour, (e) approval of reference PNGs."
+  },
+  {
+    "id": "D-0002",
+    "at": "2026-12-20T23:47:47Z",
+    "kind": "note",
+    "text": "BLOCKED: architect could not create research tickets; task_create refuses role 'researcher' (\"invalid role 'researcher' (implementer or tester)\") although config.json lists researcher as optional role (write path docs/research/). No tickets created, nothing committed. Owner must fix tool/config or decide how research tickets are cut. Ticket plan is in D-0001."
+  },
+  {
+    "id": "D-0003",
+    "at": "2026-12-20T23:48:32Z",
+    "kind": "decision",
+    "text": "Owner: Rolle researcher in task_create freigeschaltet, Architekt neu starten (plan order, plan see D-0001)."
+  },
+  {
+    "id": "D-0004",
+    "at": "2026-12-20T23:48:59Z",
+    "kind": "note",
+    "text": "Retry after owner enabled researcher (D-0003) still BLOCKED: task_create server refuses role 'researcher'. Likely the incipit MCP server process predates the change and needs restart. No tickets created. After restart, re-send architect with the same plan order (D-0001; 17 tickets, order as in plan). Existing test harness already in tests/ (run_tests.py, rscgen.py, pngcmp.py, check_real.py, tests/be/) — architect should consider this when cutting tester tickets."
+  }
+]

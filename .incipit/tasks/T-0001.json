@@ -1,0 +1,27 @@
+{
+  "id": "T-0001",
+  "title": "Skeleton and CLI: src/main.c, -o, --help, --version, error handling",
+  "status": "open",
+  "priority": "P1",
+  "role": "implementer",
+  "scope": "In: Makefile, src/ skeleton (C99, libpng only), argument parsing for 'rsc2png [-o OUTPUT_DIR] file.rsc', --help, --version, message and non-zero exit for missing file or wrong arguments, output directory creation. Out: any .rsc parsing or PNG writing (later tickets); the file is opened and read into memory only as far as needed to report a missing file.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "make builds src/ with -std=c99 -Wall -Wextra -Werror without warnings (AC-8) with gcc and clang.",
+    "rsc2png --help and --version print to stdout and exit 0 (AC-8).",
+    "A missing input file, no arguments, an unknown option, -o without value and more than one input file each print a message to stderr and exit non-zero (AC-7), checked by shell invocation.",
+    "With -o DIR the directory (also nested) is created if missing; without -o the current directory is used; failure to create it gives a message and non-zero exit.",
+    "The old switches --noswap, --debug, --log are rejected as unknown options.",
+    "scripts/check.sh and cppcheck-based lint run clean on the skeleton."
+  ],
+  "audit_required": true,
+  "created": "2026-12-20T23:51:47Z",
+  "updated": "2026-12-20T23:51:47Z",
+  "history": [
+    {
+      "at": "2026-12-20T23:51:47Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}
