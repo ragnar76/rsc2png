@@ -1,7 +1,7 @@
 {
   "id": "T-0005",
   "title": "Test generators: broken and hostile .rsc files (AC-6) except CICON chains",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py with a corruption layer on valid generated files (bad header offsets and counts, offsets pointing past the end, overlapping tables, huge nobs/width/height, data pointer beyond end, odd sizes, truncation at every header boundary) and add run_tests.py cases: message on stderr, non-zero exit, no signal exit, timeout 10 s. Out: CICON chain faults (colour-icon generator ticket), product code. Builds on docs/research/core-format.md.",
@@ -15,12 +15,17 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T22:51:37Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T22:51:37Z",
+      "role": "tester",
+      "action": "status:in_progress"
     }
   ]
 }

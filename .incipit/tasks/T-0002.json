@@ -1,7 +1,7 @@
 {
   "id": "T-0002",
   "title": "Test generators: mono G_ICON, G_IMAGE, free image and object-less .rsc files with expected-result cases",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py (no third-party code) with generators for G_ICON, G_IMAGE (BITBLK), a free image (rsh_frimg, not referenced by an object), a file with zero objects, and several objects in one file; add cases with known pixel grids and PNG counts to tests/run_tests.py. Out: colour icons (separate ticket), broken files, product code. Builds on docs/research/core-format.md (to be written by the researcher before this ticket starts).",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:52:01Z",
+  "updated": "2026-12-21T22:53:40Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -27,6 +27,11 @@
       "role": "architect",
       "action": "comment",
       "detail": "Owner decision (spec proposal P-0004, after it is applied): mono pixels are RGBA black/white, bit 1 = black (0,0,0), bit 0 = white, mask 0 = alpha 0, G_IMAGE alpha 255; ib_char/bi_color are ignored. Grids and pngcmp expectations must use this; data bits outside the mask are transparent (owner still to confirm, SPEC 11). Ticket text unchanged."
+    },
+    {
+      "at": "2026-12-21T22:53:40Z",
+      "role": "tester",
+      "action": "status:in_progress"
     }
   ]
 }

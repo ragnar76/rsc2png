@@ -19,6 +19,7 @@ sys.path.insert(0, HERE)
 import count_objects  # noqa: E402
 import pngcmp  # noqa: E402
 import rscgen  # noqa: E402
+import test_objects  # noqa: E402
 
 BINARIES = [os.path.join(ROOT, "build", n) for n in ("rsc2png", "rsc2png-san")]
 FAILED = []
@@ -118,6 +119,7 @@ def product_tests(binary):
 def main():
     if "--selftest" in sys.argv:
         selftest()
+        test_objects.selftest(check)
     else:
         present = [b for b in BINARIES if os.path.exists(b)]
         if not present:
@@ -125,6 +127,7 @@ def main():
             return 77
         for b in present:
             product_tests(b)
+            test_objects.product_tests(b, check)
     print("%d failed" % len(FAILED) if FAILED else "all passed")
     return 1 if FAILED else 0
 

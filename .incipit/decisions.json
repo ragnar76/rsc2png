@@ -126,5 +126,18 @@
     "at": "2026-12-21T22:51:34Z",
     "kind": "decision",
     "text": "Owner: mono icons and mono images are exported in black/white (data bit 1 = black, mask bit 1 = opaque), not in the foreground colour from ib_char/bi_color. Start T-0002 and T-0005 now."
+  },
+  {
+    "id": "D-0022",
+    "at": "2026-12-21T22:52:13Z",
+    "kind": "note",
+    "text": "Spec proposal P-0004 filed (mono black/white RGBA rules; AC-2 reworded; SPEC s11 open point: data bits set where mask=0 are transparent (recommended) vs shown). Owner applies: ~/.incipit/bin/incipit spec apply P-0004. T-0006/T-0007 amended (security list, symlink policy, RSC2PNG_LIST removal; do not code against rule until P-0004 applied), T-0008 amended (reader stage in check.sh), commit 32e1544. Check G_IMAGE pixel width: bi_wb*8 vs docs/research/core-format.md. T-0002/T-0005 testers running in parallel."
+  },
+  {
+    "id": "D-0023",
+    "at": "2026-12-21T22:52:30Z",
+    "kind": "question",
+    "text": "Owner: Spec proposal P-0004 (mono pixels: ib_char/bi_color ignored, data1+mask1 = black, data0+mask1 = white, mask0 = alpha 0; G_IMAGE black/white alpha 255; MSB first; width/height 0 or data/mask out of file -> message, non-zero exit). Open: data bits set while mask is 0 -> transparent (architect and lead recommend) or visible (EmuTOS draws them)? Apply with `~/.incipit/bin/incipit spec apply P-0004`, then owner commits SPEC.md. T-0006 and T-0007 must not start before. Note: session rsc2png-tickets filed P-0004 and edited T-0002/6/7/8 (32e1544) on its own initiative while the lead had asked for the mono colour decision from the owner; it also has T-0002/T-0005 running with the tester. Lead did not give those orders.",
+    "ref": "P-0004"
   }
 ]
