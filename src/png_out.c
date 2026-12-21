@@ -1,0 +1,109 @@
+/*
+ * png_out.c - PNG writer (RGBA, 8 bit) with checked error handling, and the
+ * output-name builder. License: GPL-3.0-or-later.
+ */
+#define _POSIX_C_SOURCE 200809L
+
+#include <errno.h>
+#include <png.h>
+#include <setjmp.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+
+#include "png_out.h"
+
+static void png_err(png_structp png, png_const_charp msg)
+{
+    (void)msg;
+    longjmp(png_jmpbuf(png), 1);
+}
+
+static void png_warn(png_structp png, png_const_charp msg)
+{
+    (void)png;
+    (void)msg;
+}
+
+static void draw(png_structp png, png_infop info, FILE *fp, png_bytep *rows, unsigned w,
+                 unsigned h, const unsigned char *rgba)
+{
+    unsigned y;
+
+    for (y = 0; y < h; y++)
+        rows[y] = (png_bytep)(rgba + (size_t)y * w * 4u);
+    png_init_io(png, fp);
+    png_set_IHDR(png, info, w, h, 8, PNG_COLOR_TYPE_RGBA, PNG_INTERLACE_NONE,
+                 PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
+    png_write_info(png, info);
+    png_write_image(png, rows);
+    png_write_end(png, NULL);
+}
+
+/* Encode into an open stream. Returns NULL on success, else a reason. */
+static const char *encode(FILE *fp, const unsigned char *rgba, unsigned w, unsigned h)
+{
+    png_structp png;
+    png_infop info = NULL;
+    png_bytep *volatile rows;
+    const char *volatile why = NULL;
+
+    png = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, png_err, png_warn);
+    if (png != NULL)
+        info = png_create_info_struct(png);
+    rows = malloc((size_t)h * sizeof *rows);
+    if (png == NULL || info == NULL || rows == NULL)
+        why = "out of memory or libpng setup failed";
+    else if (setjmp(png_jmpbuf(png)) != 0)
+        why = "libpng reported an error while writing";
+    else
+        draw(png, info, fp, rows, w, h, rgba);
+    png_destroy_write_struct(&png, &info);
+    free(rows);
+    return why;
+}
+
+static int valid_image(const char *path, const unsigned char *rgba, unsigned w, unsigned h)
+{
+    if (path == NULL || rgba == NULL)
+        return 0;
+    return w > 0 && h > 0 && w <= 0x7FFFFFu && h <= 0x7FFFFFu;
+}
+
+/* Remove a partial output file. Never removes a device or other special
+ * file such as /dev/full. */
+static void drop_partial(const char *path)
+{
+    struct stat st;
+
+    if (stat(path, &st) == 0 && S_ISREG(st.st_mode))
+        (void)remove(path);
+}
+
+int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsigned h)
+{
+    FILE *fp;
+    const char *why;
+
+    if (!valid_image(path, rgba, w, h)) {
+        fprintf(stderr, "rsc2png: cannot write '%s': invalid image\n", path ? path : "(null)");
+        return -1;
+    }
+    fp = fopen(path, "wb");
+    if (fp == NULL) {
+        fprintf(stderr, "rsc2png: cannot create '%s': %s\n", path, strerror(errno));
+        return -1;
+    }
+    errno = 0;
+    why = encode(fp, rgba, w, h);
+    if (why == NULL && fflush(fp) != 0)
+        why = strerror(errno != 0 ? errno : EIO);
+    if (fclose(fp) != 0 && why == NULL)
+        why = strerror(errno != 0 ? errno : EIO);
+    if (why == NULL)
+        return 0;
+    fprintf(stderr, "rsc2png: cannot write '%s': %s\n", path, why);
+    drop_partial(path);
+    return -1;
+}

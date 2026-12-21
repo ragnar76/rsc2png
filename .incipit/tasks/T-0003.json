@@ -1,7 +1,7 @@
 {
   "id": "T-0003",
   "title": "PNG writer with error handling and output naming",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/png_out.c/.h adopting the PNG writer of legacy/main.c:32-45 (own code of the owner, SPEC.md#10 'adopt'), extended with checked libpng setup, setjmp error handling, fclose/ remove of partial files on failure, RGBA 8-bit output from a caller-supplied pixel buffer; function building the name <rsc-name>_<index>_<type>.png (rsc-name = input file name without directory and extension). Out: any .rsc parsing. Builds on T-0001.",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T22:41:43Z",
   "amendments": [
     {
       "n": 1,
@@ -41,6 +41,11 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 clarification, A2 criterion"
+    },
+    {
+      "at": "2026-12-21T22:41:43Z",
+      "role": "implementer",
+      "action": "status:in_progress"
     }
   ]
 }

@@ -152,7 +152,7 @@ static int list_objects(struct rsc *r, const char *path)
             unsigned long unit = (type == RSC_G_ICON) ? RSC_ICONBLK_SIZE : RSC_BITBLK_SIZE;
 
             if (!range_ok(r->size, spec, 1, unit)) {
-                sprintf(field, "ob_spec of object %lu", (unsigned long)i);
+                snprintf(field, sizeof field, "ob_spec of object %lu", (unsigned long)i);
                 return fail(path, "structure lies outside the file", field);
             }
         }

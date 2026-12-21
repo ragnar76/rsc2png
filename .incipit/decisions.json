@@ -95,5 +95,11 @@
     "at": "2026-12-21T00:25:15Z",
     "kind": "note",
     "text": "Research colour-icons done (docs/research/colour-icons.md, f9b4519). Confirmed: ob_spec of G_CICON = table index; extension array at rsh_rssize (vrsn 4); chain is sequential by count, next_res only a marker (no cycles possible from offsets); CICON 22 bytes; ICONBLK 34 bytes in real file (tos.hyp 36 contradicts, SPEC names tos.hyp first). OPEN for owner: (1) 8-plane palette: sources do not settle pen mapping/pens 16-255; SPEC s10 demands real VDI palette -> owner chooses reference or compares against known picture; (2) 16/24/32 bit colour icons: no source describes them in a file, no loader reads >8 planes; AC-3 requires them; owner believes max 8 planes -> AC-3/T-0012 may need to be reduced or dropped; (3) mono fg colour from ib_char/bi_color vs fixed black/white (SPEC silent; recommend black/white). Plus the polarity unconfirmed on real file."
+  },
+  {
+    "id": "D-0017",
+    "at": "2026-12-21T00:54:18Z",
+    "kind": "note",
+    "text": "T-0001 and T-0004 closed (receipts 3a73951, b8f2203). Follow-ups to hand to architect: (1) amend T-0008 to wire tests/test_reader.py into scripts/check.sh and docs/test-plan.md; (2) pass security notes from .incipit/evidence/T-0004-security.md to T-0006, T-0007, T-0010, T-0011, T-0013 (ICONBLK 34 vs 36 record length, range checks of ib_pdata/ib_pmask/bi_pdata, width/height 0, cap w*h*4, CICON table bound/plane count, symlink policy for output files); use snprintf at rsc.c:155; RSC2PNG_LIST hook to be documented as test hook and removed/hidden when export is built. Still open for owner: 8-plane palette reference; drop 16/24/32 bit (AC-3, T-0012)?; mono colours black/white vs ib_char/bi_color."
   }
 ]
