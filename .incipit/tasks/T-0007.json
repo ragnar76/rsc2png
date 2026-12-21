@@ -1,7 +1,7 @@
 {
   "id": "T-0007",
   "title": "G_IMAGE export (objects referencing BITBLK)",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decode BITBLK images (width in bytes, height, foreground colour) to PNG <rsc>_<index>_image.png, one per G_IMAGE object. Out: free images (rsh_frimg; follow-up ticket after SPEC proposal P-0001 is applied), icons, colour icons. Builds on docs/research/core-format.md and T-0003, T-0004.",
@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:23:52Z",
+  "updated": "2026-12-21T23:31:20Z",
   "amendments": [
     {
       "n": 1,
@@ -146,6 +146,22 @@
       "at": "2026-12-21T23:23:52Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-21T23:30:38Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All criteria pass; criterion 4 (check.sh clean) judged on the handover basis: remaining failures are T-0013, T-0011, T-0015.",
+      "evidence": ".incipit/evidence/T-0007-test.md",
+      "sha256": "e9c95761d9e0aeab1ec1eb4b8e8e3d718700770352551e003b692d4ff20e1743"
+    },
+    {
+      "at": "2026-12-21T23:31:20Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "PASS with notes: check.sh not green (T-0011/13/15); cicon-only exit 0 is T-0011; odd bi_wb spec gap for owner",
+      "evidence": ".incipit/evidence/T-0007-audit.md",
+      "sha256": "4ebf3155caefe8a7c886911316ff0cb1d7e6e0fea918506038eaebd0b36f0c02"
     }
   ]
 }
