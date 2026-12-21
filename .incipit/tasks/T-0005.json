@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:01:31Z",
+  "updated": "2026-12-21T23:01:48Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -47,6 +47,14 @@
       "detail": "Committed state equals verified state; checks can fail; 10 cases pending on G_IMAGE export",
       "evidence": ".incipit/evidence/T-0005-audit.md",
       "sha256": "b35ac17999a5408387cd841cc9d1919a518369358562ca690946fa44f2662155"
+    },
+    {
+      "at": "2026-12-21T23:01:48Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Test tool can fail; pending cannot make check.sh green; separate files deviate from ticket wording but acceptable",
+      "evidence": ".incipit/evidence/T-0005-audit.md",
+      "sha256": "c8746e6673caef3ad9540804c4bc30c0953e76b91ca23d2d3d90fab93591b679"
     }
   ]
 }
