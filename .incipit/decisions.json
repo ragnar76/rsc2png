@@ -233,5 +233,11 @@
     "at": "2026-12-21T23:32:33Z",
     "kind": "note",
     "text": "T-0007 CLOSED (receipt db082f3), tree clean. Closed so far: T-0001..T-0007. Open owner decisions: (1) odd bi_wb: SPEC only says even row width; product accepts it, tester treats case bitblk-wb-odd-3 as 'safe' (recommend accept while data in file; architect to include in a proposal); (2) 8-plane palette reference; (3) drop 16/24/32 bit colour icons (AC-3, T-0012)?; (4) optional hardening ticket: refuse output targets with st_nlink>1, document symlinked -o dirs (low, T-0006/T-0007 reviews). Open findings for T-0011: G_CICON-only file currently exits 0 with 0 PNG (violates P-0006). Next tickets: T-0009 (tester, colour icon generators), T-0010 (CICON parsing), then T-0011, T-0012, T-0013 etc."
+  },
+  {
+    "id": "D-0039",
+    "at": "2026-12-21T23:41:51Z",
+    "kind": "note",
+    "text": "T-0013: tester PASS (0087d96), audit PASS (2cd918c), security review started. Auditor findings for owner/architect: (1) png_out.c:99 uses lstat: m68k-atari-mint-gcc build fails (implicit declaration) although SPEC line 77 requires it to compile; no check.sh stage cross-compiles the product (tests/be/selftest.sh only builds endian_probe.c): recommend implementer ticket (portable symlink handling in png_out.c) + tester ticket (cross-compile stage in check.sh, skip with explicit message if toolchain absent); (2) spec proposal candidates: k = table position with gaps for skipped entries; duplicates (several pointers to same BITBLK or to a BITBLK used by a G_IMAGE) exported once, object PNG counts as first; FREEIMAGE_MAX 4096 (or drop); pointer outside file / damaged BITBLK is object-level; (3) test gap: crafted valid-looking BITBLK inside the header to kill the off<36 mutant."
   }
 ]

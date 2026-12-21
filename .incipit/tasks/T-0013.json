@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T23:41:31Z",
+  "updated": "2026-12-21T23:42:28Z",
   "amendments": [
     {
       "n": 1,
@@ -63,6 +63,14 @@
       "detail": "PASS; notes: m68k lstat in png_out.c to architect, 4 spec gaps, header-pointer mutant test gap",
       "evidence": ".incipit/evidence/T-0013-audit.md",
       "sha256": "c925fad89944f38c3f5d0dac22846a8b437874e134fc25fe5d407ea8dcb6c3fb"
+    },
+    {
+      "at": "2026-12-21T23:42:28Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No memory-safety defect; low DoS findings (no global output limit) suggest spec follow-up",
+      "evidence": ".incipit/evidence/T-0013-security.md",
+      "sha256": "cbdb6ff482677945fc3fd0e276c8f1d3405807699859e8e120091e151e36fb95"
     }
   ]
 }
