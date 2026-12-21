@@ -11,6 +11,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include "freeimage.h"
 #include "icon.h"
 #include "image.h"
 #include "rsc.h"
@@ -237,7 +238,7 @@ static int run_export(const struct options *opt)
 
     if (rsc_open(opt->input, &r) != 0)
         return 1;
-    if (r.nitems == 0) {
+    if (r.nitems == 0 && r.nimages == 0) {
         fprintf(stderr, "rsc2png: '%s': no exportable images or icons found\n", opt->input);
         rsc_close(&r);
         return 1;
@@ -245,7 +246,7 @@ static int run_export(const struct options *opt)
     if (opt->list_only)
         list_objects(&r);
     else
-        rc = export_all(&r, opt);
+        rc = export_all(&r, opt) | freeimage_export_all(&r, opt->input, opt->outdir);
     rsc_close(&r);
     return rc;
 }

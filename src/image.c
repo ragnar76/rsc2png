@@ -20,31 +20,39 @@ struct image {
     const unsigned char *data;
 };
 
-static int bad(unsigned index, const char *what)
+/* Where the BITBLK comes from, for messages and the output name. */
+struct source {
+    const char *label; /* "image object" or "free image" */
+    const char *type;  /* name type: "image" or "freeimage" */
+    unsigned index;
+    unsigned long spec; /* file offset of the BITBLK */
+};
+
+static int bad(const struct source *s, const char *what)
 {
-    fprintf(stderr, "rsc2png: image object %u: %s\n", index, what);
+    fprintf(stderr, "rsc2png: %s %u: %s\n", s->label, s->index, what);
     return -1;
 }
 
-static int image_locate(const struct rsc *r, const struct rsc_item *it, struct image *im)
+static int image_locate(const struct rsc *r, const struct source *it, struct image *im)
 {
     const unsigned char *b;
     unsigned long pdata, wb;
 
     if (!rsc_range_ok(r->size, it->spec, 1, RSC_BITBLK_SIZE))
-        return bad(it->index, "BITBLK lies outside the file");
+        return bad(it, "BITBLK lies outside the file");
     b = r->data + it->spec;
     pdata = rsc_be32(b + BB_PDATA);
     wb = rsc_be16(b + BB_WB);
     im->h = rsc_be16(b + BB_HL);
     if (wb == 0 || im->h == 0)
-        return bad(it->index, "width or height is 0");
+        return bad(it, "width or height is 0");
     if (wb * 8ul > IMAGE_MAX_SIDE || im->h > IMAGE_MAX_SIDE)
-        return bad(it->index, "width or height exceeds the limit of 2048 pixels");
+        return bad(it, "width or height exceeds the limit of 2048 pixels");
     im->w = (unsigned)(wb * 8ul);
     im->stride = wb;
     if (!rsc_range_ok(r->size, pdata, im->stride * im->h, 1)) /* at most 256 * 2048 */
-        return bad(it->index, "image data lies outside the file");
+        return bad(it, "image data lies outside the file");
     im->data = r->data + pdata;
     return 0;
 }
@@ -66,8 +74,8 @@ static void image_decode(const struct image *im, unsigned char *rgba)
     }
 }
 
-int image_export(const struct rsc *r, const struct rsc_item *it, const char *rsc_path,
-                 const char *outdir)
+static int export_source(const struct rsc *r, const struct source *src, const char *rsc_path,
+                         const char *outdir)
 {
     struct image im;
     char name[512];
@@ -75,17 +83,41 @@ int image_export(const struct rsc *r, const struct rsc_item *it, const char *rsc
     unsigned char *rgba;
     int rc;
 
-    if (image_locate(r, it, &im) != 0)
+    if (image_locate(r, src, &im) != 0)
         return -1;
-    if (png_out_name(name, sizeof name, rsc_path, it->index, "image") != 0 ||
+    if (png_out_name(name, sizeof name, rsc_path, src->index, src->type) != 0 ||
         png_out_join(path, sizeof path, outdir, name) != 0)
         return -1;
     /* w, h <= 2048 (checked), so w * h * 4 <= 16 MiB cannot overflow */
     rgba = malloc((size_t)im.w * im.h * 4u);
     if (rgba == NULL)
-        return bad(it->index, "out of memory");
+        return bad(src, "out of memory");
     image_decode(&im, rgba);
     rc = png_out_write(path, rgba, im.w, im.h);
     free(rgba);
     return rc;
+}
+
+int image_export(const struct rsc *r, const struct rsc_item *it, const char *rsc_path,
+                 const char *outdir)
+{
+    struct source src;
+
+    src.label = "image object";
+    src.type = "image";
+    src.index = it->index;
+    src.spec = it->spec;
+    return export_source(r, &src, rsc_path, outdir);
+}
+
+int image_export_free(const struct rsc *r, unsigned k, unsigned long bitblk, const char *rsc_path,
+                      const char *outdir)
+{
+    struct source src;
+
+    src.label = "free image";
+    src.type = "freeimage";
+    src.index = k;
+    src.spec = bitblk;
+    return export_source(r, &src, rsc_path, outdir);
 }

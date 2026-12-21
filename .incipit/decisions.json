@@ -227,5 +227,11 @@
     "kind": "answer",
     "text": "Answered by owner (recorded as D-0035 in the other session): partial export allowed; 2048 px per side cap via spec proposal. Resulting proposal P-0006 awaits owner apply (`~/.incipit/bin/incipit spec apply P-0006`) and an owner commit of SPEC.md. Lead notes for the owner to check on apply: the architect-filled gap that an unusable CICON chain entry skips only that entry if the chain can be followed safely, otherwise the whole G_CICON, was not part of the owner's decision. T-0007 verification starts only after P-0006 is applied.",
     "ref": "D-0034"
+  },
+  {
+    "id": "D-0038",
+    "at": "2026-12-21T23:32:33Z",
+    "kind": "note",
+    "text": "T-0007 CLOSED (receipt db082f3), tree clean. Closed so far: T-0001..T-0007. Open owner decisions: (1) odd bi_wb: SPEC only says even row width; product accepts it, tester treats case bitblk-wb-odd-3 as 'safe' (recommend accept while data in file; architect to include in a proposal); (2) 8-plane palette reference; (3) drop 16/24/32 bit colour icons (AC-3, T-0012)?; (4) optional hardening ticket: refuse output targets with st_nlink>1, document symlinked -o dirs (low, T-0006/T-0007 reviews). Open findings for T-0011: G_CICON-only file currently exits 0 with 0 PNG (violates P-0006). Next tickets: T-0009 (tester, colour icon generators), T-0010 (CICON parsing), then T-0011, T-0012, T-0013 etc."
   }
 ]

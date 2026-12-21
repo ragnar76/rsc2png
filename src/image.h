@@ -16,4 +16,9 @@
 int image_export(const struct rsc *r, const struct rsc_item *it, const char *rsc_path,
                  const char *outdir);
 
+/* Same for the BITBLK at file offset `bitblk` of free image number k:
+ * writes "<rsc-name>_<k>_freeimage.png". Used by freeimage.c only. */
+int image_export_free(const struct rsc *r, unsigned k, unsigned long bitblk, const char *rsc_path,
+                      const char *outdir);
+
 #endif
