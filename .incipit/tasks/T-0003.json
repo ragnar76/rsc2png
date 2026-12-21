@@ -1,7 +1,7 @@
 {
   "id": "T-0003",
   "title": "PNG writer with error handling and output naming",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/png_out.c/.h adopting the PNG writer of legacy/main.c:32-45 (own code of the owner, SPEC.md#10 'adopt'), extended with checked libpng setup, setjmp error handling, fclose/ remove of partial files on failure, RGBA 8-bit output from a caller-supplied pixel buffer; function building the name <rsc-name>_<index>_<type>.png (rsc-name = input file name without directory and extension). Out: any .rsc parsing. Builds on T-0001.",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:48:48Z",
+  "updated": "2026-12-21T22:49:08Z",
   "amendments": [
     {
       "n": 1,
@@ -30,6 +30,18 @@
       "text": "Name builder test covers all five type families: icon, image, cicon_<N>bit (N=1..8,16,24,32), cicon_<N>bit_sel, freeimage, with the exact file names listed in the clarification."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-21T22:49:08Z",
+    "commit": "7b52b35b546b93b270f6a8602b88226464dac042",
+    "tree_clean": "yes",
+    "ticket_sha256": "97a6119184e0286df046a1a9066b6ed193833758a63859d1b90a77efd27c21ad",
+    "verdict_at": "2026-12-21T22:48:13Z",
+    "verdict_evidence": ".incipit/evidence/T-0003-test.md",
+    "verdict_sha256": "7ff49051e16825c8e47b68773e398d192cdd545c9fb90b05605c10651d3ff220",
+    "audit_at": "2026-12-21T22:48:48Z",
+    "audit_evidence": ".incipit/evidence/T-0003-audit.md",
+    "audit_sha256": "6bf600e000d9ffab040791ebfb3999bb43ed8c66f3987db77470e9e96fa43b75"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -67,6 +79,11 @@
       "detail": "Conforms to SPEC 10; outname.c deviation acceptable",
       "evidence": ".incipit/evidence/T-0003-audit.md",
       "sha256": "6bf600e000d9ffab040791ebfb3999bb43ed8c66f3987db77470e9e96fa43b75"
+    },
+    {
+      "at": "2026-12-21T22:49:08Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
