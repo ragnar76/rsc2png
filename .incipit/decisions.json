@@ -77,5 +77,11 @@
     "at": "2026-12-21T00:14:39Z",
     "kind": "decision",
     "text": "Owner applied P-0003 (selected colour icon image exported as _sel; entries without selected image: no extra file, no error). SPEC.md changes by P-0002/P-0003 still need an owner commit. Next: architect round 2 tickets."
+  },
+  {
+    "id": "D-0014",
+    "at": "2026-12-21T00:15:43Z",
+    "kind": "note",
+    "text": "Round 2 done: T-0011..T-0019 created, T-0003 amended (commit 29feff5). Security on T-0011,12,13 (plus 0004,0006,0007,0010). Pending: research docs docs/research/core-format.md and colour-icons.md (researchers running); T-0016 needs owner approval reference for frozen PNGs (owner approved generally, see D-0007); the 'do not start before P-0002/P-0003' warnings in T-0009/T-0010 are obsolete (both applied). SPEC.md uncommitted (owner)."
   }
 ]

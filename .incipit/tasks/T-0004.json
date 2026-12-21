@@ -18,12 +18,18 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:20:11Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T00:20:11Z",
+      "role": "researcher",
+      "action": "comment",
+      "detail": "Research note: docs/research/core-format.md (RSHDR, OBJECT, ICONBLK, BITBLK, polarity, free images, thgtxt object-less files; open: ICONBLK 34 vs 36, real-file pixel polarity, Profibuch not read)"
     }
   ]
 }
