@@ -1,7 +1,7 @@
 {
   "id": "T-0007",
   "title": "G_IMAGE export (objects referencing BITBLK)",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decode BITBLK images (width in bytes, height, foreground colour) to PNG <rsc>_<index>_image.png, one per G_IMAGE object. Out: free images (rsh_frimg; follow-up ticket after SPEC proposal P-0001 is applied), icons, colour icons. Builds on docs/research/core-format.md and T-0003, T-0004.",
@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:32:05Z",
+  "updated": "2026-12-21T23:32:22Z",
   "amendments": [
     {
       "n": 1,
@@ -78,6 +78,21 @@
       "text": "Partial export (P-0006, after it is applied): for a file with one defective object and one valid object (icon + image base file with a zero-size or out-of-range G_IMAGE, and the reverse with a defective G_ICON), the product prints a message naming the object, exits non-zero (1..127), writes no PNG for the defective object and writes the valid object's PNG, pixel-exact; test_broken.py and test_icon_more.py implement the rules A9 (a)-(f) and PASS on the release and the sanitizer binary; a G_IMAGE or G_ICON with width or height above 2048 is rejected as an object-level defect and one with 2048 x 2048 is exported (RGBA 16 MiB) without error."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-21T23:32:22Z",
+    "commit": "037012654bb8a9f5f271d63e9e749f4aa483d147",
+    "tree_clean": "yes",
+    "ticket_sha256": "33f6c7af4514a90b51695d09af734dc65d870ce44ba9023dd21e6f553de63d27",
+    "verdict_at": "2026-12-21T23:30:38Z",
+    "verdict_evidence": ".incipit/evidence/T-0007-test.md",
+    "verdict_sha256": "e9c95761d9e0aeab1ec1eb4b8e8e3d718700770352551e003b692d4ff20e1743",
+    "audit_at": "2026-12-21T23:31:20Z",
+    "audit_evidence": ".incipit/evidence/T-0007-audit.md",
+    "audit_sha256": "4ebf3155caefe8a7c886911316ff0cb1d7e6e0fea918506038eaebd0b36f0c02",
+    "security_at": "2026-12-21T23:32:05Z",
+    "security_evidence": ".incipit/evidence/T-0007-security.md",
+    "security_sha256": "c506cc0a3d0cd2700bb0ce601fed9196b92b8a9b1c93a6bf0cecb4aa9c431bac"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -170,6 +185,11 @@
       "detail": "No high/medium; low notes: hard-link write-through, symlinked dir components",
       "evidence": ".incipit/evidence/T-0007-security.md",
       "sha256": "c506cc0a3d0cd2700bb0ce601fed9196b92b8a9b1c93a6bf0cecb4aa9c431bac"
+    },
+    {
+      "at": "2026-12-21T23:32:22Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
