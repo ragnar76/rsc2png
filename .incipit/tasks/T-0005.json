@@ -1,7 +1,7 @@
 {
   "id": "T-0005",
   "title": "Test generators: broken and hostile .rsc files (AC-6) except CICON chains",
-  "status": "in_progress",
+  "status": "accepted",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py with a corruption layer on valid generated files (bad header offsets and counts, offsets pointing past the end, overlapping tables, huge nobs/width/height, data pointer beyond end, odd sizes, truncation at every header boundary) and add run_tests.py cases: message on stderr, non-zero exit, no signal exit, timeout 10 s. Out: CICON chain faults (colour-icon generator ticket), product code. Builds on docs/research/core-format.md.",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:51:37Z",
+  "updated": "2026-12-21T23:01:31Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -26,6 +26,27 @@
       "at": "2026-12-21T22:51:37Z",
       "role": "tester",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T23:00:56Z",
+      "role": "tester",
+      "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-21T23:00:57Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "Tool proven by stubs; 10 cases PENDING vs product (G_IMAGE export missing), audit required",
+      "evidence": ".incipit/evidence/T-0005-test.md",
+      "sha256": "44e4063f0870112811b35c94c9b09ebada7767a17faf2e5ee10c78254760f510"
+    },
+    {
+      "at": "2026-12-21T23:01:31Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Committed state equals verified state; checks can fail; 10 cases pending on G_IMAGE export",
+      "evidence": ".incipit/evidence/T-0005-audit.md",
+      "sha256": "b35ac17999a5408387cd841cc9d1919a518369358562ca690946fa44f2662155"
     }
   ]
 }

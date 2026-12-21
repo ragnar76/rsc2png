@@ -151,5 +151,11 @@
     "at": "2026-12-21T22:55:49Z",
     "kind": "note",
     "text": "T-0002 closed (9283106). Proposal P-0005 filed: G_IMAGE PNG size = bi_wb*8 x bi_hl (ob_width/height, bi_x/bi_y ignored); G_ICON size = ib_wicon x ib_hicon, rows ((w+15)/16)*2 bytes. Owner applies P-0004 first, then ~/.incipit/bin/incipit spec apply P-0005, then commits SPEC.md. T-0006/T-0007 amended (6bc1c30), must not start before P-0004 and P-0005 are applied. T-0005 tester still in progress."
+  },
+  {
+    "id": "D-0026",
+    "at": "2026-12-21T23:01:31Z",
+    "kind": "note",
+    "text": "Duplicate workers: at the same time the lead (this session) and session rsc2png-tickets (local_07e77d03) each started a tester for T-0006 (verify) and an auditor for T-0005. Lead cannot stop workers. Ticket states at that moment: T-0005 accepted (tester PASS, audit pending), T-0006 implemented. Check afterwards for overwritten evidence and double verdicts. Owner to decide that only one session steers tickets (lead recommended); rsc2png-tickets should receive no orders. P-0004 and P-0005 now applied in SPEC.md (uncommitted). Next after T-0006 verify: auditor, then security (security_required), then tester close; T-0005: tester close after audit."
   }
 ]
