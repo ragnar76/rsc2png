@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:02:34Z",
+  "updated": "2026-12-21T23:02:38Z",
   "amendments": [
     {
       "n": 1,
@@ -58,6 +58,12 @@
       "at": "2026-12-21T23:02:34Z",
       "kind": "criterion",
       "text": "The tester of T-0007 judges, case by case, whether each of the 9 bitblk broken cases (for example bitblk-wb-0) really has to be rejected under SPEC.md section 5 and AC-6, and records the classification (must reject / must not reject, with the spec passage) in the T-0007 test evidence. This is the tester's classification; the auditor only noted it in T-0005. If the tester finds a case misclassified, the tester corrects the case in tests/ and reports it, without changing the product rule; a spec gap is reported to the owner, not decided by the tester or implementer."
+    },
+    {
+      "n": 8,
+      "at": "2026-12-21T23:02:38Z",
+      "kind": "criterion",
+      "text": "The 10 cases that tests/test_broken.py reports as PENDING after T-0005 (the control case and the 9 bitblk cases, see .incipit/evidence/T-0005-test.md and T-0005-audit.md) report PASS against the product when scripts/check.sh runs; none stays PENDING. A product that prints 'not exported yet' for G_IMAGE does not satisfy this. The existing G_IMAGE size rule (PNG width bi_wb*8, height bi_hl, P-0005) and the security criteria stay unchanged."
     }
   ],
   "history": [
@@ -89,6 +95,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A6 clarification, A7 criterion"
+    },
+    {
+      "at": "2026-12-21T23:02:38Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A8 criterion"
     }
   ]
 }
