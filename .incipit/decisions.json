@@ -89,5 +89,11 @@
     "at": "2026-12-21T00:20:30Z",
     "kind": "note",
     "text": "Research core-format done (docs/research/core-format.md, commit 8b78aa4). Key findings: RSHDR order puts nstring before nimages (legacy/main.c:14 swaps them: bug); ICONBLK 34 bytes (tos.hyp says 36, unresolved); polarity mask1=opaque, data1=foreground colour (from ib_char/bi_color), unconfirmed on real file; free image table = rsh_frimg offsets to BITBLK; all real files have nimages=0; thgtxt* have nobs=0, count 0 with shared offsets must be accepted; CICONBLK per EmuTOS (extension array at rsh_rssize, index 1 = colour icon table), legacy formula rss+spec*sizeof ruled out; colour planes contiguous vs legacy line-interleaved: unchecked. Open: owner decision whether to use ib_char/bi_color colours instead of fixed black/white (SPEC check needed); real-file pixel polarity not measured. Colour-icon research still running."
+  },
+  {
+    "id": "D-0016",
+    "at": "2026-12-21T00:25:15Z",
+    "kind": "note",
+    "text": "Research colour-icons done (docs/research/colour-icons.md, f9b4519). Confirmed: ob_spec of G_CICON = table index; extension array at rsh_rssize (vrsn 4); chain is sequential by count, next_res only a marker (no cycles possible from offsets); CICON 22 bytes; ICONBLK 34 bytes in real file (tos.hyp 36 contradicts, SPEC names tos.hyp first). OPEN for owner: (1) 8-plane palette: sources do not settle pen mapping/pens 16-255; SPEC s10 demands real VDI palette -> owner chooses reference or compares against known picture; (2) 16/24/32 bit colour icons: no source describes them in a file, no loader reads >8 planes; AC-3 requires them; owner believes max 8 planes -> AC-3/T-0012 may need to be reduced or dropped; (3) mono fg colour from ib_char/bi_color vs fixed black/white (SPEC silent; recommend black/white). Plus the polarity unconfirmed on real file."
   }
 ]
