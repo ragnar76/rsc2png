@@ -15,12 +15,26 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:09:26Z",
-  "updated": "2026-12-21T23:09:26Z",
+  "updated": "2026-12-21T23:11:04Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T23:11:04Z",
+      "kind": "clarification",
+      "text": "A1 (architect, owner decision, spec P-0006): partial export is allowed. Icon policy cases that use a file with one defective object may now see PNGs of the valid objects with a non-zero exit; these three cases use valid files, so nothing changes for them, but any case that mixes in a defective object must follow the T-0007 A9 rule."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T23:09:26Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T23:11:04Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }

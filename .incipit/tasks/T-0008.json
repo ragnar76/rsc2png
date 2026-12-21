@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:09:26Z",
+  "updated": "2026-12-21T23:11:04Z",
   "amendments": [
     {
       "n": 1,
@@ -34,6 +34,12 @@
       "at": "2026-12-21T23:09:26Z",
       "kind": "criterion",
       "text": "scripts/check.sh stages icon (tests/test_icon.py), iconmore (tests/test_icon_more.py) and reader are wired in and tests/test_icon_more.py is committed under this ticket (both were left uncommitted after T-0006); each stage uses the same summary format as pngout, is shown passing in the evidence, and fails when its test program is made to fail; docs/test-plan.md lists the icon and iconmore stages with T-0006. (from the T-0006 follow-ups)"
+    },
+    {
+      "n": 4,
+      "at": "2026-12-21T23:11:04Z",
+      "kind": "clarification",
+      "text": "A4 (architect, owner decision, spec P-0006): partial export is allowed (object-level defects skip that object, exit non-zero, other valid objects exported; file-level defects export nothing). Stage summaries and mutation proofs in this ticket must not assume 'no PNG at all with non-zero exit' for object-level cases; see the rule in T-0007 A9. A sanitizer/timeout/lint mutation must still fail check.sh regardless."
     }
   ],
   "history": [
@@ -53,6 +59,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 criterion"
+    },
+    {
+      "at": "2026-12-21T23:11:04Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A4 clarification"
     }
   ]
 }

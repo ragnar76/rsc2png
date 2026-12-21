@@ -188,5 +188,31 @@
     "at": "2026-12-21T23:08:09Z",
     "kind": "note",
     "text": "Late report from the T-0006 verify tester (my run): all 7 criteria PASS, 1275 G_ICON in rsrc/ correct; its own verdict was refused because a parallel tester had already recorded PASS (again the double-run pattern; evidence T-0006-test-recheck.md). Follow-ups: (1) tests/check_real.py expects exit 0 for thgtxt* (0 objects) but owner rule is non-zero exit: defect in check_real.py (T-0015 should fix); (2) G_IMAGE/G_CICON skip with exit 0 must be removed by T-0007/T-0011/T-0012; (3) tests/test_icon_more.py and scripts/check.sh stages reader/icon/iconmore uncommitted. Overwrite incident: tester overwrote tests/test_icon.py with a flawed draft, restored in 7c1b7d1."
+  },
+  {
+    "id": "D-0032",
+    "at": "2026-12-21T23:09:36Z",
+    "kind": "note",
+    "text": "Follow-ups of T-0006 recorded (commit 524f227): new T-0020 (tester, P3, audit): link-to-directory exact exit code, hard-link case, symlinked -o dir case, mutation proof; T-0008 amended A3 (stages icon/iconmore/reader in check.sh, commit tests/test_icon_more.py, test-plan entries); T-0015 amended (check_real.py must expect message+non-zero exit for thgtxt*). docs/mono-icon-export.md extended by architect (output file policy: hard link write-through, symlinked -o dir, possible openat hardening)."
+  },
+  {
+    "id": "D-0033",
+    "at": "2026-12-21T23:09:48Z",
+    "kind": "question",
+    "text": "T-0007 BLOCKED (G_IMAGE export built, d06cc47). Question to owner: when one object of an .rsc is defective, may the other valid objects still be exported (non-zero exit, message, no PNG for the defective object) — recommended, and already the behaviour of the closed icon export (T-0006) — or must a defective file produce no PNG at all (all-or-nothing, needs validate-then-write redesign incl. icon export)? Currently tests/test_broken.py demands no PNG at all with non-zero exit and fails 58 cases. Also: the 2048 px side cap is not in SPEC; add it to SPEC via proposal? Other check.sh failures are for later tickets (free images T-0013, colour icons, check_real.py thgtxt T-0015, iconmore mixed-file case expecting G_IMAGE skip)."
+  },
+  {
+    "id": "D-0034",
+    "at": "2026-12-21T23:10:11Z",
+    "kind": "question",
+    "text": "Owner decision needed, T-0007 blocked (implementer built src/image.c, d06cc47). (1) On a file with one rejected object and other valid objects: partial export (rejected object gets message, exit non-zero, no PNG; valid objects still exported; test_broken relaxed to 'no PNG for the defective object'; lead recommends, matches icon export accepted in T-0006 and T-0007 clause A6) or all-or-nothing (no PNG at all on any defect; needs check-then-write rework, also touches closed T-0006). 58 cases in broken/brokensan fail until decided. (2) The 2048 px per side limit is not in SPEC: architect to file a proposal (lead recommends yes). Other check.sh failures are not T-0007: test (4 free-image cases, T-0013), iconmore (2 cases, mixed file expects G_IMAGE skipped; tester adjusts), realfiles (colour icons T-0011; thgtxt T-0015).",
+    "ref": "T-0007"
+  },
+  {
+    "id": "D-0035",
+    "at": "2026-12-21T23:10:32Z",
+    "kind": "answer",
+    "text": "Owner: allow partial export (valid objects are still exported when another object is defective; message, non-zero exit, no PNG for the defective object). The 2048 px per-side cap goes into SPEC via a spec proposal.",
+    "ref": "D-0033"
   }
 ]

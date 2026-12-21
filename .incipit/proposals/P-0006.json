@@ -1,0 +1,20 @@
+{
+  "id": "P-0006",
+  "status": "pending",
+  "created": "2026-12-21T23:10:48Z",
+  "reason": "Owner decisions (final): (1) partial export is allowed: a defective object is skipped with a message and a non-zero exit, valid objects of the same file are still exported; header/table defects reject the whole file. (2) A per-side cap of 2048 pixels (RGBA buffer at most 16 MiB) for icons, images and free images goes into the spec.",
+  "edits": [
+    {
+      "old": "| AC-6 | A damaged or truncated `.rsc` gives an error message and a non-zero exit code, never a crash or endless loop. | Corrupted test files, run under a timeout and sanitizers. | proven |",
+      "new": "| AC-6 | A damaged or truncated `.rsc` gives an error message and a non-zero exit code, never a crash or endless loop. A file-level defect (header or object table, section 5 'Error classes') exports nothing; an object-level defect skips only that object (no PNG for it) while the other valid objects are exported, and the exit code is non-zero. | Corrupted test files, run under a timeout and sanitizers; for object-level cases: no PNG for the defective object, PNGs of the valid objects allowed, non-zero exit, message. | proven |"
+    },
+    {
+      "old": "- Behaviour decisions: an `.rsc` file without any exportable object gives a message and a non-zero exit.",
+      "new": "- Error classes and exit code. File-level defects: the header (RSHDR) or an object table, free-image table or other table the reader needs is truncated, inconsistent or outside the file. The whole file is rejected before any export: one message, non-zero exit, no PNG at all. Object-level defects: one object (G_ICON, G_IMAGE, G_CICON or one of its chain entries, free image) has width or height 0, exceeds the size cap below, has data, mask or chain lying outside the file, or is a colour icon with 9 to 15 planes. That object is skipped: a message naming it, no PNG for it, and the other valid objects of the file are still exported (partial export). The exit code is non-zero if any defect occurred (file-level or object-level), and 0 only if no defect occurred and at least one PNG was written. An unusable chain entry of a G_CICON skips only that entry's PNGs where the chain can still be followed safely, otherwise the whole G_CICON object. Size cap: width and height of every exported image (icon, image, colour icon entry, free image) are each at most 2048 pixels, so the RGBA buffer is at most 2048*2048*4 = 16 MiB; larger is an object-level defect.\n- Behaviour decisions: an `.rsc` file without any exportable object gives a message and a non-zero exit (also when every object was skipped as defective)."
+    },
+    {
+      "old": "A mono object with width or height 0, or whose data or mask lies outside the file, gives a message and a non-zero exit.",
+      "new": "A mono object with width or height 0 or above the size cap, or whose data or mask lies outside the file, is an object-level defect (see 'Error classes and exit code'): message, no PNG for it, non-zero exit, other valid objects still exported."
+    }
+  ]
+}

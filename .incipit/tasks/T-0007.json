@@ -1,7 +1,7 @@
 {
   "id": "T-0007",
   "title": "G_IMAGE export (objects referencing BITBLK)",
-  "status": "in_progress",
+  "status": "blocked",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decode BITBLK images (width in bytes, height, foreground colour) to PNG <rsc>_<index>_image.png, one per G_IMAGE object. Out: free images (rsh_frimg; follow-up ticket after SPEC proposal P-0001 is applied), icons, colour icons. Builds on docs/research/core-format.md and T-0003, T-0004.",
@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:07:26Z",
+  "updated": "2026-12-21T23:11:04Z",
   "amendments": [
     {
       "n": 1,
@@ -64,6 +64,18 @@
       "at": "2026-12-21T23:02:38Z",
       "kind": "criterion",
       "text": "The 10 cases that tests/test_broken.py reports as PENDING after T-0005 (the control case and the 9 bitblk cases, see .incipit/evidence/T-0005-test.md and T-0005-audit.md) report PASS against the product when scripts/check.sh runs; none stays PENDING. A product that prints 'not exported yet' for G_IMAGE does not satisfy this. The existing G_IMAGE size rule (PNG width bi_wb*8, height bi_hl, P-0005) and the security criteria stay unchanged."
+    },
+    {
+      "n": 9,
+      "at": "2026-12-21T23:11:04Z",
+      "kind": "clarification",
+      "text": "A9 (architect, owner decision, spec proposal P-0006): PARTIAL EXPORT. SPEC.md section 5 'Error classes and exit code' and AC-6 (once P-0006 is applied) distinguish: file-level defects (header/table: whole file rejected, exit non-zero, NO PNG at all) and object-level defects (that object skipped with a message, other valid objects still exported, exit non-zero). Per-side cap 2048 px (RGBA at most 16 MiB) for icons and images: the 'same documented limit as T-0006' of criterion 5 is this value. Product (implementer): all-or-nothing output is NOT wanted; keep src/image.c behaviour (message, exit 1, valid objects written); only the cap must read 2048 per side if it differs. VERIFICATION MUST NOT START until the owner has applied P-0006 (incipit spec apply P-0006); the tester checks SPEC.md section 5 for 'Error classes and exit code' first and reports BLOCKED if absent. TESTER RULE for tests/test_broken.py (criterion 8 gives the right to correct cases; this makes the new rule explicit): (a) file-level cases (RSHDR, object table, free-image table, truncation of those): exit 1..127, non-empty stderr, no PNG anywhere in the output tree, as today. (b) object-level cases (bitblk-*, icon data/mask/size cases, zero or oversize dimensions): exit 1..127, non-empty stderr, NO PNG for the defective object, PNGs of other valid objects allowed (not required, not forbidden); on a timeout, signal or sanitizer report: FAIL. (c) A case identifies the defective object's expected file name from its generator record: the object index i in the object table and its type, i.e. <rsc>_<i>_image.png for G_IMAGE or <rsc>_<i>_icon.png for G_ICON, where <rsc> is the input file stem; the case table in tests/ gains a field naming that index and type (for the two-object base file icon+image: the defective one of the two), and the harness asserts that exact file is absent. Names are not shortened on the host Linux run; do not use this check for the Atari run (name shortening). (d) The control case stays: valid base file, exit 0, two PNGs. (e) Fix tests/test_icon_more.py 'mixed file': G_IMAGE is now exported, so the mixed file (icon + image, one defective object) expects exit non-zero, no PNG for the defective object and the valid object's PNG present and pixel-correct; a valid mixed file expects both PNGs. (f) Harness self-tests (mutation proofs of test_broken) gain a mutant that writes the defective object's PNG (must FAIL) and one that writes only the valid objects' PNGs and exits 0 (must FAIL). The classification record of criterion 8 states per case 'file-level' or 'object-level' with the spec passage."
+    },
+    {
+      "n": 10,
+      "at": "2026-12-21T23:11:04Z",
+      "kind": "criterion",
+      "text": "Partial export (P-0006, after it is applied): for a file with one defective object and one valid object (icon + image base file with a zero-size or out-of-range G_IMAGE, and the reverse with a defective G_ICON), the product prints a message naming the object, exits non-zero (1..127), writes no PNG for the defective object and writes the valid object's PNG, pixel-exact; test_broken.py and test_icon_more.py implement the rules A9 (a)-(f) and PASS on the release and the sanitizer binary; a G_IMAGE or G_ICON with width or height above 2048 is rejected as an object-level defect and one with 2048 x 2048 is exported (RGBA 16 MiB) without error."
     }
   ],
   "history": [
@@ -106,6 +118,24 @@
       "at": "2026-12-21T23:07:26Z",
       "role": "implementer",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T23:09:27Z",
+      "role": "implementer",
+      "action": "comment",
+      "detail": "Built src/image.c. All 10 pending cases no longer pending, control PASS, 8 of 9 bitblk reject cases and all icon reject cases reject correctly (message, exit 1) but test_broken judges FAIL: base file holds icon+image, the other valid object's PNG is still written, harness demands no PNG with non-zero exit. Needs decision: harness rule vs all-or-nothing output. Also test_icon_more 'mixed file' expects G_IMAGE skipped; AC-1 free-image tests need freeimage."
+    },
+    {
+      "at": "2026-12-21T23:09:27Z",
+      "role": "implementer",
+      "action": "status:blocked",
+      "detail": "test_broken demands no PNG at all with non-zero exit; mixed icon+image files write the valid object's PNG. Harness vs product policy decision needed."
+    },
+    {
+      "at": "2026-12-21T23:11:04Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A9 clarification, A10 criterion"
     }
   ]
 }
