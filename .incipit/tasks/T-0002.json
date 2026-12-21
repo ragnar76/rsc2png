@@ -1,7 +1,7 @@
 {
   "id": "T-0002",
   "title": "Test generators: mono G_ICON, G_IMAGE, free image and object-less .rsc files with expected-result cases",
-  "status": "in_progress",
+  "status": "accepted",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py (no third-party code) with generators for G_ICON, G_IMAGE (BITBLK), a free image (rsh_frimg, not referenced by an object), a file with zero objects, and several objects in one file; add cases with known pixel grids and PNG counts to tests/run_tests.py. Out: colour icons (separate ticket), broken files, product code. Builds on docs/research/core-format.md (to be written by the researcher before this ticket starts).",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:53:40Z",
+  "updated": "2026-12-21T22:54:38Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -32,6 +32,27 @@
       "at": "2026-12-21T22:53:40Z",
       "role": "tester",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T22:53:43Z",
+      "role": "tester",
+      "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-21T22:53:44Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "Audit pending; product test stage fails until exporter exists",
+      "evidence": ".incipit/evidence/T-0002-test.md",
+      "sha256": "a3dd4ef782da1f94f87d242d78990a820347e84e0fb1df570f85be026151af59"
+    },
+    {
+      "at": "2026-12-21T22:54:38Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "PASS; notes: G_IMAGE width rule (32 vs ob_width 20) not in SPEC; P-0004 pending",
+      "evidence": ".incipit/evidence/T-0002-audit.md",
+      "sha256": "a766e7e58c42204da2f3a4435b902bfe47047e879923f45e3c7b8c2a10a92124"
     }
   ]
 }
