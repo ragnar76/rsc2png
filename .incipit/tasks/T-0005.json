@@ -1,7 +1,7 @@
 {
   "id": "T-0005",
   "title": "Test generators: broken and hostile .rsc files (AC-6) except CICON chains",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py with a corruption layer on valid generated files (bad header offsets and counts, offsets pointing past the end, overlapping tables, huge nobs/width/height, data pointer beyond end, odd sizes, truncation at every header boundary) and add run_tests.py cases: message on stderr, non-zero exit, no signal exit, timeout 10 s. Out: CICON chain faults (colour-icon generator ticket), product code. Builds on docs/research/core-format.md.",
@@ -15,7 +15,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:01:48Z",
+  "updated": "2026-12-21T23:01:51Z",
+  "receipt": {
+    "closed_at": "2026-12-21T23:01:51Z",
+    "commit": "2fe88f4e8188e4fccabfc422cf333df1e8e4a282",
+    "tree_clean": "no",
+    "ticket_sha256": "eec586aebed3e45678a340ceb404d767e1d420def1790073ad72967b829ab952",
+    "verdict_at": "2026-12-21T23:00:57Z",
+    "verdict_evidence": ".incipit/evidence/T-0005-test.md",
+    "verdict_sha256": "44e4063f0870112811b35c94c9b09ebada7767a17faf2e5ee10c78254760f510",
+    "audit_at": "2026-12-21T23:01:48Z",
+    "audit_evidence": ".incipit/evidence/T-0005-audit.md",
+    "audit_sha256": "c8746e6673caef3ad9540804c4bc30c0953e76b91ca23d2d3d90fab93591b679"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -55,6 +67,11 @@
       "detail": "Test tool can fail; pending cannot make check.sh green; separate files deviate from ticket wording but acceptable",
       "evidence": ".incipit/evidence/T-0005-audit.md",
       "sha256": "c8746e6673caef3ad9540804c4bc30c0953e76b91ca23d2d3d90fab93591b679"
+    },
+    {
+      "at": "2026-12-21T23:01:51Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
