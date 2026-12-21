@@ -16,12 +16,26 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T23:02:49Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T23:02:49Z",
+      "kind": "criterion",
+      "text": "No skip note: once this ticket and T-0011 are done, the product prints no 'not exported yet' / 'not implemented' text for G_CICON; every CICON fault case from T-0009 reports PASS (not PENDING / exit 77) in the check.sh stages broken and brokensan, and a rejected case gives a real stderr message, exit 1..127 and no PNG."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T23:02:49Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 criterion"
     }
   ]
 }

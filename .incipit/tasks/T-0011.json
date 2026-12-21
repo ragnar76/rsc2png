@@ -19,12 +19,38 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T23:02:51Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T23:02:49Z",
+      "kind": "clarification",
+      "text": "T-0011 alone may still skip 16/24/32-bit entries (T-0012) with a note; that is allowed only for those depths. The no-skip rule for G_CICON as a whole is criterion 9 of T-0012; for 1-8 plane fault cases from T-0009 a PENDING result is not acceptable after this ticket."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T23:02:51Z",
+      "kind": "clarification",
+      "text": "Correction: the no-skip rule for G_CICON as a whole is the last criterion of T-0012 (criterion 6), not 9."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T23:02:49Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
+    },
+    {
+      "at": "2026-12-21T23:02:51Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A2 clarification"
     }
   ]
 }
