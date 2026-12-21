@@ -97,22 +97,6 @@ static void icon_decode(const struct icon *ic, unsigned char *rgba)
     }
 }
 
-/* outdir + "/" + name into path. 0 on success. */
-static int join_path(char *path, size_t size, const char *outdir, const char *name)
-{
-    int n;
-
-    if (outdir == NULL || outdir[0] == '\0')
-        n = snprintf(path, size, "%s", name);
-    else
-        n = snprintf(path, size, "%s/%s", outdir, name);
-    if (n < 0 || (size_t)n >= size) {
-        fprintf(stderr, "rsc2png: output path for '%s' is too long\n", name);
-        return -1;
-    }
-    return 0;
-}
-
 int icon_export(const struct rsc *r, const struct rsc_item *it, const char *rsc_path,
                 const char *outdir)
 {
@@ -125,7 +109,7 @@ int icon_export(const struct rsc *r, const struct rsc_item *it, const char *rsc_
     if (icon_locate(r, it, &ic) != 0)
         return -1;
     if (png_out_name(name, sizeof name, rsc_path, it->index, "icon") != 0 ||
-        join_path(path, sizeof path, outdir, name) != 0)
+        png_out_join(path, sizeof path, outdir, name) != 0)
         return -1;
     /* w, h <= 2048 (checked), so w * h * 4 <= 16 MiB cannot overflow */
     rgba = malloc((size_t)ic.w * ic.h * 4u);

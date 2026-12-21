@@ -46,3 +46,19 @@ int png_out_name(char *buf, size_t size, const char *rsc_path, unsigned long ind
     }
     return 0;
 }
+
+/* outdir + "/" + name into path. 0 on success. */
+int png_out_join(char *path, size_t size, const char *outdir, const char *name)
+{
+    int n;
+
+    if (outdir == NULL || outdir[0] == '\0')
+        n = snprintf(path, size, "%s", name);
+    else
+        n = snprintf(path, size, "%s/%s", outdir, name);
+    if (n < 0 || (size_t)n >= size) {
+        fprintf(stderr, "rsc2png: output path for '%s' is too long\n", name);
+        return -1;
+    }
+    return 0;
+}

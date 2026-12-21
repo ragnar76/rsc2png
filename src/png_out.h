@@ -18,6 +18,10 @@
 int png_out_name(char *buf, size_t size, const char *rsc_path, unsigned long index,
                  const char *type);
 
+/* outdir + "/" + name into path (outdir NULL or empty: name alone). 0 on success,
+ * else a message on stderr and -1. */
+int png_out_join(char *path, size_t size, const char *outdir, const char *name);
+
 /* Write a w x h 8-bit RGBA image (rgba holds w*h*4 bytes, row by row, no
  * padding) to path. Returns 0 on success. On any failure a message naming the
  * path is written to stderr, a partial regular file is removed, and -1 is

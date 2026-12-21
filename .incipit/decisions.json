@@ -176,5 +176,17 @@
     "kind": "question",
     "text": "T-0006 has tester PASS, auditor PASS (371e4ce) and security PASS (e963ab9) but is NOT closed: the auto-mode classifier refused task_close twice (reason 'Destructive or Unwanted Actions'). No workaround tried. Owner must allow mcp__incipit__task_close for the tester or close it; afterwards one task_commit of the tester commits the receipt. Also: tester commit c02be98 swept in untracked tests/test_icon_more.py (not part of T-0006, origin unclear, possibly from the other session rsc2png-tickets); owner decides keep or revert. Doc follow-up for the architect: docs/mono-icon-export.md should say 'an existing regular file, including one with several hard links, is overwritten in place' (security suggestion, severity low).",
     "ref": "T-0006"
+  },
+  {
+    "id": "D-0030",
+    "at": "2026-12-21T23:08:04Z",
+    "kind": "note",
+    "text": "T-0006 closed (receipt 6237dcc; tree not clean: T-0007 work in progress). Follow-ups from audit/security/tester (no ticket yet): document+test hard-link write-through and symlinked -o dir behaviour in docs/mono-icon-export.md and tests; tighten 'link-to-directory' test to the exact exit code; tests/test_icon_more.py and scripts/check.sh (stages icon, iconmore, reader) still uncommitted. T-0007 in implementer hands. Extra evidence file .incipit/evidence/T-0006-test-recheck.md of unknown origin was swept into the close commit."
+  },
+  {
+    "id": "D-0031",
+    "at": "2026-12-21T23:08:09Z",
+    "kind": "note",
+    "text": "Late report from the T-0006 verify tester (my run): all 7 criteria PASS, 1275 G_ICON in rsrc/ correct; its own verdict was refused because a parallel tester had already recorded PASS (again the double-run pattern; evidence T-0006-test-recheck.md). Follow-ups: (1) tests/check_real.py expects exit 0 for thgtxt* (0 objects) but owner rule is non-zero exit: defect in check_real.py (T-0015 should fix); (2) G_IMAGE/G_CICON skip with exit 0 must be removed by T-0007/T-0011/T-0012; (3) tests/test_icon_more.py and scripts/check.sh stages reader/icon/iconmore uncommitted. Overwrite incident: tester overwrote tests/test_icon.py with a flawed draft, restored in 7c1b7d1."
   }
 ]

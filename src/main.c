@@ -12,6 +12,7 @@
 #include <sys/types.h>
 
 #include "icon.h"
+#include "image.h"
 #include "rsc.h"
 
 #define RSC2PNG_VERSION "0.1.0"
@@ -209,6 +210,8 @@ static int export_item(const struct rsc *r, const struct rsc_item *it, const str
 {
     if (it->type == RSC_G_ICON)
         return icon_export(r, it, opt->input, opt->outdir);
+    if (it->type == RSC_G_IMAGE)
+        return image_export(r, it, opt->input, opt->outdir);
     fprintf(stderr, "rsc2png: object %u: type %u is not exported yet, skipped\n", it->index,
             it->type);
     return 0;
