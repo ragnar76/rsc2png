@@ -251,5 +251,17 @@
     "at": "2026-12-21T23:49:02Z",
     "kind": "decision",
     "text": "Owner: yes, give the architect the bundled order: spec proposal (k with gaps, duplicate pointers once, FREEIMAGE_MAX, object-level pointer defects, global output limit), implementer ticket for lstat/m68k portability in png_out.c, tester ticket for cross-compile stage in check.sh, tester ticket for crafted BITBLK-in-header test."
+  },
+  {
+    "id": "D-0042",
+    "at": "2026-12-21T23:50:02Z",
+    "kind": "note",
+    "text": "Bundled order done (commit 6d52f57): proposal P-0007 (k gaps; dedup by BITBLK start offset; FREEIMAGE_MAX 4096; pointer/BITBLK damage object-level; PNG_LIMIT 100000 per run; odd bi_wb accepted if data inside file; section 11 line). Tickets: T-0021 impl (open_output portable m68k, audit only), T-0022 impl+security (PNG_LIMIT + FREEIMAGE_MAX handling; wait for P-0007), T-0008 amended (cross-compile stage; close only after T-0021), T-0023 tester P3 (BITBLK in header), T-0024 tester P3 (global limit tests; after T-0022). Owner choices on apply: PNG_LIMIT value (100000 does not bound F2: 65535 G_IMAGE objects; ~10000 would), keep/drop FREEIMAGE_MAX, content-based dedup not included, odd bi_wb wording not yet decided by owner."
+  },
+  {
+    "id": "D-0043",
+    "at": "2026-12-21T23:50:28Z",
+    "kind": "decision",
+    "text": "Owner applied P-0007 unchanged (PNG_LIMIT 100000, FREEIMAGE_MAX 4096, dedup by start offset, odd bi_wb accepted if data inside the file). Interpreted as acceptance of those values; owner did not comment on the F2 note (10000 would also cover 65535 G_IMAGE objects). SPEC.md commit pending (owner)."
   }
 ]

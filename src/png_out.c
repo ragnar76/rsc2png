@@ -2,7 +2,10 @@
  * png_out.c - PNG writer (RGBA, 8 bit) with checked error handling, and the
  * output-name builder. License: GPL-3.0-or-later.
  */
-#define _POSIX_C_SOURCE 200809L
+/* _XOPEN_SOURCE 700 implies POSIX.1-2008 and, on glibc and on mintlib alike,
+ * declares lstat() and fdopen(). Plain _POSIX_C_SOURCE does not declare lstat()
+ * on mintlib (m68k-atari-mint-gcc), which needs the XSI or BSD feature set. */
+#define _XOPEN_SOURCE 700
 
 #include <errno.h>
 #include <fcntl.h>
@@ -83,6 +86,10 @@ static void drop_partial(const char *path)
         (void)remove(path);
 }
 
+/* Where the C library has no O_NOFOLLOW (mintlib has none) the flag is 0: the
+ * link planted between unlink and open can then be followed. This is weaker
+ * than on Linux; there the flag is defined and used. The unlink of a symlink
+ * at the target name stays on every target. */
 #ifndef O_NOFOLLOW
 #define O_NOFOLLOW 0
 #endif
