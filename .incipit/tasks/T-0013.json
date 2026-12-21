@@ -1,7 +1,7 @@
 {
   "id": "T-0013",
   "title": "Free image export: <rsc-name>_<k>_freeimage.png",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: reading rsh_frimg and the BITBLK table of free images (not referenced by any object), exporting each as mono PNG named <rsc-name>_<k>_freeimage.png with k counting from 0; independent of object export so a file with free images only is exportable. Out: G_IMAGE objects (T-0007), any removal switch (owner may remove the feature later; keep it in one isolated function).",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T23:42:28Z",
+  "updated": "2026-12-21T23:42:50Z",
   "amendments": [
     {
       "n": 1,
@@ -26,6 +26,21 @@
       "text": "No skip note: the product prints no 'not exported yet' / 'not implemented' text for free images; the broken case hdr-off-frimg-past-end (and any free-image case added to tests/test_broken.py) is a real PASS with scripts/check.sh, not PENDING, with a real stderr message, exit 1..127 and no PNG."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-21T23:42:50Z",
+    "commit": "d6ba4fb399b8f4a720fcc413d27b9e99c1e9d034",
+    "tree_clean": "yes",
+    "ticket_sha256": "e1b6e493f2c2ea9aa073fbf500d09a73a82b0a51974d25d0c7692f1b95b6c5d8",
+    "verdict_at": "2026-12-21T23:40:36Z",
+    "verdict_evidence": ".incipit/evidence/T-0013-test.md",
+    "verdict_sha256": "2d0a0eb66e81a922a2558f6935fed74c42f0fbf3f483bb06c9e31e2f12ede6f2",
+    "audit_at": "2026-12-21T23:41:31Z",
+    "audit_evidence": ".incipit/evidence/T-0013-audit.md",
+    "audit_sha256": "c925fad89944f38c3f5d0dac22846a8b437874e134fc25fe5d407ea8dcb6c3fb",
+    "security_at": "2026-12-21T23:42:28Z",
+    "security_evidence": ".incipit/evidence/T-0013-security.md",
+    "security_sha256": "cbdb6ff482677945fc3fd0e276c8f1d3405807699859e8e120091e151e36fb95"
+  },
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
@@ -71,6 +86,11 @@
       "detail": "No memory-safety defect; low DoS findings (no global output limit) suggest spec follow-up",
       "evidence": ".incipit/evidence/T-0013-security.md",
       "sha256": "cbdb6ff482677945fc3fd0e276c8f1d3405807699859e8e120091e151e36fb95"
+    },
+    {
+      "at": "2026-12-21T23:42:50Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
