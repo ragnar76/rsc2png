@@ -1,6 +1,6 @@
 {
   "id": "P-0006",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-21T23:10:48Z",
   "reason": "Owner decisions (final): (1) partial export is allowed: a defective object is skipped with a message and a non-zero exit, valid objects of the same file are still exported; header/table defects reject the whole file. (2) A per-side cap of 2048 pixels (RGBA buffer at most 16 MiB) for icons, images and free images goes into the spec.",
   "edits": [
@@ -16,5 +16,6 @@
       "old": "A mono object with width or height 0, or whose data or mask lies outside the file, gives a message and a non-zero exit.",
       "new": "A mono object with width or height 0 or above the size cap, or whose data or mask lies outside the file, is an object-level defect (see 'Error classes and exit code'): message, no PNG for it, non-zero exit, other valid objects still exported."
     }
-  ]
+  ],
+  "decided": "2026-12-21T23:22:27Z"
 }
