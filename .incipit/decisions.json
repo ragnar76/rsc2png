@@ -214,5 +214,18 @@
     "kind": "answer",
     "text": "Owner: allow partial export (valid objects are still exported when another object is defective; message, non-zero exit, no PNG for the defective object). The 2048 px per-side cap goes into SPEC via a spec proposal.",
     "ref": "D-0033"
+  },
+  {
+    "id": "D-0036",
+    "at": "2026-12-21T23:11:23Z",
+    "kind": "note",
+    "text": "P-0006 filed (partial export; error classes file-level vs object-level; exit 0 only without any defect and with at least one PNG; 2048 px side cap, 16 MiB RGBA; architect-filled gap: unusable CICON chain entry skips only that entry if chain can be followed safely else whole G_CICON). Owner applies ~/.incipit/bin/incipit spec apply P-0006 and commits SPEC.md. T-0007 amended A9 (tester relaxes test_broken.py: expected file of defective object missing, others allowed; fix iconmore mixed-file case; two harness mutants), T-0008/T-0020 clarified (a8518d7). T-0007 path: implementer task_status blocked->in_progress->implemented, then tester verify after P-0006 applied."
+  },
+  {
+    "id": "D-0037",
+    "at": "2026-12-21T23:11:40Z",
+    "kind": "answer",
+    "text": "Answered by owner (recorded as D-0035 in the other session): partial export allowed; 2048 px per side cap via spec proposal. Resulting proposal P-0006 awaits owner apply (`~/.incipit/bin/incipit spec apply P-0006`) and an owner commit of SPEC.md. Lead notes for the owner to check on apply: the architect-filled gap that an unusable CICON chain entry skips only that entry if the chain can be followed safely, otherwise the whole G_CICON, was not part of the owner's decision. T-0007 verification starts only after P-0006 is applied.",
+    "ref": "D-0034"
   }
 ]

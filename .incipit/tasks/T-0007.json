@@ -1,7 +1,7 @@
 {
   "id": "T-0007",
   "title": "G_IMAGE export (objects referencing BITBLK)",
-  "status": "blocked",
+  "status": "implemented",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decode BITBLK images (width in bytes, height, foreground colour) to PNG <rsc>_<index>_image.png, one per G_IMAGE object. Out: free images (rsh_frimg; follow-up ticket after SPEC proposal P-0001 is applied), icons, colour icons. Builds on docs/research/core-format.md and T-0003, T-0004.",
@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:11:04Z",
+  "updated": "2026-12-21T23:23:52Z",
   "amendments": [
     {
       "n": 1,
@@ -136,6 +136,16 @@
       "role": "architect",
       "action": "amended",
       "detail": "A9 clarification, A10 criterion"
+    },
+    {
+      "at": "2026-12-21T23:22:36Z",
+      "role": "implementer",
+      "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T23:23:52Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
