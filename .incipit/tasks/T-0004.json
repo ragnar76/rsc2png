@@ -1,7 +1,7 @@
 {
   "id": "T-0004",
   "title": "Byte-safe reader and RSHDR / object-table validation",
-  "status": "open",
+  "status": "implemented",
   "priority": "P1",
   "role": "implementer",
   "scope": "In: src/rsc.c/.h loading the whole file into memory, endian-independent accessors (be16/be32 by byte shifts, no struct casts, no unaligned access), RSHDR parsing and validation of every offset/count/size against the file length (overflow-safe), object table iteration with bounds checks, listing of exportable objects (G_ICON, G_CICON, G_IMAGE) and an error when there are none. Out: decoding of image data, CICON chains. Builds on docs/research/core-format.md (to be written by the researcher before this ticket starts) and T-0001.",
@@ -18,7 +18,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:20:11Z",
+  "updated": "2026-12-21T00:49:18Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -30,6 +30,16 @@
       "role": "researcher",
       "action": "comment",
       "detail": "Research note: docs/research/core-format.md (RSHDR, OBJECT, ICONBLK, BITBLK, polarity, free images, thgtxt object-less files; open: ICONBLK 34 vs 36, real-file pixel polarity, Profibuch not read)"
+    },
+    {
+      "at": "2026-12-21T00:49:17Z",
+      "role": "implementer",
+      "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T00:49:18Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
