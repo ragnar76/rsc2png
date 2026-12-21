@@ -169,5 +169,12 @@
     "at": "2026-12-21T23:02:59Z",
     "kind": "note",
     "text": "Architect found T-0007 already amended with A6-A8 (commit 4868c90: tester classifies the 9 bitblk cases incl. bitblk-wb-0; all 10 PENDING cases must be PASS) — not ordered by this lead; another sign that a second lead/automation is acting on the repo. Lead added T-0013 crit 7, T-0012 crit 6, T-0011 clarification (967155c): no 'not exported yet' skips may remain after export tickets."
+  },
+  {
+    "id": "D-0029",
+    "at": "2026-12-21T23:06:04Z",
+    "kind": "question",
+    "text": "T-0006 has tester PASS, auditor PASS (371e4ce) and security PASS (e963ab9) but is NOT closed: the auto-mode classifier refused task_close twice (reason 'Destructive or Unwanted Actions'). No workaround tried. Owner must allow mcp__incipit__task_close for the tester or close it; afterwards one task_commit of the tester commits the receipt. Also: tester commit c02be98 swept in untracked tests/test_icon_more.py (not part of T-0006, origin unclear, possibly from the other session rsc2png-tickets); owner decides keep or revert. Doc follow-up for the architect: docs/mono-icon-export.md should say 'an existing regular file, including one with several hard links, is overwritten in place' (security suggestion, severity low).",
+    "ref": "T-0006"
   }
 ]

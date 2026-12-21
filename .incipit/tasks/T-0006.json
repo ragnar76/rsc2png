@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:05:20Z",
+  "updated": "2026-12-21T23:06:06Z",
   "amendments": [
     {
       "n": 1,
@@ -106,6 +106,14 @@
       "detail": "No high/medium findings; hard link write-through documented only, O_NOFOLLOW sufficient",
       "evidence": ".incipit/evidence/T-0006-security.md",
       "sha256": "4e054d538b0ecf081addf7436709f23679405b721bcc8727e618c1d454032ece"
+    },
+    {
+      "at": "2026-12-21T23:06:06Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Independent recheck: src unchanged since 77dd9f1; notes only (hard link write-through undocumented/untested, untracked test_icon_more.py).",
+      "evidence": ".incipit/evidence/T-0006-audit-recheck.md",
+      "sha256": "39b13be7a1d60a8fdf3dab42f0df36c59ea6a0fa2d49be788a7fa3a59d56e156"
     }
   ]
 }
