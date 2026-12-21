@@ -1,6 +1,6 @@
 {
   "id": "P-0004",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-21T22:51:48Z",
   "reason": "Owner decision: mono G_ICON and G_IMAGE are exported in black/white (data bit 1 = black, mask bit 1 = opaque), not in the foreground colour of ib_char/bi_color. Recorded in section 5 and AC-2. Open for owner (listed in section 11, architect recommends 'transparent'): data bits set where the mask is 0 are transparent (alpha follows the mask, AC-4; matches tests/rscgen.py and legacy); EmuTOS would paint them.",
   "edits": [
@@ -16,5 +16,6 @@
       "old": "spec is approved.\n",
       "new": "spec is approved.\n\n- Mono icon: data bits set where the mask is 0. Proposed: transparent (section 5). Alternative: show them (as EmuTOS does). Owner to confirm.\n"
     }
-  ]
+  ],
+  "decided": "2026-12-21T22:56:47Z"
 }

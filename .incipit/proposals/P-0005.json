@@ -1,6 +1,6 @@
 {
   "id": "P-0005",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-21T22:55:37Z",
   "reason": "Decides the open G_IMAGE pixel width (P-0004 says only 'pixel width from the structure'). Recommendation, to be confirmed by owner: G_IMAGE PNG width = bi_wb*8, height = bi_hl; ob_width/ob_height of the object are ignored (EmuTOS blits bi_wb*8 x bi_hl; core-format F5). G_ICON width = ib_wicon, height = ib_hicon (pixels, not ob_width); row stride in data = ((ib_wicon+15)/16)*2 bytes. Same question exists for icons (object size vs ib_wicon) and gets the same answer. ORDER: apply AFTER P-0004; the edit anchors on the licence bullet, which exists before and after P-0004, so the new bullet lands directly after P-0004's mono bullet (or before the licence bullet if applied first).",
   "edits": [
@@ -8,5 +8,6 @@
       "old": "- Licence of this project: GPL-3.0-or-later. LGPL code from",
       "new": "- Mono pixel size (refines 'Mono pixels'): the PNG size comes from the data structure, never from the object. G_IMAGE: width = bi_wb*8 pixels (all stored bits, bi_wb is the even row width in bytes), height = bi_hl; ob_width, ob_height, bi_x, bi_y are ignored. G_ICON: width = ib_wicon, height = ib_hicon (pixels; padding bits to the 16-bit row boundary are not output); data and mask rows are ((ib_wicon+15)/16)*2 bytes; ob_width, ob_height and ib_xicon, ib_yicon are ignored.\n- Licence of this project: GPL-3.0-or-later. LGPL code from"
     }
-  ]
+  ],
+  "decided": "2026-12-21T22:56:52Z"
 }
