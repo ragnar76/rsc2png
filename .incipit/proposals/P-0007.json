@@ -1,6 +1,6 @@
 {
   "id": "P-0007",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-21T23:49:25Z",
   "reason": "Records the T-0013 follow-ups (audit decisions 1-4, security F1/F2) and the m68k note. OWNER CHOICES, confirm when applying: (a) global limit PNG_LIMIT = 100000 PNGs per run; real basis: rsrc/ largest file has 388 icons, even with every CICON chain entry and selected image counted this stays far below 100000 (not recomputed by the architect, no run tool; the tester of T-0015 shows the real maxima). Caveat: 65535 G_IMAGE objects (security F2) is below 100000, so this value protects against runaway output only, not against that hostile case; a value near 10000 would. (b) FREEIMAGE_MAX 4096 kept (alternative: drop it). (c) Dedup stays by BITBLK start offset; dedup by content (pdata, wb, hl; security F1, overlapping BITBLKs at o and o+1) is NOT in the proposal, owner may add it. (d) Odd bi_wb: accepted wording proposed, not yet decided by the owner; if rejected, make it an object-level defect instead. Edits: section 5 free-image bullet, new global-limit bullet, bi_wb wording, one line in section 11.",
   "edits": [
@@ -16,5 +16,6 @@
       "old": "- Mono icon: data bits set where the mask is 0. Proposed: transparent (section 5). Alternative: show them (as EmuTOS does). Owner to confirm.",
       "new": "- Mono icon: data bits set where the mask is 0. Proposed: transparent (section 5). Alternative: show them (as EmuTOS does). Owner to confirm.\n- Output limits and odd bi_wb (section 5): PNG_LIMIT = 100000 and FREEIMAGE_MAX = 4096 are recommendations; dedup by BITBLK content instead of start offset is not adopted; accepting an odd bi_wb is not yet decided. Owner to confirm."
     }
-  ]
+  ],
+  "decided": "2026-12-21T23:50:25Z"
 }
