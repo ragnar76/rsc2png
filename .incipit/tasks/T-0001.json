@@ -1,7 +1,7 @@
 {
   "id": "T-0001",
   "title": "Skeleton and CLI: src/main.c, -o, --help, --version, error handling",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P1",
   "role": "implementer",
   "scope": "In: Makefile, src/ skeleton (C99, libpng only), argument parsing for 'rsc2png [-o OUTPUT_DIR] file.rsc', --help, --version, message and non-zero exit for missing file or wrong arguments, output directory creation. Out: any .rsc parsing or PNG writing (later tickets); the file is opened and read into memory only as far as needed to report a missing file.",
@@ -16,7 +16,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-20T23:51:47Z",
-  "updated": "2026-12-21T00:39:52Z",
+  "updated": "2026-12-21T00:40:17Z",
+  "receipt": {
+    "closed_at": "2026-12-21T00:40:17Z",
+    "commit": "8c80e4f10d1a8c0c9831f26ae4255d203ccb0251",
+    "tree_clean": "yes",
+    "ticket_sha256": "7376cb3e3505162ad0e6374e6fbf7c0279cd37d03550e09fdc1741a30b4628c5",
+    "verdict_at": "2026-12-21T00:39:18Z",
+    "verdict_evidence": ".incipit/evidence/T-0001-test.md",
+    "verdict_sha256": "bf6237d9e822fba230c0676eb9255ec0816a839061aff0b973f1644a33f9441f",
+    "audit_at": "2026-12-21T00:39:52Z",
+    "audit_evidence": ".incipit/evidence/T-0001-audit.md",
+    "audit_sha256": "2f8753be0dbc565f479297169b1a5ad5b90368fb4d8546220ca136edf315b44b"
+  },
   "history": [
     {
       "at": "2026-12-20T23:51:47Z",
@@ -48,6 +60,11 @@
       "detail": "Matches SPEC 5, no scope creep, no ref/legacy code, only evidence/ticket files changed since tester verdict",
       "evidence": ".incipit/evidence/T-0001-audit.md",
       "sha256": "2f8753be0dbc565f479297169b1a5ad5b90368fb4d8546220ca136edf315b44b"
+    },
+    {
+      "at": "2026-12-21T00:40:17Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
