@@ -25,7 +25,7 @@ every unproven one.
 
 | Id | Criterion | How it is checked | Check path |
 |---|---|---|---|
-| AC-1 | For every G_ICON, G_CICON and G_IMAGE in an `.rsc` exactly one PNG file is written. | Compare the PNG count with the object count of a test file. | unproven |
+| AC-1 | For every G_ICON and G_IMAGE in an `.rsc` exactly one PNG file is written; for every G_CICON one PNG file per colour depth in its chain of CICON entries, plus one further PNG file for each chain entry that has a selected image. Free images are additional (section 5). | Compare the PNG count with the independently counted objects (G_ICON, G_IMAGE, chain entries of every G_CICON, selected images of chain entries that have one) plus free images of a test file. | unproven |
 | AC-2 | Mono icons and mono images are exported pixel-exact. | Compare PNGs with reference images fixed beforehand. | unproven |
 | AC-3 | Colour icons with 1 to 8 planes and with 16, 24 and 32 bit are exported pixel-exact. | Compare PNGs with reference images. | unproven |
 | AC-4 | Transparency follows the icon's mask. | Check the alpha channel of the reference PNGs. | unproven |
@@ -49,7 +49,8 @@ Oracle decisions:
 - Language: C (C99).
 - Platforms: Linux as the main platform; the code must be portable, including big-endian hosts (AC-5).
 - Dependencies: libpng only; nothing else required.
-- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`. The old switches `--noswap`, `--debug` and `--log` are dropped.
+- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`; `<rsc-name>` is the input file name without extension and keeps names of several files from colliding; `<index>` is the object index. Types: `icon`, `image`, `cicon_<N>bit` (N = planes of the entry, or 16, 24, 32 for true colour) and `cicon_<N>bit_sel` for the selected image of that entry. The old switches `--noswap`, `--debug` and `--log` are dropped.
+- Behaviour decisions: an `.rsc` file without any exportable object gives a message and a non-zero exit. A colour icon with 9 to 15 planes (at most 8 planes are expected) gives a message and a non-zero exit. For a G_CICON with several colour depths (chain of CICON entries) all depths are exported: one PNG per chain entry, named with its depth, for example `icons_12_cicon_4bit.png` and `icons_12_cicon_8bit.png`; for each entry the normal image and, if the entry has a selected image, the selected image is exported too, for example `icons_12_cicon_8bit.png` and `icons_12_cicon_8bit_sel.png`; the selected image uses the selected mask if the entry has one, otherwise the normal mask; an entry without a selected image yields only the normal PNG, without message or error. Free images (`rsh_frimg`, not referenced by an object) are exported for now, named `<rsc-name>_<k>_freeimage.png` with k counting free images from 0; the owner may remove this feature later.
 - Licence of this project: GPL-3.0-or-later. LGPL code from `ref/` may be adapted into a GPL-3.0-or-later project only by owner decision (see section 9).
 
 ## 6. Repository layout and version control
