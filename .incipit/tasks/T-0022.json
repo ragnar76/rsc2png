@@ -1,0 +1,27 @@
+{
+  "id": "T-0022",
+  "title": "Global output limit PNG_LIMIT and FREEIMAGE_MAX defect handling per applied spec",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "MUST NOT START before proposal P-0007 is applied to SPEC.md (check SPEC.md section 5 contains PNG_LIMIT; otherwise comment and stop). In: a counter of PNG files written per run across export_all, G_ICON, G_IMAGE, CICON entries and free images; at PNG_LIMIT one message, remaining objects skipped, exit non-zero; FREEIMAGE_MAX overflow reported as one object-level defect message, rest skipped, exit non-zero (verify the existing code against the applied text, change only what differs). Out: dedup by content, odd bi_wb handling, portability (separate ticket).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Precondition recorded in the first comment: P-0007 applied, value of PNG_LIMIT read from SPEC.md; the code uses that value as a named constant (single definition, easy to change for tests).",
+    "With a build whose PNG_LIMIT is lowered (compile-time define, e.g. -DPNG_LIMIT=5) a file with more exportable images writes exactly 5 PNGs, prints one message naming the limit, exits non-zero; with the default value a normal file is unaffected (all pngs written, exit 0).",
+    "The count covers object PNGs, _sel PNGs, chain entries and free images together; the PNGs already written before the limit stay; no PNG is written after it.",
+    "A free-image table with more than FREEIMAGE_MAX entries gives one message, entries past the cap skipped, entries before it exported, exit non-zero; behaviour for pointer outside file and damaged BITBLK stays object-level (message, rest exported).",
+    "Limit counter has no unsigned overflow and no memory allocation depends on it; scripts/check.sh build and existing stages still pass; no change to SPEC.md, tests/ or scripts/ (tests come from the tester ticket derived from this one)."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T23:49:37Z",
+  "updated": "2026-12-21T23:49:37Z",
+  "history": [
+    {
+      "at": "2026-12-21T23:49:37Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

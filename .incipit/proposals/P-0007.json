@@ -1,0 +1,20 @@
+{
+  "id": "P-0007",
+  "status": "pending",
+  "created": "2026-12-21T23:49:25Z",
+  "reason": "Records the T-0013 follow-ups (audit decisions 1-4, security F1/F2) and the m68k note. OWNER CHOICES, confirm when applying: (a) global limit PNG_LIMIT = 100000 PNGs per run; real basis: rsrc/ largest file has 388 icons, even with every CICON chain entry and selected image counted this stays far below 100000 (not recomputed by the architect, no run tool; the tester of T-0015 shows the real maxima). Caveat: 65535 G_IMAGE objects (security F2) is below 100000, so this value protects against runaway output only, not against that hostile case; a value near 10000 would. (b) FREEIMAGE_MAX 4096 kept (alternative: drop it). (c) Dedup stays by BITBLK start offset; dedup by content (pdata, wb, hl; security F1, overlapping BITBLKs at o and o+1) is NOT in the proposal, owner may add it. (d) Odd bi_wb: accepted wording proposed, not yet decided by the owner; if rejected, make it an object-level defect instead. Edits: section 5 free-image bullet, new global-limit bullet, bi_wb wording, one line in section 11.",
+  "edits": [
+    {
+      "old": "Free images (`rsh_frimg`, not referenced by an object) are exported for now, named `<rsc-name>_<k>_freeimage.png` with k counting free images from 0; the owner may remove this feature later.",
+      "new": "Free images (`rsh_frimg`, not referenced by an object) are exported for now, named `<rsc-name>_<k>_freeimage.png`; k is the position of the entry in the free-image table counted from 0, and an entry that is skipped leaves a gap in the numbering. Several table entries pointing to the same BITBLK, and entries pointing to a BITBLK that a G_IMAGE object uses, are exported once, at the first position (the object's PNG counts as first); two BITBLKs are the same only if they start at the same file offset. At most FREEIMAGE_MAX = 4096 table entries are processed; more is an object-level defect (one message, the remaining entries are skipped, exit code non-zero). A free-image pointer outside the file or a damaged BITBLK is an object-level defect (the table itself lying outside the file stays file-level). The owner may remove this feature later.\n- Global output limit: at most PNG_LIMIT = 100000 PNG files are written per run, across objects, chain entries and free images. When the limit is reached the tool prints one message, skips all remaining objects and exits non-zero (object-level defect rule: the PNGs already written stay)."
+    },
+    {
+      "old": "(all stored bits, bi_wb is the even row width in bytes)",
+      "new": "(all stored bits; bi_wb is the row width in bytes, normally even; an odd bi_wb is accepted as long as the data bi_wb*bi_hl lies inside the file)"
+    },
+    {
+      "old": "- Mono icon: data bits set where the mask is 0. Proposed: transparent (section 5). Alternative: show them (as EmuTOS does). Owner to confirm.",
+      "new": "- Mono icon: data bits set where the mask is 0. Proposed: transparent (section 5). Alternative: show them (as EmuTOS does). Owner to confirm.\n- Output limits and odd bi_wb (section 5): PNG_LIMIT = 100000 and FREEIMAGE_MAX = 4096 are recommendations; dedup by BITBLK content instead of start offset is not adopted; accepting an odd bi_wb is not yet decided. Owner to confirm."
+    }
+  ]
+}

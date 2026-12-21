@@ -1,0 +1,25 @@
+{
+  "id": "T-0023",
+  "title": "Test gap: BITBLK crafted inside the 36-byte header must be rejected in free-image export",
+  "status": "open",
+  "priority": "P3",
+  "role": "tester",
+  "scope": "In: a case in tests/test_freeimage.py (generator in tests/ as needed): a free-image table entry whose pointer is below 36 (inside RSHDR) and whose 14 header bytes there read as a valid BITBLK (wb, hl nonzero, pdata inside the file), killing the survived mutant 'drop off < RSC_HDR_SIZE' (freeimage.c:54, T-0013 audit). Out: src/, SPEC.md, T-0020 policy tests.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "The crafted file is a structurally valid .rsc (header checks pass, table inside the file) with a pointer value such as 0 or 10 chosen so that the 14 bytes at that offset (header fields, set by the generator to the needed values) decode as a valid BITBLK; the generator documents the byte layout.",
+    "Expected result: no freeimage PNG for that entry, a message, exit non-zero, other valid free images of the same file still exported at their table positions (gap in k); runs on release and ASan/UBSan binary.",
+    "Mutation proof in a scratch copy, in evidence: removing the off < RSC_HDR_SIZE test in freeimage.c makes the new case fail (a PNG appears); scratch copy removed.",
+    "No change to src/ or SPEC.md; case runs in the existing freeimage stage of scripts/check.sh, which fails when the case is made to fail; does not rely on PNG file names beyond the k gap rule of SPEC section 5 (use content or count where names are shortened to 8.3)."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T23:49:49Z",
+  "updated": "2026-12-21T23:49:49Z",
+  "history": [
+    {
+      "at": "2026-12-21T23:49:49Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

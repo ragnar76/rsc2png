@@ -1,0 +1,25 @@
+{
+  "id": "T-0024",
+  "title": "Tests for the global output limit and FREEIMAGE_MAX overflow",
+  "status": "open",
+  "priority": "P3",
+  "role": "tester",
+  "scope": "Must not start before T-0022 is closed (and P-0007 applied). In: tests in tests/ (stage in scripts/check.sh) that build the product with a lowered PNG_LIMIT and check the limit behaviour, and a table with more than 4096 free-image entries. Out: src/, SPEC.md.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Product built with -DPNG_LIMIT=N (small N, built into a scratch build dir, removed afterwards): a file with more than N exportable images yields exactly N PNGs, one limit message, non-zero exit; with exactly N images exit is 0 (no defect), message absent.",
+    "A file whose free-image table has 4097 or more entries (valid pointers) yields at most 4096 free-image PNGs (or fewer where dedup applies), one message, non-zero exit; entries before the cap exported.",
+    "Both cases run on release and ASan/UBSan binary and under timeout; each fails against a scratch mutant of the product (limit off by one; cap removed), shown in evidence, scratch removed.",
+    "Checks count PNGs and compare content, not file names; wired into scripts/check.sh and the stage fails when a case is made to fail; no change to src/ or SPEC.md."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T23:49:49Z",
+  "updated": "2026-12-21T23:49:49Z",
+  "history": [
+    {
+      "at": "2026-12-21T23:49:49Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

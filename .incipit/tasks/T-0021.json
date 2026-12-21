@@ -1,0 +1,26 @@
+{
+  "id": "T-0021",
+  "title": "Make output-file helper in png_out.c compile on m68k-atari-mint-gcc, keep symlink policy on Linux",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: open_output in src/png_out.c (lstat at line 99, O_NOFOLLOW fallback at 86) so all product sources compile with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror (SPEC 5 and 7, AC-5); on Linux the policy stays exactly as now (symlink at output name unlinked, O_NOFOLLOW, 0666). Out: any other behaviour, the global output limit (separate ticket), the check.sh stage (T-0008).",
+  "spec_ref": "SPEC.md#7",
+  "acceptance": [
+    "First reproduce: with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror -c on every file of src/ (libpng include from /usr/m68k-atari-mint), record which file and which symbol fails (expected png_out.c, lstat or feature macros) in evidence; if the toolchain is absent, say so and fix by reading, reported as unverified.",
+    "After the change every src/*.c compiles with that command without warning (no -Wpedantic, that compiler does not know it); the command and its output are in evidence.",
+    "Linux behaviour unchanged: scripts/check.sh stages pngout, icon and iconmore pass as before; a symlink at the output name is still replaced by a regular file, a symlink is never followed (O_NOFOLLOW kept where defined).",
+    "Where the target has no lstat or O_NOFOLLOW the fallback is chosen by feature test (#ifdef or macro), not by a compiler name check that also matches Linux, and the fallback is documented in a comment saying what policy is weaker there and why.",
+    "Native build with the Makefile flags (-Wpedantic included) stays warning-free; no change to SPEC.md, tests/ or scripts/."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T23:49:37Z",
+  "updated": "2026-12-21T23:49:37Z",
+  "history": [
+    {
+      "at": "2026-12-21T23:49:37Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

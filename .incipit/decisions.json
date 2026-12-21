@@ -239,5 +239,17 @@
     "at": "2026-12-21T23:41:51Z",
     "kind": "note",
     "text": "T-0013: tester PASS (0087d96), audit PASS (2cd918c), security review started. Auditor findings for owner/architect: (1) png_out.c:99 uses lstat: m68k-atari-mint-gcc build fails (implicit declaration) although SPEC line 77 requires it to compile; no check.sh stage cross-compiles the product (tests/be/selftest.sh only builds endian_probe.c): recommend implementer ticket (portable symlink handling in png_out.c) + tester ticket (cross-compile stage in check.sh, skip with explicit message if toolchain absent); (2) spec proposal candidates: k = table position with gaps for skipped entries; duplicates (several pointers to same BITBLK or to a BITBLK used by a G_IMAGE) exported once, object PNG counts as first; FREEIMAGE_MAX 4096 (or drop); pointer outside file / damaged BITBLK is object-level; (3) test gap: crafted valid-looking BITBLK inside the header to kill the off<36 mutant."
+  },
+  {
+    "id": "D-0040",
+    "at": "2026-12-21T23:42:57Z",
+    "kind": "note",
+    "text": "T-0013 CLOSED (receipt fb1b578). Closed: T-0001..T-0007, T-0013. Security findings F1/F2 (low): no global output limit; dedup by start offset only; G_IMAGE/G_ICON export has no cap on count (nobs up to 65535 x 16 MiB). Lead recommendation pending owner OK: architect to (1) file one spec proposal: k = table position with gaps; duplicate pointers exported once at first position (object PNG counts first); FREEIMAGE_MAX 4096; pointer outside file/damaged BITBLK object-level; global output limit (recommend total PNG count cap, e.g. 100000; largest real file has 388 icons), (2) create implementer ticket for lstat/m68k portability in png_out.c and tester ticket for cross-compile stage in check.sh, (3) tester ticket for crafted BITBLK in header test. Open owner decisions still: odd bi_wb; 8-plane palette; 16/24/32 bit; hardening st_nlink>1."
+  },
+  {
+    "id": "D-0041",
+    "at": "2026-12-21T23:49:02Z",
+    "kind": "decision",
+    "text": "Owner: yes, give the architect the bundled order: spec proposal (k with gaps, duplicate pointers once, FREEIMAGE_MAX, object-level pointer defects, global output limit), implementer ticket for lstat/m68k portability in png_out.c, tester ticket for cross-compile stage in check.sh, tester ticket for crafted BITBLK-in-header test."
   }
 ]

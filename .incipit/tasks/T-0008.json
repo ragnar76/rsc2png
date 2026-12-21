@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:11:04Z",
+  "updated": "2026-12-21T23:49:49Z",
   "amendments": [
     {
       "n": 1,
@@ -40,6 +40,12 @@
       "at": "2026-12-21T23:11:04Z",
       "kind": "clarification",
       "text": "A4 (architect, owner decision, spec P-0006): partial export is allowed (object-level defects skip that object, exit non-zero, other valid objects exported; file-level defects export nothing). Stage summaries and mutation proofs in this ticket must not assume 'no PNG at all with non-zero exit' for object-level cases; see the rule in T-0007 A9. A sanitizer/timeout/lint mutation must still fail check.sh regardless."
+    },
+    {
+      "n": 5,
+      "at": "2026-12-21T23:49:49Z",
+      "kind": "criterion",
+      "text": "scripts/check.sh gains a stage cross (name free) that compiles every src/*.c with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror (-c or -fsyntax-only is enough; no -Wpedantic, that compiler does not know it; libpng headers from /usr/m68k-atari-mint). If the compiler is not found the stage prints SKIPPED with an explicit message naming the missing tool and does not fail. Must not be started to be closed before T-0021 is closed: until then the stage legitimately fails on png_out.c (lstat); evidence shows the stage failing against the pre-T-0021 tree or a scratch copy with the lstat call re-introduced, passing on the current tree, and failing when a deliberate warning is added to a scratch copy (scratch removed). Same summary format as the other stages. (added A5)"
     }
   ],
   "history": [
@@ -65,6 +71,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A4 clarification"
+    },
+    {
+      "at": "2026-12-21T23:49:49Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A5 criterion"
     }
   ]
 }
