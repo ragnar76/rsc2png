@@ -7,9 +7,12 @@
 
 #include <errno.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+
+#include "rsc.h"
 
 #define RSC2PNG_VERSION "0.1.0"
 #define PATH_MAX_LEN 4096
@@ -173,6 +176,33 @@ static int prepare_outdir(const char *outdir)
     return 0;
 }
 
+/* Load the file and list its objects. PNG writing follows in later tickets. */
+static int run_export(const struct options *opt)
+{
+    struct rsc r;
+    size_t i;
+
+    if (rsc_open(opt->input, &r) != 0)
+        return 1;
+    if (r.nitems == 0) {
+        fprintf(stderr, "rsc2png: '%s': no exportable images or icons found\n", opt->input);
+        rsc_close(&r);
+        return 1;
+    }
+    /* Debug hook for tests: print the object list instead of exporting. */
+    if (getenv("RSC2PNG_LIST") != NULL) {
+        printf("objects: %lu\n", (unsigned long)r.nitems);
+        for (i = 0; i < r.nitems; i++)
+            printf("%u %u\n", r.items[i].index, r.items[i].type);
+        rsc_close(&r);
+        return 0;
+    }
+    fprintf(stderr, "rsc2png: '%s': %lu objects found, export not implemented yet\n",
+            opt->input, (unsigned long)r.nitems);
+    rsc_close(&r);
+    return 1;
+}
+
 int main(int argc, char **argv)
 {
     struct options opt;
@@ -186,7 +216,5 @@ int main(int argc, char **argv)
     if (check_input(opt.input) != 0 || prepare_outdir(opt.outdir) != 0)
         return 1;
 
-    /* RSC parsing and PNG writing follow in later tickets. */
-    fprintf(stderr, "rsc2png: '%s': export not implemented yet\n", opt.input);
-    return 1;
+    return run_export(&opt);
 }
