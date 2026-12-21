@@ -1,7 +1,7 @@
 {
   "id": "T-0006",
   "title": "Mono G_ICON export with mask",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decode ICONBLK (monochrome data and mask, width/height from the structure) to RGBA with alpha from the mask, write one PNG per G_ICON as <rsc>_<index>_icon.png; index is the object-table index. Out: G_IMAGE, colour icons, free images. Builds on docs/research/core-format.md (polarity, mask, ICONBLK layout) and on the PNG writer and reader tickets (T-0003, T-0004).",
@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:00:38Z",
+  "updated": "2026-12-21T23:03:50Z",
   "amendments": [
     {
       "n": 1,
@@ -82,6 +82,14 @@
       "role": "implementer",
       "action": "comment",
       "detail": "RSC2PNG_LIST removed; replacement is hidden option --list-objects (same stdout format). tests/test_reader.py must pass it as an argument instead of env RSC2PNG_LIST. Symlink at target: link removed, file created with O_NOFOLLOW (png_out.c open_output). Doc draft in docs/mono-icon-export.md is uncommitted (docs/ not in implementer paths)."
+    },
+    {
+      "at": "2026-12-21T23:03:50Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 7 criteria pass; audit and security review pending",
+      "evidence": ".incipit/evidence/T-0006-test.md",
+      "sha256": "6ec3eed384590739ce1a74a93f7ba39f2f190cd383c79ff35e64eee1428ce230"
     }
   ]
 }
