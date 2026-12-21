@@ -1,0 +1,26 @@
+{
+  "id": "T-0020",
+  "title": "Icon output policy tests: hard-link write-through, symlinked -o directory, exact exit code for link-to-directory",
+  "status": "open",
+  "priority": "P3",
+  "role": "tester",
+  "scope": "In: tests/test_icon.py (and tests/test_icon_more.py if it fits better): tighten the link-to-directory case to the exact exit code 0, and add cases for the two documented behaviours of docs/mono-icon-export.md, \"Output file policy\". Out: product code, the doc text, any change of the behaviour (tests pin the current, documented behaviour).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Case symlink to a directory at the output name: asserts exit code exactly 0, the link is replaced by a regular PNG file, the directory it pointed to stays empty; no longer accepts 0 or 1. Runs on release and sanitizer binary.",
+    "New case hard link: the output name is a hard link to a file with known content; after the run exit is 0, the output name and the other name both hold the same valid PNG (inode shared, st_nlink still 2), as documented write-through. Runs on release and sanitizer binary.",
+    "New case symlinked -o directory: -o points to a symlink to an existing directory; exit 0 and the PNGs are in the link target; the symlink itself is still a symlink.",
+    "Mutation proof in a scratch copy, shown in evidence: changing the exit code for the link-to-directory case, or making open_output unlink regular files before create, makes the new or tightened cases fail; scratch copy removed.",
+    "No change to src/, SPEC.md or docs/; the new cases run in the existing icon stage of scripts/check.sh (or iconmore, see T-0008) and the stage fails when a case is made to fail."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T23:09:26Z",
+  "updated": "2026-12-21T23:09:26Z",
+  "history": [
+    {
+      "at": "2026-12-21T23:09:26Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

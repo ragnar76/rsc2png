@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:52:01Z",
+  "updated": "2026-12-21T23:09:26Z",
   "amendments": [
     {
       "n": 1,
@@ -28,6 +28,12 @@
       "at": "2026-12-21T22:52:01Z",
       "kind": "criterion",
       "text": "scripts/check.sh gains a reader stage running python3 -I tests/test_reader.py (same stage summary format as pngout), and docs/test-plan.md lists the pngout and reader stages with the criteria or tickets each supports (T-0003, T-0004); both stages are shown passing in the evidence and, like all stages, must also fail when the test program is made to fail."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-21T23:09:26Z",
+      "kind": "criterion",
+      "text": "scripts/check.sh stages icon (tests/test_icon.py), iconmore (tests/test_icon_more.py) and reader are wired in and tests/test_icon_more.py is committed under this ticket (both were left uncommitted after T-0006); each stage uses the same summary format as pngout, is shown passing in the evidence, and fails when its test program is made to fail; docs/test-plan.md lists the icon and iconmore stages with T-0006. (from the T-0006 follow-ups)"
     }
   ],
   "history": [
@@ -41,6 +47,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 clarification, A2 criterion"
+    },
+    {
+      "at": "2026-12-21T23:09:26Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 criterion"
     }
   ]
 }

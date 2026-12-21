@@ -21,7 +21,20 @@
 - The file name derives only from the rsc file name and the object index.
 - A symlink at the target name is never followed: it is removed (the link only, never its
   target) and the file is created anew with `O_NOFOLLOW`, so a link planted between the two steps
-  makes the open fail with a message. An existing regular file is overwritten.
+  makes the open fail with a message. An existing regular file is overwritten. A symlink to a directory at the target name is handled
+like any other symlink: the link is removed, a regular file is created in its place, exit code 0.
+- Known limits (reviewed by security, severity low, not changed in the code):
+  - An existing hard link at the output name is written through: the file is opened with
+    `O_TRUNC`, so the shared inode is overwritten in place and every other name of it changes too.
+    No `st_nlink` check is made. Only someone who can write to the output directory can set this
+    up; on Linux `fs.protected_hardlinks` restricts hard links to foreign files. A hard link or a
+    regular file swapped in between the `lstat`/`unlink` and the `open` behaves the same way.
+  - `O_NOFOLLOW` covers only the last path component. If the `-o` directory (or one of its parent
+    components) is itself a symlink, it is followed and the files are created in its target. The
+    `-o` argument is the user's own input, not file-controlled, and directory creation and `stat`
+    follow it too.
+  - A later hardening step could open the output directory with `O_DIRECTORY|O_NOFOLLOW` and use
+    `openat`; it is not planned for now.
 
 ## Hidden option
 
