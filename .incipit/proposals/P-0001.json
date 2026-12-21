@@ -1,0 +1,12 @@
+{
+  "id": "P-0001",
+  "status": "pending",
+  "created": "2026-12-21T00:08:32Z",
+  "reason": "Records owner decisions (a) .rsc without objects: message, non-zero exit; (b) free images (rsh_frimg) exported for now; (c) names with RSC-name prefix (already in section 5); (d) 9-15 planes: message, non-zero exit (max 8 planes expected). Also closes a gap: SPEC is silent on which depth of a CICON chain is exported; the example name icons_12_cicon_8bit.png suggests the depth is in the name, while AC-1 demands exactly one PNG per G_CICON. OWNER MUST CONFIRM the chain rule and the free-image name before colour export tickets are cut; the proposal states the recommendation (one PNG per G_CICON, the entry with the most planes).",
+  "edits": [
+    {
+      "old": "- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`. The old switches `--noswap`, `--debug` and `--log` are dropped.",
+      "new": "- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`; `<rsc-name>` is the input file name without extension and keeps names of several files from colliding. Types: `icon`, `image`, `cicon_<n>bit`. The old switches `--noswap`, `--debug` and `--log` are dropped.\n- Behaviour decisions: an `.rsc` file without any exportable object gives a message and a non-zero exit. A colour icon with 9 to 15 planes (at most 8 planes are expected) gives a message and a non-zero exit. For a G_CICON with several colour depths (chain of CICON entries) exactly one PNG is written: the entry with the most planes, named with its depth, for example `icons_12_cicon_8bit.png`. Free images (`rsh_frimg`, not referenced by an object) are exported for now, named `<rsc-name>_<k>_freeimage.png` with k counting free images from 0; the owner may remove this feature later and they are not counted in AC-1."
+    }
+  ]
+}

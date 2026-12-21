@@ -1,0 +1,27 @@
+{
+  "id": "T-0006",
+  "title": "Mono G_ICON export with mask",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: decode ICONBLK (monochrome data and mask, width/height from the structure) to RGBA with alpha from the mask, write one PNG per G_ICON as <rsc>_<index>_icon.png; index is the object-table index. Out: G_IMAGE, colour icons, free images. Builds on docs/research/core-format.md (polarity, mask, ICONBLK layout) and on the PNG writer and reader tickets (T-0003, T-0004).",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "Mono icon generator file (tester ticket on generators) is exported pixel-exact incl. alpha following the mask (AC-2, AC-4) via tests/pngcmp.py.",
+    "Icon data and mask extents are checked against the file size before reading; icons with width or height 0 or larger than a documented limit give a message and non-zero exit (AC-6).",
+    "Object count of icons in a multi-object file equals PNG count of type icon (AC-1).",
+    "Output byte-identical in the big-endian cross build (checked later in the AC-5 ticket; here: no host-endian dependence by inspection).",
+    "Builds warning-free with gcc and clang; ASan/UBSan run on the synthetic cases is clean; scripts/check.sh runs clean."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

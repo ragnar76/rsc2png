@@ -1,0 +1,26 @@
+{
+  "id": "T-0003",
+  "title": "PNG writer with error handling and output naming",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: src/png_out.c/.h adopting the PNG writer of legacy/main.c:32-45 (own code of the owner, SPEC.md#10 'adopt'), extended with checked libpng setup, setjmp error handling, fclose/ remove of partial files on failure, RGBA 8-bit output from a caller-supplied pixel buffer; function building the name <rsc-name>_<index>_<type>.png (rsc-name = input file name without directory and extension). Out: any .rsc parsing. Builds on T-0001.",
+  "spec_ref": "SPEC.md#10",
+  "acceptance": [
+    "Unit-style check (C test driver or small CLI hook, no product behaviour needed) writes a known RGBA buffer and the PNG decodes to exactly that buffer (tests/pngcmp.py).",
+    "Write failure (read-only or non-existent directory, full-device simulated by /dev/full path) returns an error, prints a message and leaves no partial file; no crash under ASan/UBSan.",
+    "Name builder yields icons_12_cicon_8bit.png for rsc 'dir/icons.rsc', index 12, type 'cicon_8bit'; also for 'ICONS.RSC' and names with several dots ('a.b.rsc' gives prefix 'a.b'); overlong names are rejected with an error rather than truncated silently (checked with a buffer-size test).",
+    "Compiles with -std=c99 -Wall -Wextra -Werror under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean.",
+    "No libpng calls outside png_out.c; no code taken from ref/."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

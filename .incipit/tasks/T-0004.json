@@ -1,0 +1,29 @@
+{
+  "id": "T-0004",
+  "title": "Byte-safe reader and RSHDR / object-table validation",
+  "status": "open",
+  "priority": "P1",
+  "role": "implementer",
+  "scope": "In: src/rsc.c/.h loading the whole file into memory, endian-independent accessors (be16/be32 by byte shifts, no struct casts, no unaligned access), RSHDR parsing and validation of every offset/count/size against the file length (overflow-safe), object table iteration with bounds checks, listing of exportable objects (G_ICON, G_CICON, G_IMAGE) and an error when there are none. Out: decoding of image data, CICON chains. Builds on docs/research/core-format.md (to be written by the researcher before this ticket starts) and T-0001.",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "Every header field used (object, tree, ted, icon, bitblk, frstr, frimg, string, imdata offsets, nobs, ntree, file size) is range-checked with overflow-safe arithmetic; violations give a message naming the field and a non-zero exit (AC-6).",
+    "Reads of 8/16/32 bit values use byte accessors only; no pointer cast of the file buffer to a struct or wider type (checked by inspection and by a ubsan -fsanitize=alignment run).",
+    "A .rsc with zero exportable objects prints a message and exits non-zero (owner decision), checked with the generator file from the object-less test case.",
+    "Truncated and zero-length files, header-only files and counts larger than the file give message and non-zero exit within 10 s under ASan/UBSan (the existing truncation cases of tests/run_tests.py pass).",
+    "Valid synthetic files from the generator tests are accepted and the object count equals the expected count (debug hook or test driver); no PNG output required yet.",
+    "Allocation sizes derived from file data are bounded by the file length; limits documented in a comment at the allocation site.",
+    "Builds warning-free with gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

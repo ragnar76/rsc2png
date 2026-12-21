@@ -1,0 +1,28 @@
+{
+  "id": "T-0010",
+  "title": "CICONBLK / CICON parsing with bounds checks and cycle-safe chain",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: src/cicon.c/.h parsing of the variable-size CICONBLK (ICONBLK + extension) and its chain of CICON entries (planes, colour data, mask, selected data/mask), every offset and size bounds-checked, chain walk bounded by entry count and visited-offset check, 9-15 planes rejected. Out: pixel decoding and PNG output. Builds on docs/research/colour-icons.md (to be written by the researcher before this ticket starts), T-0004.",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "Valid chains from the generator parse to the expected entry count, planes and data extents (test driver or debug hook, named in evidence).",
+    "A cyclic chain (self-reference, two-entry cycle) terminates with message and non-zero exit within 10 s (AC-6).",
+    "Next-pointer, data, mask and size values beyond the file end or overflowing arithmetic give message and non-zero exit; no read outside the buffer under ASan/UBSan.",
+    "9 to 15 planes: message and non-zero exit (owner decision d); planes 0 and above 32 bit-depth markers handled as errors unless valid true colour per colour-icons.md.",
+    "No struct overlay on the file buffer; byte accessors from T-0004 only.",
+    "Builds warning-free with gcc, clang and m68k-atari-mint-gcc; check.sh and lint run clean."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

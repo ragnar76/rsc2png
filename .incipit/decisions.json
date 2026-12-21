@@ -22,5 +22,30 @@
     "at": "2026-12-20T23:48:59Z",
     "kind": "note",
     "text": "Retry after owner enabled researcher (D-0003) still BLOCKED: task_create server refuses role 'researcher'. Likely the incipit MCP server process predates the change and needs restart. No tickets created. After restart, re-send architect with the same plan order (D-0001; 17 tickets, order as in plan). Existing test harness already in tests/ (run_tests.py, rscgen.py, pngcmp.py, check_real.py, tests/be/) — architect should consider this when cutting tester tickets."
+  },
+  {
+    "id": "D-0005",
+    "at": "2026-12-20T23:51:57Z",
+    "kind": "note",
+    "text": "Attempt 3: researcher still refused by task_create after Claude Desktop restart. T-0001 (Skeleton and CLI, implementer, P1, audit_required) was created and committed (2c388b8). Tickets 1,2 (research) and 4-17 of plan D-0001 NOT created. Owner decision pending: accept shifted ids (T-0001 skeleton, research next) or withdraw T-0001 and recreate in planned order. Architect also suggests extra tester tickets: sanitizer/timeout/lint in scripts/check.sh, and docs/test-plan.md."
+  },
+  {
+    "id": "D-0006",
+    "at": "2026-12-20T23:52:26Z",
+    "kind": "note",
+    "text": "Root cause of D-0002/D-0004/D-0005 found: not a stale server. In plugin 0.1.7 the researcher has no ticket state by design (protocol.md: \"It has no ticket state of its own\"; task_create and task_status accept only implementer/tester, server/src/tools.rs:395,491). Research is ordered with `order: research` and written to docs/research/. Proposal to owner: keep T-0001 (accept shifted ids), run the two research questions (core format; colour icons) as research orders, then let the architect cut the remaining tickets using the research notes. Awaiting owner answer.",
+    "ref": "T-0001"
+  },
+  {
+    "id": "D-0007",
+    "at": "2026-12-21T00:07:20Z",
+    "kind": "decision",
+    "text": "Owner (a): .rsc without objects -> message and exit code non-zero. (b): export free images (rsh_frimg) for now; owner will review, feature may be removed or kept later. (c): file names <rsc-name>_<index>_<typ>.png, e.g. icons_12_cicon_8bit.png; RSC-name prefix avoids collisions across several files (which depths of a CICON chain are exported was not stated beyond the example with depth in the name; architect to propose via spec_propose if SPEC is silent). (d): max 8 planes expected; 9-15 planes -> message and exit non-zero. (e): the reference PNGs may be used (approval given in general terms; applies to the frozen reference PNGs ticket). Also: owner wants the two extra tester tickets (sanitizer/timeout/lint in scripts/check.sh; docs/test-plan.md). T-0001 stays; withdrawing it is the owner's last resort."
+  },
+  {
+    "id": "D-0008",
+    "at": "2026-12-21T00:07:59Z",
+    "kind": "note",
+    "text": "Root cause of researcher refusal: by design, not a bug. Server 0.1.7 (~/.claude/plugins/cache/incipit/incipit/0.1.7/server/src/tools.rs:395) hard-codes task_create roles to implementer|tester. Researcher is not a ticket role; lead sends it with order: research on a precise question, results in docs/research/. Plan change: no research tickets; lead orders research directly; implementer tickets reference docs/research/ results in their text. Architect re-sent for remaining tickets (T-0001 stays) plus 2 extra tester tickets (check.sh sanitizer/timeout/lint; docs/test-plan.md)."
   }
 ]

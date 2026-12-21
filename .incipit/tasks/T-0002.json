@@ -1,0 +1,26 @@
+{
+  "id": "T-0002",
+  "title": "Test generators: mono G_ICON, G_IMAGE, free image and object-less .rsc files with expected-result cases",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: extend tests/rscgen.py (no third-party code) with generators for G_ICON, G_IMAGE (BITBLK), a free image (rsh_frimg, not referenced by an object), a file with zero objects, and several objects in one file; add cases with known pixel grids and PNG counts to tests/run_tests.py. Out: colour icons (separate ticket), broken files, product code. Builds on docs/research/core-format.md (to be written by the researcher before this ticket starts).",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "rscgen.py produces files for: mono icon with partly masked pixels, G_IMAGE with a non-multiple-of-16 width, a file with 3 mixed objects, a file with a free image only, and a file with no objects; header layout and polarity follow docs/research/core-format.md (checked by inspection, quoted section named in the generator docstring).",
+    "run_tests.py gains cases for AC-1 (PNG count equals object count for the multi-object file), AC-2 (pixel-exact grid for icon and image via tests/pngcmp.py), AC-4 (alpha follows mask) and the owner decision: an object-less .rsc gives a message on stderr, non-zero exit and no PNG.",
+    "Free-image case: asserts only that the free image yields one additional PNG (name not checked, since names are shortened on the Atari).",
+    "The new cases fail against a stub binary that writes no PNGs and exits 0, shown in the evidence (as was done for the existing cases).",
+    "tests/run_tests.py selftest stage still passes; no case relies on file names beyond the PNG count and content."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

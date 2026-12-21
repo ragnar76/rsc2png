@@ -1,0 +1,26 @@
+{
+  "id": "T-0008",
+  "title": "check.sh: sanitizer build, timeouts and lint integration",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: scripts/check.sh, scripts/build.sh, scripts/lint.sh and Makefile target(s) as far as the tester may write them: ASan+UBSan build of the product, all runs of tests/run_tests.py also against that binary, a hard timeout per product invocation, cppcheck/clang/gcc -fanalyzer lint as a failing stage with a stage summary and clear SKIPPED messages for missing tools. Out: product code (Makefile edits, if outside tester paths, are requested from the implementer in a comment).",
+  "spec_ref": "SPEC.md#7",
+  "acceptance": [
+    "scripts/check.sh runs stages build, lint, selftest, be-env, test (release and sanitizer binary), realfiles and exits non-zero if any stage fails; a SKIPPED stage is printed as such and does not fail.",
+    "A deliberately introduced out-of-bounds read in a scratch copy of the source is reported by the sanitizer stage and fails check.sh; same for a hang (timeout stage); both shown in evidence and the scratch copy removed.",
+    "Lint stage fails on a deliberately introduced defect in a scratch copy and passes on the current tree.",
+    "Every product invocation in the test stages goes through timeout (value documented, default 10 s).",
+    "No change to SPEC.md or product code by this ticket."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

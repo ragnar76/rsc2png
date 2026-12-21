@@ -1,0 +1,26 @@
+{
+  "id": "T-0005",
+  "title": "Test generators: broken and hostile .rsc files (AC-6) except CICON chains",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: extend tests/rscgen.py with a corruption layer on valid generated files (bad header offsets and counts, offsets pointing past the end, overlapping tables, huge nobs/width/height, data pointer beyond end, odd sizes, truncation at every header boundary) and add run_tests.py cases: message on stderr, non-zero exit, no signal exit, timeout 10 s. Out: CICON chain faults (colour-icon generator ticket), product code. Builds on docs/research/core-format.md.",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "At least one case per corrupted field class: each RSHDR offset, nobs, an object's spec offset, icon width/height/data/mask offsets, bitblk width/height/data offset; all deterministic (fixed seed documented).",
+    "Each case asserts non-zero exit status below 128 (no signal), non-empty stderr and no PNG written, under 'timeout 10'.",
+    "The runner can run the same cases against a sanitizer binary (build/rsc2png-san or as named by the Makefile) via an option.",
+    "Cases fail against a stub that exits 0 and against a stub that raises SIGSEGV, shown in evidence.",
+    "Docstring lists each case and the AC-6 aspect it covers."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:09:16Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:09:16Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}
