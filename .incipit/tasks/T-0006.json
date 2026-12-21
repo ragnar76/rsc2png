@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:06:06Z",
+  "updated": "2026-12-21T23:06:19Z",
   "amendments": [
     {
       "n": 1,
@@ -114,6 +114,14 @@
       "detail": "Independent recheck: src unchanged since 77dd9f1; notes only (hard link write-through undocumented/untested, untracked test_icon_more.py).",
       "evidence": ".incipit/evidence/T-0006-audit-recheck.md",
       "sha256": "39b13be7a1d60a8fdf3dab42f0df36c59ea6a0fa2d49be788a7fa3a59d56e156"
+    },
+    {
+      "at": "2026-12-21T23:06:19Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "Independent re-review: no high/medium findings; hard link and symlinked outdir are low notes",
+      "evidence": ".incipit/evidence/T-0006-security-recheck.md",
+      "sha256": "4d84f34e86865aab39c342e140cd79d4ea881d817ecc6b85ddbbbc78fad34cec"
     }
   ]
 }
