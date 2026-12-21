@@ -190,6 +190,13 @@ def limit_cases(b, tag, d):
               ok and msg is None, str(msg))
         for f in pngs:
             os.remove(f)
+    # one past the limit with COMPLETE data: only the limit can reject it (not the extent check)
+    for w, h in ((2049, 1), (1, 2049), (2049, 2)):
+        blob, _ = icon_file(w, h)
+        r, pngs, _ = export(b, d, blob)
+        check("AC-2/6 %s: complete %dx%d icon (one past the 2048 limit) -> message naming the limit, exit 1, no PNG"
+              % (tag, w, h), rejects(r, pngs) and b"2048" in r.stderr,
+              "" if r is None else "exit %d, %d png, %r" % (r.returncode, len(pngs), r.stderr[:100]))
     # a bad icon does not stop the others: first icon broken, second still exported, exit 1
     two = [("icon", grid(16, 4, lambda x, y: x == y), grid(16, 4, lambda x, y: True)),
            ("icon", grid(16, 4, lambda x, y: x != y), grid(16, 4, lambda x, y: x < 8))]
