@@ -22,6 +22,14 @@ int png_out_name(char *buf, size_t size, const char *rsc_path, unsigned long ind
  * else a message on stderr and -1. */
 int png_out_join(char *path, size_t size, const char *outdir, const char *name);
 
+/* Global output limit: at most PNG_LIMIT PNG files are written per run, counted
+ * in png_out_write (the one place every exporter goes through). Overridable at
+ * build time with -DPNG_LIMIT=N. Once the limit is reached png_out_write prints
+ * one message (the first refusal only), writes nothing and returns -1. */
+#ifndef PNG_LIMIT
+#define PNG_LIMIT 100000ul
+#endif
+
 /* Write a w x h 8-bit RGBA image (rgba holds w*h*4 bytes, row by row, no
  * padding) to path. Returns 0 on success. On any failure a message naming the
  * path is written to stderr, a partial regular file is removed, and -1 is

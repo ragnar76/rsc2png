@@ -263,5 +263,11 @@
     "at": "2026-12-21T23:50:28Z",
     "kind": "decision",
     "text": "Owner applied P-0007 unchanged (PNG_LIMIT 100000, FREEIMAGE_MAX 4096, dedup by start offset, odd bi_wb accepted if data inside the file). Interpreted as acceptance of those values; owner did not comment on the F2 note (10000 would also cover 65535 G_IMAGE objects). SPEC.md commit pending (owner)."
+  },
+  {
+    "id": "D-0044",
+    "at": "2026-12-21T23:57:51Z",
+    "kind": "note",
+    "text": "T-0021 CLOSED (receipt de2d3af). Closed: T-0001..T-0007, T-0013, T-0021. Follow-ups: correct O_NOFOLLOW comment in png_out.c (mintlib defines it only under __USE_GNU) with T-0008 or small ticket; owner decision whether SPEC section 7 states the weaker symlink policy on the Atari target (wording proposed in .incipit/evidence/T-0021-audit.md); T-0008 may now proceed. Next: T-0022 to implementer."
   }
 ]

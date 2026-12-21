@@ -114,11 +114,31 @@ static FILE *open_output(const char *path)
     return fp;
 }
 
+static unsigned long png_written; /* PNG files written so far, never above PNG_LIMIT */
+static int limit_told;            /* the limit message was printed */
+
+/* 1 if no further PNG may be written; prints the message on the first refusal. */
+static int limit_hit(const char *path)
+{
+    if (png_written < (unsigned long)PNG_LIMIT)
+        return 0;
+    if (!limit_told) {
+        fprintf(stderr,
+                "rsc2png: output limit of %lu PNG files reached, remaining objects skipped "
+                "(first skipped: '%s')\n",
+                (unsigned long)PNG_LIMIT, path ? path : "(null)");
+        limit_told = 1;
+    }
+    return 1;
+}
+
 int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsigned h)
 {
     FILE *fp;
     const char *why;
 
+    if (limit_hit(path))
+        return -1;
     if (!valid_image(path, rgba, w, h)) {
         fprintf(stderr, "rsc2png: cannot write '%s': invalid image\n", path ? path : "(null)");
         return -1;
@@ -134,8 +154,10 @@ int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsig
         why = strerror(errno != 0 ? errno : EIO);
     if (fclose(fp) != 0 && why == NULL)
         why = strerror(errno != 0 ? errno : EIO);
-    if (why == NULL)
+    if (why == NULL) {
+        png_written++;
         return 0;
+    }
     fprintf(stderr, "rsc2png: cannot write '%s': %s\n", path, why);
     drop_partial(path);
     return -1;
