@@ -2,7 +2,7 @@
 
 State tested: HEAD 967155c, src/ unchanged since implementer commit 77dd9f1. Uncommitted at test
 time: scripts/check.sh (two new stages, see below). tests/test_reader.py, tests/test_icon.py and
-docs/mono-icon-export.md were already committed by other role commits (4868c90, 5ecc22a) when I looked.
+docs/mono-icon-export.md were already committed by other role commits (test_reader.py in a153843, docs file in 4868c90) when I looked.
 Builds: build/rsc2png (gcc, -Werror) and build/rsc2png-san (ASan+UBSan) via scripts/build.sh.
 
 ## Changes by me in tests/ and scripts/
@@ -49,7 +49,7 @@ Builds: build/rsc2png (gcc, -Werror) and build/rsc2png-san (ASan+UBSan) via scri
 Checked against icon.c, png_out.c, main.c: rules, limits (2048), stride, order of checks, symlink policy, the
 `--list-objects` format ("objects: N", "<index> <type>") and "other types skipped with a note, exit stays 0" are accurate.
 It says "34-byte ICONBLK (the 36-byte variant only adds an unused word)": consistent with RSC_ICONBLK_SIZE 34.
-The file is committed (git log shows it in 5ecc22a); the tester has no write right on docs/ except docs/test-plan.md, so
+The file is committed (git log shows it in 4868c90); the tester has no write right on docs/ except docs/test-plan.md, so
 I did not touch it.
 
 ## Verdict
