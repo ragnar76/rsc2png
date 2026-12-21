@@ -1,4 +1,4 @@
-"""T-0004 checks: reader and RSHDR/object-table validation (uses RSC2PNG_LIST=1 hook).
+"""T-0004 checks: reader and RSHDR/object-table validation (uses the hidden option --list-objects).
 
 Object counts come from tests/count_objects.py (independent oracle).
 Run: python3 -I tests/test_reader.py   (exit 1 on any FAIL, rsrc missing -> SKIPPED lines)
@@ -28,10 +28,9 @@ def check(name, ok, detail=""):
 
 def run(b, path, cwd, env_list=True):
     env = dict(os.environ, UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
-    if env_list:
-        env["RSC2PNG_LIST"] = "1"
+    args = ["--list-objects"] if env_list else []
     try:
-        return subprocess.run([b, "-o", os.path.join(cwd, "o"), path], cwd=cwd, env=env,
+        return subprocess.run([b] + args + ["-o", os.path.join(cwd, "o"), path], cwd=cwd, env=env,
                               capture_output=True, timeout=10)
     except subprocess.TimeoutExpired:
         return None
