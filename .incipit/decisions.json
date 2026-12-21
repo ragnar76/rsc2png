@@ -163,5 +163,11 @@
     "at": "2026-12-21T23:02:09Z",
     "kind": "note",
     "text": "T-0005 is CLOSED (receipt 2fe88f4, closed 23:01:51, tree_clean: no) before this lead ordered the close; history shows two audit PASS entries (23:01:31, 23:01:48) and 'tester closed'. Same pattern as T-0003: a second flow audits and closes tickets right after the tester verdict. Lead's own auditor reported PASS (evidence .incipit/evidence/T-0005-audit.md). Audit notes: separate files instead of extending rscgen.py (acceptable); 10 pending cases (control + 9 bitblk) must turn PASS with G_IMAGE export — add to T-0007; 'reject' classification (e.g. bitblk-wb-0) is tester judgement. Receipt says tree_clean no (uncommitted implementer files at that time). Owner still to check for a second session."
+  },
+  {
+    "id": "D-0028",
+    "at": "2026-12-21T23:02:59Z",
+    "kind": "note",
+    "text": "Architect found T-0007 already amended with A6-A8 (commit 4868c90: tester classifies the 9 bitblk cases incl. bitblk-wb-0; all 10 PENDING cases must be PASS) — not ordered by this lead; another sign that a second lead/automation is acting on the repo. Lead added T-0013 crit 7, T-0012 crit 6, T-0011 clarification (967155c): no 'not exported yet' skips may remain after export tickets."
   }
 ]
