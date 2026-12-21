@@ -139,5 +139,11 @@
     "kind": "question",
     "text": "Owner: Spec proposal P-0004 (mono pixels: ib_char/bi_color ignored, data1+mask1 = black, data0+mask1 = white, mask0 = alpha 0; G_IMAGE black/white alpha 255; MSB first; width/height 0 or data/mask out of file -> message, non-zero exit). Open: data bits set while mask is 0 -> transparent (architect and lead recommend) or visible (EmuTOS draws them)? Apply with `~/.incipit/bin/incipit spec apply P-0004`, then owner commits SPEC.md. T-0006 and T-0007 must not start before. Note: session rsc2png-tickets filed P-0004 and edited T-0002/6/7/8 (32e1544) on its own initiative while the lead had asked for the mono colour decision from the owner; it also has T-0002/T-0005 running with the tester. Lead did not give those orders.",
     "ref": "P-0004"
+  },
+  {
+    "id": "D-0024",
+    "at": "2026-12-21T22:55:21Z",
+    "kind": "decision",
+    "text": "Owner: close T-0002 and have the architect file a proposal for the G_IMAGE width rule (recommended: bi_wb*8 pixels, not ob_width; 20 px wide image gives 32 px PNG)."
   }
 ]
