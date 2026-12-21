@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:55:41Z",
+  "updated": "2026-12-21T23:02:34Z",
   "amendments": [
     {
       "n": 1,
@@ -46,6 +46,18 @@
       "at": "2026-12-21T22:55:41Z",
       "kind": "criterion",
       "text": "Pixel size rule (P-0005): PNG width equals bi_wb*8 and height bi_hl regardless of ob_width/ob_height; checked with the T-0002 case where ob_width (20) differs from bi_wb*8 (32)."
+    },
+    {
+      "n": 6,
+      "at": "2026-12-21T23:02:34Z",
+      "kind": "clarification",
+      "text": "A6: Closing the PENDING cases of T-0005. The control case (valid file, must export) and the 9 bitblk cases that T-0005 left PENDING because G_IMAGE was not exported yet become real PASS/FAIL checks with this ticket. Product behaviour for rejected cases: message on stderr, non-zero exit, no output file for that object, no crash (ASan/UBSan clean)."
+    },
+    {
+      "n": 7,
+      "at": "2026-12-21T23:02:34Z",
+      "kind": "criterion",
+      "text": "The tester of T-0007 judges, case by case, whether each of the 9 bitblk broken cases (for example bitblk-wb-0) really has to be rejected under SPEC.md section 5 and AC-6, and records the classification (must reject / must not reject, with the spec passage) in the T-0007 test evidence. This is the tester's classification; the auditor only noted it in T-0005. If the tester finds a case misclassified, the tester corrects the case in tests/ and reports it, without changing the product rule; a spec gap is reported to the owner, not decided by the tester or implementer."
     }
   ],
   "history": [
@@ -71,6 +83,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A4 clarification, A5 criterion"
+    },
+    {
+      "at": "2026-12-21T23:02:34Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A6 clarification, A7 criterion"
     }
   ]
 }

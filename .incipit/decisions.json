@@ -157,5 +157,11 @@
     "at": "2026-12-21T23:01:31Z",
     "kind": "note",
     "text": "Duplicate workers: at the same time the lead (this session) and session rsc2png-tickets (local_07e77d03) each started a tester for T-0006 (verify) and an auditor for T-0005. Lead cannot stop workers. Ticket states at that moment: T-0005 accepted (tester PASS, audit pending), T-0006 implemented. Check afterwards for overwritten evidence and double verdicts. Owner to decide that only one session steers tickets (lead recommended); rsc2png-tickets should receive no orders. P-0004 and P-0005 now applied in SPEC.md (uncommitted). Next after T-0006 verify: auditor, then security (security_required), then tester close; T-0005: tester close after audit."
+  },
+  {
+    "id": "D-0027",
+    "at": "2026-12-21T23:02:09Z",
+    "kind": "note",
+    "text": "T-0005 is CLOSED (receipt 2fe88f4, closed 23:01:51, tree_clean: no) before this lead ordered the close; history shows two audit PASS entries (23:01:31, 23:01:48) and 'tester closed'. Same pattern as T-0003: a second flow audits and closes tickets right after the tester verdict. Lead's own auditor reported PASS (evidence .incipit/evidence/T-0005-audit.md). Audit notes: separate files instead of extending rscgen.py (acceptable); 10 pending cases (control + 9 bitblk) must turn PASS with G_IMAGE export — add to T-0007; 'reject' classification (e.g. bitblk-wb-0) is tester judgement. Receipt says tree_clean no (uncommitted implementer files at that time). Owner still to check for a second session."
   }
 ]
