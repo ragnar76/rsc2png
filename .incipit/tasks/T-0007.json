@@ -15,12 +15,44 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T22:52:01Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "clarification",
+      "text": "Rule (spec proposal P-0004, SPEC section 5 'Mono pixels'): bi_color is ignored. RGBA output: data=1 -> (0,0,0,255), data=0 -> (255,255,255,255), every pixel alpha 255 (no mask). MSB first; bb_wb is the row width in bytes, bi_wb*8 bits per row stored, output pixel width from bi_wb*8 unless docs/research/core-format.md names a separate pixel width (tester generator and research note decide; padding bits not output beyond that). Do not cut code against this until P-0004 is applied."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "criterion",
+      "text": "Security (T-0004-security.md): bi_pdata is range-checked with range_ok(size, off, bytes_per_row*h, 1), the size computed in unsigned long with overflow checks (no wrap on 32-bit); the 14-byte BITBLK record is checked before reading its fields; width or height 0 is rejected; w*h*4 is capped (same documented limit as T-0006) before the RGBA buffer is allocated."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "criterion",
+      "text": "Output file policy and symlink behaviour are shared with T-0006 (same helper, same documented policy); if T-0007 is built first, it implements the policy and the RSC2PNG_LIST hook removal described in T-0006; the same policy test case is accepted for both."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T22:52:01Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
+    },
+    {
+      "at": "2026-12-21T22:52:01Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 criterion"
     }
   ]
 }

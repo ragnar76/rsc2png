@@ -16,12 +16,44 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T22:52:01Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "clarification",
+      "text": "Rule (spec proposal P-0004, SPEC section 5 'Mono pixels'): ib_char colour is ignored. RGBA output: data=1 and mask=1 -> (0,0,0,255); data=0 and mask=1 -> (255,255,255,255); mask=0 -> alpha 0 whatever the data bit (pending owner confirmation, SPEC section 11). MSB first, pixel width from ib_wicon. Do not cut code against this until P-0004 is applied."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "criterion",
+      "text": "Security (T-0004-security.md): the real ICONBLK record length (34 vs 36 bytes, per docs/research/core-format.md) is range-checked with range_ok before any field read; ib_pdata and ib_pmask are each checked as range_ok(size, off, ((w+15)/16*2)*h, 1) with the size computed in unsigned long with overflow checks (no wrap on 32-bit); w=0 or h=0 is rejected; w*h*4 is capped (documented limit) before the RGBA buffer is allocated; ib_ptext and other text offsets are not dereferenced."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "criterion",
+      "text": "Output file policy: the file name derives only from rsc name and object index; the output file is opened so that a pre-existing symlink is not followed (e.g. remove-then-create with exclusive create, or refuse with a message); behaviour documented in docs/ and covered by a test case with a symlink at the target name. The RSC2PNG_LIST environment hook in src/main.c is removed (or replaced by a hidden command-line option) in this ticket, and the tests that use it are switched by the tester accordingly or the replacement is documented in a comment on this ticket."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T22:52:01Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
+    },
+    {
+      "at": "2026-12-21T22:52:01Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 criterion"
     }
   ]
 }

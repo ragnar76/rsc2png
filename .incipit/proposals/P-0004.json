@@ -1,0 +1,20 @@
+{
+  "id": "P-0004",
+  "status": "pending",
+  "created": "2026-12-21T22:51:48Z",
+  "reason": "Owner decision: mono G_ICON and G_IMAGE are exported in black/white (data bit 1 = black, mask bit 1 = opaque), not in the foreground colour of ib_char/bi_color. Recorded in section 5 and AC-2. Open for owner (listed in section 11, architect recommends 'transparent'): data bits set where the mask is 0 are transparent (alpha follows the mask, AC-4; matches tests/rscgen.py and legacy); EmuTOS would paint them.",
+  "edits": [
+    {
+      "old": "- Licence of this project: GPL-3.0-or-later. LGPL code from",
+      "new": "- Mono pixels (G_ICON and G_IMAGE): the colour in ib_char / bi_color is ignored; the PNG is RGBA with fixed black and white. G_ICON: data bit 1 and mask bit 1 gives opaque black (0,0,0,255); data bit 0 and mask bit 1 gives opaque white (255,255,255,255); mask bit 0 gives a fully transparent pixel (alpha 0) whatever the data bit is, with colour channels 255,255,255. G_IMAGE has no mask: data bit 1 gives opaque black, data bit 0 opaque white, every pixel alpha 255. Bits are read most significant bit first; width is the pixel width from the structure (padding bits to the 16-bit row boundary are not output). A mono object with width or height 0, or whose data or mask lies outside the file, gives a message and a non-zero exit.\n- Licence of this project: GPL-3.0-or-later. LGPL code from"
+    },
+    {
+      "old": "| AC-2 | Mono icons and mono images are exported pixel-exact. |",
+      "new": "| AC-2 | Mono icons and mono images are exported pixel-exact as black/white RGBA (section 5, mono pixels), independent of ib_char / bi_color. |"
+    },
+    {
+      "old": "spec is approved.\n",
+      "new": "spec is approved.\n\n- Mono icon: data bits set where the mask is 0. Proposed: transparent (section 5). Alternative: show them (as EmuTOS does). Owner to confirm.\n"
+    }
+  ]
+}

@@ -15,12 +15,32 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T22:52:01Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "clarification",
+      "text": "Current state of scripts/check.sh: stages build, lint, selftest, be-env, pngout (tests/test_png_out.py, added with T-0003), test, realfiles. Keep pngout; do not duplicate it."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T22:52:01Z",
+      "kind": "criterion",
+      "text": "scripts/check.sh gains a reader stage running python3 -I tests/test_reader.py (same stage summary format as pngout), and docs/test-plan.md lists the pngout and reader stages with the criteria or tickets each supports (T-0003, T-0004); both stages are shown passing in the evidence and, like all stages, must also fail when the test program is made to fail."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T22:52:01Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
     }
   ]
 }

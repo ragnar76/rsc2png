@@ -114,5 +114,17 @@
     "kind": "note",
     "text": "T-0003 closed (receipt 7b52b35, receipt commit 428618d). Process note: the lead ran tester/auditor/close for T-0003 itself while session rsc2png-tickets (local_07e77d03) had also handed it to a tester, so two testers overlapped (evidence file overwritten 2364dcc and restored byte-for-byte aa5f2b7; hash in receipt matches). No second owner session exists. From now on only the lead session steers tickets; rsc2png-tickets gets no orders unless the owner says so. Auditor checked unchanged-since via git (2b5cb11); no re-audit needed. Tester added check.sh stage 'pngout'. Still open for owner: 8-plane palette reference; drop 16/24/32 bit (AC-3, T-0012)?; mono colours black/white vs ib_char/bi_color (blocks T-0006); push of local commits; commit SPEC.md. Notes for later tickets: symlink/overwrite policy for output files (fopen follows symlinks); architect may update T-0003 scope text to name outname.c; follow-ups of D-0017 (T-0008 check.sh wiring, security hints into T-0006/7/10/11/13) still to hand to architect.",
     "ref": "T-0003"
+  },
+  {
+    "id": "D-0020",
+    "at": "2026-12-21T22:50:40Z",
+    "kind": "note",
+    "text": "T-0003 is CLOSED (receipt 7b52b35, closed 22:49:08) — closed by a parallel flow (tester close + auditor audit at 22:48) not ordered by this lead; origin of that parallel flow unknown (owner unsure whether another session is running). Independent re-audit by this lead's auditor: PASS (evidence .incipit/evidence/T-0003-audit-recheck.md, a4e73ac), src unchanged since 7205d67, evidence hashes match receipt, scripts/check.sh stage pngout (one line, runs tests/test_png_out.py) harmless. task_audit refused re-audit since ticket closed (not recorded on ticket). Open: find and stop any second lead/session writing to this repo."
+  },
+  {
+    "id": "D-0021",
+    "at": "2026-12-21T22:51:34Z",
+    "kind": "decision",
+    "text": "Owner: mono icons and mono images are exported in black/white (data bit 1 = black, mask bit 1 = opaque), not in the foreground colour from ib_char/bi_color. Start T-0002 and T-0005 now."
   }
 ]
