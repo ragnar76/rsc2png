@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:04:41Z",
+  "updated": "2026-12-21T23:05:20Z",
   "amendments": [
     {
       "n": 1,
@@ -98,6 +98,14 @@
       "detail": "Code matches SPEC s5; hard link write-through is a note, not a criterion 7 gap.",
       "evidence": ".incipit/evidence/T-0006-audit.md",
       "sha256": "916b5bb49a4e2f0dcde6fc85fa9f2fbd6e04141251ccaca75cec1abb99f6a92a"
+    },
+    {
+      "at": "2026-12-21T23:05:20Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium findings; hard link write-through documented only, O_NOFOLLOW sufficient",
+      "evidence": ".incipit/evidence/T-0006-security.md",
+      "sha256": "4e054d538b0ecf081addf7436709f23679405b721bcc8727e618c1d454032ece"
     }
   ]
 }
