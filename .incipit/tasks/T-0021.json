@@ -1,7 +1,7 @@
 {
   "id": "T-0021",
   "title": "Make output-file helper in png_out.c compile on m68k-atari-mint-gcc, keep symlink policy on Linux",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: open_output in src/png_out.c (lstat at line 99, O_NOFOLLOW fallback at 86) so all product sources compile with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror (SPEC 5 and 7, AC-5); on Linux the policy stays exactly as now (symlink at output name unlinked, O_NOFOLLOW, 0666). Out: any other behaviour, the global output limit (separate ticket), the check.sh stage (T-0008).",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:37Z",
-  "updated": "2026-12-21T23:54:34Z",
+  "updated": "2026-12-21T23:57:20Z",
   "history": [
     {
       "at": "2026-12-21T23:49:37Z",
@@ -31,6 +31,22 @@
       "at": "2026-12-21T23:54:34Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-21T23:56:40Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 5 criteria pass; audit pending (audit_required). realfiles fails identically on parent.",
+      "evidence": ".incipit/evidence/T-0021-test.md",
+      "sha256": "f160a99aec0ec81dd26dd661f1122473809c72d11f6b8cc37ece9387d363d4d6"
+    },
+    {
+      "at": "2026-12-21T23:57:20Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Scope clean, no macro conflict; comment wording imprecise (note); SPEC silent on symlinks; m68k not guarded by check.sh yet.",
+      "evidence": ".incipit/evidence/T-0021-audit.md",
+      "sha256": "ce6d2f7becd41971d2139b1bb3767c7a2b8c39455469c12a809fcf07da790e9a"
     }
   ]
 }
