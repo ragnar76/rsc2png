@@ -18,7 +18,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:53:02Z",
+  "updated": "2026-12-21T00:53:48Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -56,6 +56,14 @@
       "detail": "Conforms to SPEC 3; no legacy header swap, no ref/legacy code, no pixel decoding. test_reader.py not in check.sh: regression gap, noted.",
       "evidence": ".incipit/evidence/T-0004-audit.md",
       "sha256": "a35df65291a7bd26e463cd35c8628c867878e51dd656d272d034ebf0f8103d03"
+    },
+    {
+      "at": "2026-12-21T00:53:48Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium findings; low notes and requirements for later tickets recorded",
+      "evidence": ".incipit/evidence/T-0004-security.md",
+      "sha256": "fca9fba055003be029a832c3c236b169c190089aabbe4563b0407ae6eca8ebe2"
     }
   ]
 }
