@@ -1,7 +1,7 @@
 {
   "id": "T-0004",
   "title": "Byte-safe reader and RSHDR / object-table validation",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P1",
   "role": "implementer",
   "scope": "In: src/rsc.c/.h loading the whole file into memory, endian-independent accessors (be16/be32 by byte shifts, no struct casts, no unaligned access), RSHDR parsing and validation of every offset/count/size against the file length (overflow-safe), object table iteration with bounds checks, listing of exportable objects (G_ICON, G_CICON, G_IMAGE) and an error when there are none. Out: decoding of image data, CICON chains. Builds on docs/research/core-format.md (to be written by the researcher before this ticket starts) and T-0001.",
@@ -18,7 +18,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:49:18Z",
+  "updated": "2026-12-21T00:53:02Z",
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -40,6 +40,22 @@
       "at": "2026-12-21T00:49:18Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-21T00:52:06Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 7 criteria pass; audit and security review pending",
+      "evidence": ".incipit/evidence/T-0004-test.md",
+      "sha256": "2905745b1e5219f0257fddf3ee28c71ec6a962515c042de8ae31db1768d96a1d"
+    },
+    {
+      "at": "2026-12-21T00:53:02Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Conforms to SPEC 3; no legacy header swap, no ref/legacy code, no pixel decoding. test_reader.py not in check.sh: regression gap, noted.",
+      "evidence": ".incipit/evidence/T-0004-audit.md",
+      "sha256": "a35df65291a7bd26e463cd35c8628c867878e51dd656d272d034ebf0f8103d03"
     }
   ]
 }
