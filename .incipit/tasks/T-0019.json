@@ -1,0 +1,26 @@
+{
+  "id": "T-0019",
+  "title": "docs/test-plan.md update for the whole plan",
+  "status": "open",
+  "priority": "P3",
+  "role": "tester",
+  "scope": "In: rewrite docs/test-plan.md to the final plan: one row per AC-1..AC-8 with the check, tool, stage, ticket ids and status; stages list; tools list; resolved open points (object-less files, free images, polarity, CICONBLK layout) with links to docs/research/*.md. Out: new checks.",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "Every AC row names a command that exists in the repository and the ticket that delivers it; no row says 'to do' for something that is built.",
+    "Rows for AC-1 (incl. chain entries, _sel, free images), AC-3, AC-4, AC-5 (be-product), AC-6 (real-file mutation) match the applied SPEC text.",
+    "Stage list matches scripts/check.sh (build, lint, selftest, be-env, test, realfiles, golden, be-product).",
+    "Open points from the old file are either resolved with a pointer to SPEC or research doc, or still listed as open with reason.",
+    "Names are stated as not relied on in Atari checks (8.3 shortening)."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:15:29Z",
+  "updated": "2026-12-21T00:15:29Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:29Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

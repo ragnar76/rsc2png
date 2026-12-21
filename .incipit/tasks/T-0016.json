@@ -1,0 +1,27 @@
+{
+  "id": "T-0016",
+  "title": "Frozen reference PNGs for synthetic and real files (AC-2, AC-3, AC-4)",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: generate and freeze reference PNGs under tests/golden/ for the synthetic generator files and for the real rsrc/ files (owner has approved their use as frozen references, SPEC.md#4 and #9 item 4); a compare stage that matches product output to the frozen PNGs by content via tests/pngcmp.py. Out: product code; changing the frozen files later without owner approval.",
+  "spec_ref": "SPEC.md#4",
+  "acceptance": [
+    "Builds on T-0015 and all product export tickets; golden files created from product output only after synthetic pixel-exact checks pass, and recorded with a manifest (source file, index, type, sha256) in tests/golden/MANIFEST.",
+    "Manifest and golden PNGs of rsrc/ are marked as owner-approved with the date given in the lead's note; evidence states the approval reference.",
+    "Compare stage: product run on each rsrc/ file matches the manifest by content and PNG count; a changed pixel or alpha value in one golden copy makes the stage fail (shown in evidence).",
+    "Synthetic golden PNGs are produced by the generator grids, not by the product, for AC-2, AC-3, AC-4.",
+    "Golden compare runs without rsrc/ for the synthetic part; real part reports SKIPPED if rsrc/ is missing.",
+    "Size of tests/golden/ and its total is reported; PNGs are versioned (not in .gitignore)."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:15:29Z",
+  "updated": "2026-12-21T00:15:29Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:29Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "T-0013",
+  "title": "Free image export: <rsc-name>_<k>_freeimage.png",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: reading rsh_frimg and the BITBLK table of free images (not referenced by any object), exporting each as mono PNG named <rsc-name>_<k>_freeimage.png with k counting from 0; independent of object export so a file with free images only is exportable. Out: G_IMAGE objects (T-0007), any removal switch (owner may remove the feature later; keep it in one isolated function).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Builds on T-0003, T-0004, T-0007 and docs/research/core-format.md; no code from ref/.",
+    "A generator file with a free image (T-0002) writes <rsc-name>_0_freeimage.png pixel-exact; with several free images k counts 0,1,2.",
+    "Free images are additional to object PNGs: a file with 3 objects and 1 free image yields 4 PNGs (AC-1); a file with a free image only exits 0 and writes one PNG; a file with neither exportable objects nor free images gives message and non-zero exit.",
+    "Free-image table pointers, BITBLK fields and width*height sizes are bounds-checked and overflow-safe; corrupt rsh_frimg gives message and non-zero exit under ASan/UBSan (AC-6).",
+    "Images already referenced by a G_IMAGE object are not exported twice.",
+    "Builds warning-free under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T00:15:07Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:07Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

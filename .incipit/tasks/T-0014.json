@@ -1,0 +1,27 @@
+{
+  "id": "T-0014",
+  "title": "Update tests/count_objects.py and the AC-1 row in docs/test-plan.md to the applied AC-1",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: tests/count_objects.py counts G_ICON, G_IMAGE, every chain entry of every G_CICON, every chain entry's selected image, and free images (reported separately and as total); independent of the product, cycle-safe. docs/test-plan.md AC-1 row rewritten to the applied AC-1 wording. Out: product runs (see real-file ticket).",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "count_objects.py prints per file: icons, images, cicon chain entries, selected images, free images, expected PNG total (= icons + images + chain entries + selected images + free images).",
+    "Counts verified on the T-0002 and T-0009 generator files with hand-known totals (multi-depth chain with mixed selected entries) in a selftest case.",
+    "Counter terminates with a clear error on cyclic or out-of-range chains instead of looping (test case).",
+    "Runs over all 34 files of rsrc/ and prints a table; evidence file lists it.",
+    "docs/test-plan.md AC-1 row matches the applied AC-1 text of SPEC.md#3 (chain entries, selected images, free images additional).",
+    "Uses no code from ref/."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T00:15:07Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:07Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

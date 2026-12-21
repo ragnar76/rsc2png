@@ -15,12 +15,32 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:15:07Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T00:15:07Z",
+      "kind": "clarification",
+      "text": "Type names the name builder and PNG writer must know after P-0002/P-0003 (SPEC.md#5): icon, image, cicon_<N>bit (N = 1..8 planes, or 16, 24, 32), cicon_<N>bit_sel, freeimage. Pattern <rsc-name>_<index>_<type>.png; for freeimage the number is k (free image counter from 0), name <rsc-name>_<k>_freeimage.png. Callers pass the type as a string or enum; the builder must accept these without special-casing and the length check must cover the longest (cicon_32bit_sel). Add to the name-builder check: icons_12_cicon_8bit_sel.png, icons_12_cicon_32bit.png, icons_3_freeimage.png, icons_0_icon.png, icons_1_image.png."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T00:15:07Z",
+      "kind": "criterion",
+      "text": "Name builder test covers all five type families: icon, image, cicon_<N>bit (N=1..8,16,24,32), cicon_<N>bit_sel, freeimage, with the exact file names listed in the clarification."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T00:15:07Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
     }
   ]
 }

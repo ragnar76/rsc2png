@@ -1,0 +1,30 @@
+{
+  "id": "T-0011",
+  "title": "Colour icon export, 1-8 planes: normal and _sel images for every chain entry",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: src/cicon_export.c/.h (or equivalent) decoding colour data of 1..8 planes (planar format and VDI palette per docs/research/colour-icons.md) to RGBA with alpha from the mask, and writing one PNG per chain entry (cicon_<N>bit) plus one per entry with a selected image (cicon_<N>bit_sel, selected mask else normal mask); wiring into main for G_CICON objects. Out: 16/24/32 bit (separate ticket), parsing (T-0010), PNG writer (T-0003).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Builds on T-0001, T-0003, T-0004, T-0010 and docs/research/colour-icons.md; no code from ref/ (LGPL); no struct overlay, byte accessors only.",
+    "For generator files of 1,2,3,4,5,6,7,8 planes (T-0009) every PNG is pixel-exact including alpha against the generator grid (AC-3, AC-4) via tests/pngcmp.py.",
+    "A multi-depth chain (1, 4, 8 planes) yields one PNG per entry named <rsc-name>_<index>_cicon_<N>bit.png; each entry with selected image also yields _sel.png; entry without selected image yields no _sel file, no message, no error; PNG count equals the sum over entries (AC-1).",
+    "_sel uses the selected mask if present, else the normal mask; both cases checked pixel-exact with alpha.",
+    "Palette: colours 0-15 and 16-255 follow the VDI palette documented in colour-icons.md, not a grey ramp.",
+    "Data/mask/selected reads, width*height*planes arithmetic and buffer allocations are bounds-checked and overflow-safe; truncated and size-overflow files give message and non-zero exit under ASan/UBSan with no read outside the buffer (AC-6).",
+    "9-15 planes: message, non-zero exit, no PNG.",
+    "Builds warning-free with -std=c99 -Wall -Wextra -Werror under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T00:15:07Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:07Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "T-0015",
+  "title": "Real-file runs on rsrc/: AC-1 counts and AC-6 robustness",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: extend tests/check_real.py so that for all 34 files in rsrc/ the product's PNG count equals the count from tests/count_objects.py (T-0014); object-less thgtxt*.rsc files expect message and non-zero exit; every file also runs under the ASan/UBSan binary with timeout 10 s; AC-6 mutation runs (truncation at several lengths, byte flips with fixed seed) on a subset of real files. Out: frozen PNGs.",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "Builds on T-0014 and the product tickets T-0006, T-0007, T-0010, T-0011, T-0012, T-0013; runs only where rsrc/ exists, otherwise reports SKIPPED.",
+    "AC-1: PNG count equals expected total for each of the 34 files, table in evidence; files without objects (rsrc/thgtxt*) expect non-zero exit and no PNG, unless free images exist then expected count follows count_objects.py.",
+    "Each real file runs under ASan/UBSan with timeout 10 s: no sanitizer report, no timeout.",
+    "AC-6 mutation runs: deterministic seed, truncations and byte flips; each outcome is exit 0 or a non-zero exit with message, never a signal or timeout; seed and counts logged.",
+    "Check is wired into scripts/check.sh stage realfiles; the check fails against a stub binary (exit 0, no output) shown in evidence.",
+    "Does not rely on PNG file names."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:15:29Z",
+  "updated": "2026-12-21T00:15:29Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:29Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

@@ -65,5 +65,17 @@
     "at": "2026-12-21T00:12:58Z",
     "kind": "decision",
     "text": "Owner: the selected image of a colour icon is also exported (not only the normal one). Contradicts the addition in P-0002; spec proposal must be revised (file name for the selected image to be proposed by the architect, owner confirms)."
+  },
+  {
+    "id": "D-0012",
+    "at": "2026-12-21T00:13:35Z",
+    "kind": "note",
+    "text": "P-0002 already applied by owner (SPEC.md uncommitted). P-0003 filed (amends applied text): selected image of each CICON chain entry exported as <rsc-name>_<index>_cicon_<N>bit_sel.png, uses selected mask else normal mask; entry without selected image -> only normal PNG, no message, no error. Owner must confirm name suffix _sel and the no-error rule, then run ~/.incipit/bin/incipit spec apply P-0003. T-0009/T-0010 amended (8569bc5). Round 2 waits for P-0003 apply and research docs. SPEC.md uncommitted: owner/commit needed."
+  },
+  {
+    "id": "D-0013",
+    "at": "2026-12-21T00:14:39Z",
+    "kind": "decision",
+    "text": "Owner applied P-0003 (selected colour icon image exported as _sel; entries without selected image: no extra file, no error). SPEC.md changes by P-0002/P-0003 still need an owner commit. Next: architect round 2 tickets."
   }
 ]

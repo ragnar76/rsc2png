@@ -1,0 +1,27 @@
+{
+  "id": "T-0012",
+  "title": "Colour icon export, 16/24/32 bit true colour: normal and _sel images",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: decoding true-colour CICON entries of 16, 24 and 32 bit (layout, byte order and alpha treatment per docs/research/colour-icons.md) to RGBA, mask handling, PNG output named cicon_16bit, cicon_24bit, cicon_32bit and the _sel variants. Out: 1-8 planes (sibling ticket), parsing (T-0010).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Builds on the 1-8 plane colour icon export ticket (the one created just before this, title 'Colour icon export, 1-8 planes'), T-0010, T-0009 and docs/research/colour-icons.md; no code from ref/.",
+    "Generator files with 16, 24 and 32 bit entries produce PNGs pixel-exact incl. alpha against the generator grid (AC-3, AC-4); the 16-bit channel widths and byte order are asserted on a file whose result is identical on little-endian and big-endian (AC-5 prerequisite; no host-endian casts).",
+    "Chain containing mixed depths (e.g. 4, 8 and 24 bit) yields one PNG per entry and _sel for entries with selected image; total count correct (AC-1).",
+    "Size arithmetic (width*height*bytes per pixel) overflow-safe and bounds-checked; truncated and oversized files give message and non-zero exit under ASan/UBSan (AC-6).",
+    "Builds warning-free under gcc, clang and m68k-atari-mint-gcc with -std=c99 -Wall -Wextra -Werror; scripts/check.sh and lint run clean."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-21T00:15:07Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:07Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "T-0017",
+  "title": "Atari starter for AC-5: Pexec with arguments, 8.3 names, compare by content",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: a small m68k program (tests/be/) that starts rsc2png on the emulated Atari via Pexec with a command line (input .rsc, -o output dir), handles GEMDOS 8.3 names and the result file; scripts in tests/be/ that copy input files to the Hatari drive, run, collect PNGs and compare them with the Linux output by content and order, not by name. Out: the product run itself (next ticket).",
+  "spec_ref": "SPEC.md#7",
+  "acceptance": [
+    "Builds on the existing tests/be/run_hatari.sh and endian_probe.c; builds with m68k-atari-mint-gcc.",
+    "Starter passes a command line (Pexec with Pascal-style length-prefixed args) to a test program: demonstrated with a probe that echoes its arguments into a result file read back on Linux.",
+    "Comparison script matches Linux and Atari PNGs by content (sorted by sha256 or pixel compare via pngcmp.py) and counts; names truncated to 8.3 do not matter; a differing pixel makes it fail (shown in evidence).",
+    "Output directory creation and name collisions after 8.3 shortening are detected and reported, not silently merged.",
+    "Stage skips with SKIPPED when Hatari, EmuTOS image (RSC2PNG_TOS) or cross compiler is missing.",
+    "Mechanism fails when the program is absent or exits non-zero (shown in evidence)."
+  ],
+  "audit_required": true,
+  "created": "2026-12-21T00:15:29Z",
+  "updated": "2026-12-21T00:15:29Z",
+  "history": [
+    {
+      "at": "2026-12-21T00:15:29Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}
