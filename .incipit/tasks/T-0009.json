@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:10:10Z",
+  "updated": "2026-12-21T00:13:20Z",
   "amendments": [
     {
       "n": 1,
@@ -28,6 +28,18 @@
       "at": "2026-12-21T00:10:10Z",
       "kind": "criterion",
       "text": "Chain cases: a G_CICON with a multi-depth chain (e.g. 1, 4 and 8 planes) asserts one PNG per entry with the names <rsc-name>_<index>_cicon_<N>bit.png, each pixel-exact with alpha, and the total PNG count equals the number of chain entries (AC-1 as reworded by P-0002)."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-21T00:13:20Z",
+      "kind": "clarification",
+      "text": "Rule after P-0003 (amends P-0002; apply P-0003 after P-0002; do not start before it is applied): besides the normal image, each chain entry with a selected image also yields <rsc-name>_<index>_cicon_<N>bit_sel.png, using the selected mask if the entry has one, else the normal mask. An entry without selected image yields only the normal PNG, no message, no error. The _sel name is proposed, owner confirmation pending."
+    },
+    {
+      "n": 4,
+      "at": "2026-12-21T00:13:20Z",
+      "kind": "criterion",
+      "text": "Selected variants: the generator writes chain entries with a selected image (distinct selected data, and a case with a distinct selected mask and a case without one) and entries without; cases assert the _sel PNG exists pixel-exact with alpha for the former, that the latter yields no _sel file and no error, and that the total PNG count equals the sum of 1 (no selected) or 2 (with selected) per chain entry (AC-1 as amended by P-0003)."
     }
   ],
   "history": [
@@ -41,6 +53,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 clarification, A2 criterion"
+    },
+    {
+      "at": "2026-12-21T00:13:20Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 clarification, A4 criterion"
     }
   ]
 }

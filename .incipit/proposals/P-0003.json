@@ -1,0 +1,24 @@
+{
+  "id": "P-0003",
+  "status": "pending",
+  "created": "2026-12-21T00:13:14Z",
+  "reason": "Amends the already applied P-0002 (do not apply anything but this). Owner decision: for colour icons the SELECTED image (with its selected mask) is exported as well. Rules: one extra PNG per chain entry that has a selected image, named <rsc-name>_<index>_cicon_<N>bit_sel.png (name is a proposal, owner must confirm); an entry without a selected image (sel data absent) yields only the normal PNG, silently, no error (proposal, owner must confirm); selected mask used if the entry has one, else the normal mask. Consequences: AC-1 counts normal plus selected images of chain entries; tests/count_objects.py must count per chain entry 1 (no selected image) or 2 (with selected image) and report free images separately; docs/test-plan.md AC-1 row follows.",
+  "edits": [
+    {
+      "old": "for every G_CICON one PNG file per colour depth in its chain of CICON entries.",
+      "new": "for every G_CICON one PNG file per colour depth in its chain of CICON entries, plus one further PNG file for each chain entry that has a selected image."
+    },
+    {
+      "old": "chain entries of every G_CICON) plus free images",
+      "new": "chain entries of every G_CICON, selected images of chain entries that have one) plus free images"
+    },
+    {
+      "old": "`cicon_<N>bit` (N = planes of the entry, or 16, 24, 32 for true colour).",
+      "new": "`cicon_<N>bit` (N = planes of the entry, or 16, 24, 32 for true colour) and `cicon_<N>bit_sel` for the selected image of that entry."
+    },
+    {
+      "old": "only the normal (not the selected) image of an entry is exported.",
+      "new": "for each entry the normal image and, if the entry has a selected image, the selected image is exported too, for example `icons_12_cicon_8bit.png` and `icons_12_cicon_8bit_sel.png`; the selected image uses the selected mask if the entry has one, otherwise the normal mask; an entry without a selected image yields only the normal PNG, without message or error."
+    }
+  ]
+}

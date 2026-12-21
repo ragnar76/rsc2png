@@ -53,5 +53,17 @@
     "at": "2026-12-21T00:09:42Z",
     "kind": "decision",
     "text": "Owner (c, follow-up): all depths of a CICON chain are exported (one PNG per depth, name <rsc-name>_<index>_cicon_<N>bit.png). Contradicts architect's recommendation in P-0001 (only deepest entry); P-0001 must be replaced by a proposal that also rewords AC-1. T-0002..T-0010 created (commit 42370b7); round 2 tickets held until the spec proposal is applied."
+  },
+  {
+    "id": "D-0010",
+    "at": "2026-12-21T00:10:28Z",
+    "kind": "note",
+    "text": "Spec proposal P-0002 filed (supersedes P-0001, do not apply P-0001). Owner to apply: `incipit spec apply P-0002`. Contains: AC-1 reworded (one PNG per G_ICON/G_IMAGE, per depth for G_CICON, free images extra), naming icon/image/cicon_<N>bit/freeimage, (a),(b),(d) behaviours, plus architect addition needing owner confirmation: only the normal (not selected) image of a colour icon is exported. T-0009, T-0010 amended (188bb38). After apply: round-2 tickets (colour export 1-8 and 16/24/32, free-image export, real-file run, frozen PNGs, Atari/BE run, test-plan + count_objects.py ticket) and T-0003 note for type names. Research docs running (T-0004 core-format, T-0010 colour-icons)."
+  },
+  {
+    "id": "D-0011",
+    "at": "2026-12-21T00:12:58Z",
+    "kind": "decision",
+    "text": "Owner: the selected image of a colour icon is also exported (not only the normal one). Contradicts the addition in P-0002; spec proposal must be revised (file name for the selected image to be proposed by the architect, owner confirms)."
   }
 ]
