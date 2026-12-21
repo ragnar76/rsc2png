@@ -13,11 +13,23 @@ binaries and demands that it fails for each of them.
 Each case runs as `binary -o OUT case.rsc` in a fresh directory, under a 10 s
 timeout, from files made by tests/rscgen_broken.py (fixed seed 0x52534332 for
 the fuzz set; everything else is fixed bytes). Verdicts:
-  reject case: exit status 1..127, non-empty stderr, no PNG anywhere in the
-               work directory, no sanitizer text in stderr.
+Error classes follow SPEC.md section 5 'Error classes and exit code' and AC-6
+(P-0006): a file-level defect rejects the whole file, an object-level defect
+skips only that object.
+  reject case (file-level: header, object table, other tables, truncation of
+               those): exit status 1..127, non-empty stderr, no PNG anywhere in
+               the work directory, no sanitizer text in stderr.
+  object case (object-level: width/height 0 or above 2048, data, mask or
+               ob_spec outside the file, truncated bitmap data): exit status
+               1..127, non-empty stderr, the PNG of each defective object
+               (<stem>_<index>_<icon|image>.png, stem "case", from the case's
+               defect field) is absent; PNGs of other valid objects are allowed,
+               not required. Names are not shortened: host Linux run only,
+               not valid for the Atari run.
   safe case:   no signal (exit status < 128, not negative), no timeout, no
                sanitizer text; exit 0 or non-zero both allowed; if non-zero,
-               stderr must be non-empty; PNGs are allowed only with exit 0.
+               stderr must be non-empty; PNGs are allowed with any exit status
+               (partial export).
   control:     the valid base file must give exit 0 and two PNGs.
 A file the tool handles only with the message "not implemented" or "not
 exported yet" (a part of the product still missing) is PENDING: the damage was not found. PENDING
@@ -85,7 +97,7 @@ SAN_TEXT = (b"Sanitizer", b"runtime error", b"==ERROR")
 PENDING_TEXTS = (b"not implemented", b"not exported yet")
 
 
-def run_case(binary, blob, name="case"):
+def run_case(binary, blob, name="case"):  # input file stem is always "case"
     """Run one file. Returns dict(rc, stderr, pngs, timeout)."""
     binary = os.path.abspath(binary)
     with tempfile.TemporaryDirectory() as d:
@@ -102,8 +114,8 @@ def run_case(binary, blob, name="case"):
         return dict(rc=p.returncode, stderr=p.stderr, pngs=pngs, timeout=False)
 
 
-def judge(mode, r):
-    """Returns ("PASS"|"FAIL"|"PENDING", detail)."""
+def judge(mode, r, defect=None):
+    """Returns ("PASS"|"FAIL"|"PENDING", detail). defect: list of (index, type) for mode "object"."""
     if r["timeout"]:
         return "FAIL", "timeout after %d s" % TIMEOUT
     rc = r["rc"]
@@ -124,10 +136,18 @@ def judge(mode, r):
                                                                   r["stderr"][:120])
     if rc != 0 and not r["stderr"]:
         return "FAIL", "exit %d with empty stderr" % rc
-    if r["pngs"] and rc != 0:
-        return "FAIL", "PNG written although exit %d" % rc
     if mode == "safe":
         return "PASS", ""
+    if mode == "object":
+        if rc == 0:
+            return "FAIL", "exit 0 although an object is defective"
+        names = set(os.path.basename(p) for p in r["pngs"])
+        for idx, typ in defect:
+            if "case_%d_%s.png" % (idx, typ) in names:
+                return "FAIL", "PNG written for the defective object case_%d_%s.png" % (idx, typ)
+        return "PASS", ""
+    if r["pngs"] and rc != 0:
+        return "FAIL", "PNG written although exit %d" % rc
     # reject
     if rc == 0 and pending:
         return "PENDING", "object skipped as 'not exported yet', damage not detected"
@@ -143,7 +163,7 @@ def judge(mode, r):
 def all_cases():
     base = rscgen_broken.base()
     assert count_objects.count_objects(base) == {"image": 1, "icon": 1, "cicon": 0}
-    return [("control-valid-file", "valid file is exported", "control", base)] + \
+    return [("control-valid-file", "valid file is exported", "control", base, None)] + \
         rscgen_broken.cases()
 
 
@@ -151,8 +171,8 @@ def suite(binary, only=None):
     """Run all cases on one binary. Returns (n_pass, fails, pendings)."""
     tag = os.path.basename(binary)
     npass, fails, pend = 0, [], []
-    for name, aspect, mode, blob in (only or all_cases()):
-        verdict, detail = judge(mode, run_case(binary, blob, name))
+    for name, aspect, mode, blob, defect in (only or all_cases()):
+        verdict, detail = judge(mode, run_case(binary, blob, name), defect)
         if verdict == "PASS":
             npass += 1
         elif verdict == "PENDING":
@@ -203,6 +223,25 @@ STUBS = {
     "sanitizer-text": "#!/bin/sh\necho '==1==ERROR: AddressSanitizer: x' >&2\nexit 1\n",
 }
 
+# Mutants for the object-level rule (A9 f). $2 is the -o directory, input stem is "case".
+_MK = 'mkdir -p "$2"; '
+OBJ_MUTANTS = {
+    # writes the defective object's PNG (it writes both) and reports the error: FAIL everywhere
+    "writes-defective-png": _MK + ': > "$2/case_1_icon.png"; : > "$2/case_2_image.png"; '
+                                  "echo 'e: object skipped' >&2; exit 1",
+    # writes only the valid objects' PNGs but exits 0 (no defect reported): FAIL everywhere
+    "valid-only-exit0": _MK + ': > "$2/case_1_icon.png"; : > "$2/case_2_image.png"; exit 0',
+    "valid-only-exit0-silent-skip": _MK + ': > "$2/case_1_icon.png"; echo e >&2; exit 0',
+}
+# partial exports of one object: (script, the object whose PNG it writes); it is right only
+# where the other object is the defective one
+PARTIAL_OK = {
+    "skips-image-writes-icon": (_MK + ': > "$2/case_1_icon.png"; echo "e: image 2 skipped" >&2; exit 1',
+                                (1, "icon")),
+    "skips-icon-writes-image": (_MK + ': > "$2/case_2_image.png"; echo "e: icon 1 skipped" >&2; exit 1',
+                                (2, "image")),
+}
+
 
 def selftest():
     bad = 0
@@ -215,7 +254,10 @@ def selftest():
     cs = all_cases()
     names = [c[0] for c in cs]
     check("case names are unique", len(set(names)) == len(names))
-    check("every case has a mode", all(c[2] in ("reject", "safe", "control") for c in cs))
+    check("every case has a mode",
+          all(c[2] in ("reject", "object", "safe", "control") for c in cs))
+    check("object cases name their defective object, others none",
+          all((c[2] == "object") == bool(c[4]) for c in cs))
     check("generator is deterministic", [c[3] for c in cs] == [c[3] for c in all_cases()])
     # every case differs from the valid base (the damage is real)
     base = rscgen_broken.base()
@@ -257,6 +299,41 @@ def selftest():
             if sname in ("exit0", "segv", "silent-fail", "png-then-fail", "exit-139",
                          "sanitizer-text", "always-fail-with-message"):
                 check("stub %s gives a FAIL (not only pending)" % sname, len(fails) > 0)
+    # object-level mutants (A9 f)
+    ocs = [c for c in cs if c[2] == "object"]
+    check("there are object-level cases for icon, image and both",
+          {tuple(c[4]) for c in ocs} >= {((1, "icon"),), ((2, "image"),),
+                                         ((1, "icon"), (2, "image"))},
+          str({tuple(c[4]) for c in ocs}))
+    with tempfile.TemporaryDirectory() as d:
+        def mk(sname, body):
+            p = os.path.join(d, sname)
+            with open(p, "w") as f:
+                f.write("#!/bin/sh\n" + body + "\n")
+            os.chmod(p, os.stat(p).st_mode | stat.S_IXUSR)
+            return p
+        for sname, body in OBJ_MUTANTS.items():
+            p = mk(sname, body)
+            res = [judge(c[2], run_case(p, c[3]), c[4])[0] for c in ocs]
+            check("mutant %s FAILs every one of %d object-level cases" % (sname, len(ocs)),
+                  all(x == "FAIL" for x in res), str(sorted(set(res))))
+        for sname, (body, written) in PARTIAL_OK.items():
+            p = mk(sname, body)
+            for c in ocs:
+                v = judge(c[2], run_case(p, c[3]), c[4])[0]
+                want = "FAIL" if written in c[4] else "PASS"
+                if v != want:
+                    check("mutant %s on %s" % (sname, c[0]), False, "got %s want %s" % (v, want))
+                    break
+            else:
+                check("%s: PASS exactly where its skipped object is the defective one, "
+                      "else FAIL" % sname, True)
+        # the same correct partial export must not be accepted on file-level cases
+        p = mk("partial-on-file-level", PARTIAL_OK["skips-image-writes-icon"][0])
+        fl = [c for c in cs if c[2] == "reject"]
+        res = [judge(c[2], run_case(p, c[3]), c[4])[0] for c in fl]
+        check("a partial export FAILs every one of %d file-level cases" % len(fl),
+              all(x == "FAIL" for x in res), str(sorted(set(res))))
     # exit code of the whole runner for a failing stub
     print("%d selftest failure(s)" % bad if bad else "selftest passed")
     return 1 if bad else 0
@@ -275,8 +352,8 @@ def main(argv):
         elif argv[i] == "--san":
             san = True
         elif argv[i] == "--list":
-            for n, a, m, b in all_cases():
-                print("%-40s %-8s %s" % (n, m, a))
+            for n, a, m, b, dfc in all_cases():
+                print("%-40s %-8s %-18s %s" % (n, m, dfc or "", a))
             return 0
         else:
             print("usage: test_broken.py [--binary PATH]... [--san] [--list] | --selftest")

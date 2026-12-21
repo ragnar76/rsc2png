@@ -280,18 +280,166 @@ def hook_cases(b, tag, d):
           r is not None and b"list-objects" not in r.stdout + r.stderr)
 
 
-def skipped_types(b, tag, d):
-    """Judgement support: G_IMAGE skipped -> note on stderr, exit 0, the icon is still exported."""
-    blob, exp = g.mixed_three()
-    r, pngs, _ = export(b, d, blob)
-    check("T-0006 %s: mixed file: icons exported, G_IMAGE skipped with a note on stderr, exit 0" % tag,
-          clean(r) and r.returncode == 0 and len(pngs) == 2 and b"skipped" in r.stderr
-          and all(pngcmp.diff(pngcmp.load_rgba(p), e) is None
-                  for p, e in zip(sorted(pngs), [exp[0], exp[2]])
-                  ) if len(pngs) == 2 else False,
-          "" if r is None else "exit %d, %d png" % (r.returncode, len(pngs)))
+def png_names(pngs):
+    return sorted(os.path.basename(p) for p in pngs)
+
+
+def partial_check(b, tag, d, label, blob, exp, stem_idx, bad_idx, rc_expected=1, named=None):
+    """One defective object among valid ones (A9 e, A10): message naming the object, exit
+    1, no PNG for the defective object, every valid object's PNG present and pixel-exact.
+    stem_idx: {object index: (type, expected grid)} of ALL objects; bad_idx: defective indexes."""
+    r, pngs, out = export(b, d, blob)
+    got = {os.path.basename(p): p for p in pngs}
+    ok = clean(r) and r.returncode == rc_expected and bool(r.stderr)
+    detail = "" if r is None else "exit %d, files %s, stderr %r" % (r.returncode, sorted(got), r.stderr[:100])
+    for i in bad_idx:
+        typ = stem_idx[i][0]
+        ok = ok and ("t_%d_%s.png" % (i, typ)) not in got
+        ok = ok and (b"object %d" % i) in r.stderr if r is not None else False
+    for i, (typ, grid_) in stem_idx.items():
+        if i in bad_idx:
+            continue
+        f = got.get("t_%d_%s.png" % (i, typ))
+        if f is None:
+            ok = False
+            detail += " missing t_%d_%s.png" % (i, typ)
+            continue
+        df = pngcmp.diff(pngcmp.load_rgba(f), grid_)
+        if df is not None:
+            ok = False
+            detail += " t_%d_%s.png %s" % (i, typ, df)
+    ok = ok and len(got) == len(stem_idx) - len(bad_idx)
+    check("T-0007 A10 %s: %s" % (tag, label), ok, detail)
     for f in pngs:
         os.remove(f)
+
+
+def skipped_types(b, tag, d):
+    """P-0006 partial export. 'mixed file' (icon, image, icon): valid file gives 3 exact PNGs and
+    exit 0 (G_IMAGE is exported now); with one defective object that object has no PNG, the
+    valid ones are written pixel-exact, exit 1, message names the object."""
+    blob, exp = g.mixed_three()
+    r, pngs, _ = export(b, d, blob)
+    ok = clean(r) and r.returncode == 0 and png_names(pngs) == ["t_1_icon.png", "t_2_image.png", "t_3_icon.png"]
+    ok = ok and all(pngcmp.diff(pngcmp.load_rgba(p), e) is None for p, e in zip(sorted(pngs), exp))
+    check("T-0006/T-0007 %s: mixed file (icon, image, icon) valid: 3 PNG pixel-exact, exit 0" % tag, ok,
+          "" if r is None else "exit %d, %s" % (r.returncode, png_names(pngs)))
+    for f in pngs:
+        os.remove(f)
+    hd = struct.unpack(">18H", blob[:36])
+    ib0, bb0 = hd[3], hd[4]
+    full = {1: ("icon", exp[0]), 2: ("image", exp[1]), 3: ("icon", exp[2])}
+    size = len(blob)
+    image_bad = (("G_IMAGE height 0", patch(blob, bb0 + 6, ">H", 0)),
+                 ("G_IMAGE width in bytes 0", patch(blob, bb0 + 4, ">H", 0)),
+                 ("G_IMAGE bi_pdata past the end", patch(blob, bb0, ">I", size)),
+                 ("G_IMAGE bi_pdata 0xFFFFFFFF", patch(blob, bb0, ">I", 0xFFFFFFFF)),
+                 ("G_IMAGE height 2049 (over the 2048 cap)", patch(blob, bb0 + 6, ">H", 2049)),
+                 ("G_IMAGE width 0xFFFF bytes", patch(blob, bb0 + 4, ">H", 0xFFFF)))
+    for label, bad in image_bad:
+        partial_check(b, tag, d, "mixed file, " + label + ": both icons exported, no PNG for image 2",
+                      bad, None, full, [2])
+    icon_bad = (("first G_ICON width 0", patch(blob, ib0 + 22, ">H", 0), 1),
+                ("first G_ICON height 0", patch(blob, ib0 + 24, ">H", 0), 1),
+                ("first G_ICON pdata past the end", patch(blob, ib0 + 4, ">I", size), 1),
+                ("first G_ICON pmask 0xFFFFFFFF", patch(blob, ib0, ">I", 0xFFFFFFFF), 1),
+                ("first G_ICON width 2049 (over the cap)", patch(blob, ib0 + 22, ">H", 2049), 1),
+                ("second G_ICON height 0", patch(blob, ib0 + 34 + 24, ">H", 0), 3))
+    for label, bad, idx in icon_bad:
+        partial_check(b, tag, d, "mixed file, " + label + ": image and the other icon exported, no PNG for icon %d" % idx,
+                      bad, None, full, [idx])
+    # the two-object base file icon + image (as in test_broken.py), both directions
+    ic = (grid(16, 4, lambda x, y: x == y), grid(16, 4, lambda x, y: x < 12))
+    im = grid(16, 4, lambda x, y: x > y)
+    blob2, exp2 = g.build([("icon",) + ic, ("image", im, 16)])
+    hd = struct.unpack(">18H", blob2[:36])
+    two = {1: ("icon", exp2[0]), 2: ("image", exp2[1])}
+    partial_check(b, tag, d, "icon + image, image height 0: icon exported, image absent",
+                  patch(blob2, hd[4] + 6, ">H", 0), None, two, [2])
+    partial_check(b, tag, d, "icon + image, image data out of range: icon exported, image absent",
+                  patch(blob2, hd[4], ">I", len(blob2) - 3), None, two, [2])
+    partial_check(b, tag, d, "icon + image, icon width 0: image exported, icon absent",
+                  patch(blob2, hd[3] + 22, ">H", 0), None, two, [1])
+    partial_check(b, tag, d, "icon + image, icon mask out of range: image exported, icon absent",
+                  patch(blob2, hd[3], ">I", len(blob2) - 3), None, two, [1])
+    # both defective: no PNG at all, exit 1, one message per object
+    both = patch(patch(blob2, hd[4] + 6, ">H", 0), hd[3] + 22, ">H", 0)
+    partial_check(b, tag, d, "icon + image, both defective: no PNG, both named", both, None, two, [1, 2])
+
+
+def big_file(kind, w, h):
+    """Hand-built one-object file (icon or image) of w x h pixels, patterned rows; the data lies
+    after the small tables so the 16-bit header offsets stay valid. Returns (blob, expected RGBA
+    bytes or None when the size is rejected anyway)."""
+    wbytes = ((w + 15) // 16) * 2 if kind == "icon" else w // 8
+    pat_d = (0xAAAA, 0x5555, 0xF0F0, 0x0FF0)
+    pat_m = (0xFFFF, 0xFF00, 0xFFFF, 0x00FF)
+    rows_d, rows_m, exp_rows = [], [], []
+    for k in range(4):
+        dv, mv = pat_d[k], pat_m[k]
+        rd = b"".join(struct.pack(">H", dv) for _ in range(wbytes // 2))
+        rm = b"".join(struct.pack(">H", mv) for _ in range(wbytes // 2))
+        px = bytearray()
+        for x in range(w):
+            sh = 15 - (x % 16)
+            db, mb = (dv >> sh) & 1, (mv >> sh) & 1
+            if kind == "icon":
+                px += bytes((0, 0, 0, 255) if db and mb else (255, 255, 255, 255) if mb else (255, 255, 255, 0))
+            else:
+                px += bytes((0, 0, 0, 255) if db else (255, 255, 255, 255))
+        rows_d.append(rd)
+        rows_m.append(rm)
+        exp_rows.append(bytes(px))
+    obj = 36
+    tri = obj + 48
+    blk = tri + 4
+    blksize = 34 if kind == "icon" else 14
+    data0 = blk + blksize
+    data = b"".join(rows_d[y % 4] for y in range(h))
+    mask = b"".join(rows_m[y % 4] for y in range(h)) if kind == "icon" else b""
+    root = struct.pack(">HHHHHHIHHHH", 0xFFFF, 1, 1, 20, 0, 0, 0, 0, 0, 0, 0)
+    typ = 31 if kind == "icon" else 23
+    child = struct.pack(">HHHHHHIHHHH", 0, 0xFFFF, 0xFFFF, typ, 0, 0, blk, 0, 0, 0, 0)
+    if kind == "icon":
+        rec = struct.pack(">IIIHHHHHHHHHHH", data0, data0 + len(data), 0, 0, 0, 0, 0, 0, w, h, 0, 0, 0, 0)
+    else:
+        rec = struct.pack(">IHHHHH", data0, wbytes, h, 0, 0, 1)
+    hdr = struct.pack(">18H", 0, obj, 0, blk if kind == "icon" else 0, blk if kind == "image" else 0,
+                      0, 0, data0, 0, tri, 2, 1, 0, 1 if kind == "icon" else 0,
+                      1 if kind == "image" else 0, 0, 0, 0)
+    if kind == "icon":  # ICONBLK: pmask, pdata; data lies first, then the mask
+        rec = struct.pack(">IIIHHHHHHHHHHH", data0 + len(data), data0, 0, 0, 0, 0, 0, 0, w, h, 0, 0, 0, 0)
+    blob = hdr + root + child + struct.pack(">I", obj) + rec + data + mask
+    exp = b"".join(exp_rows[y % 4] for y in range(h))
+    return blob, exp
+
+
+def cap_cases(b, tag, d):
+    """A10: 2048 x 2048 (RGBA 16 MiB) exported without error; one past the cap is an object-level
+    defect (message, exit 1, no PNG)."""
+    from PIL import Image
+    for kind in ("icon", "image"):
+        blob, exp = big_file(kind, 2048, 2048)
+        r, pngs, _ = export(b, d, blob)
+        ok = clean(r) and r.returncode == 0 and not r.stderr and len(pngs) == 1
+        detail = "" if r is None else "exit %d, %d png, %r" % (r.returncode, len(pngs), r.stderr[:100])
+        if ok:
+            im = Image.open(pngs[0]).convert("RGBA")
+            ok = im.size == (2048, 2048) and im.tobytes() == exp
+            detail = "size %s" % (im.size,)
+        check("T-0007 A10 %s: G_%s 2048 x 2048 exported pixel-exact, no message, exit 0" % (tag, kind.upper()),
+              ok, detail)
+        for f in pngs:
+            os.remove(f)
+    for kind, w, h, what in (("icon", 2049, 1, "2049 x 1"), ("icon", 1, 2049, "1 x 2049"),
+                             ("image", 2064, 1, "2064 x 1 (wb 258)"), ("image", 16, 2049, "16 x 2049"),
+                             ("icon", 2049, 2049, "2049 x 2049"), ("image", 2064, 2049, "2064 x 2049")):
+        blob, _ = big_file(kind, w, h)
+        r, pngs, _ = export(b, d, blob)
+        check("T-0007 A10 %s: complete G_%s %s (over the 2048 cap) -> message naming the object and 2048, exit 1, no PNG"
+              % (tag, kind.upper(), what),
+              clean(r) and r.returncode == 1 and not pngs and b"object 1" in r.stderr and b"2048" in r.stderr,
+              "" if r is None else "exit %d, %d png, %r" % (r.returncode, len(pngs), r.stderr[:120]))
 
 
 def real_cases(b, tag):
@@ -338,7 +486,7 @@ def main():
         return 77
     for b in present:
         tag = os.path.basename(b)
-        for fn in (pixel_cases, size_rule_cases, limit_cases, policy_cases, hook_cases, skipped_types):
+        for fn in (pixel_cases, size_rule_cases, limit_cases, policy_cases, hook_cases, skipped_types, cap_cases):
             with tempfile.TemporaryDirectory() as d:
                 fn(b, tag, d)
         real_cases(b, tag)

@@ -5,10 +5,15 @@ one G_IMAGE, big-endian, vrsn 0) with a known layout and derives every broken
 file from it by patching named fields. Everything is deterministic; the only
 randomness is the fuzz set, seeded with FUZZ_SEED.
 
-Each case is (name, aspect, mode, bytes):
-  mode "reject": the file is damaged beyond use; the tool must refuse it.
+Each case is (name, aspect, mode, bytes, defect):
+  mode "reject": FILE-LEVEL defect (SPEC.md section 5 'Error classes and exit
+                 code': header or table); the whole file is refused, no PNG at all.
+  mode "object": OBJECT-LEVEL defect; defect = list of (object index, type) of the
+                 defective objects, e.g. [(2, "image")]; that object's PNG
+                 <stem>_<index>_<type>.png must be absent, other PNGs are allowed.
   mode "safe":   the file is odd but arguably readable; the tool may accept or
-                 refuse it, but must not crash, hang or trigger a sanitizer.
+                 refuse it (also partly), but must not crash, hang or trigger a sanitizer.
+  defect is None except for mode "object" (assigned in add() inside cases()).
 """
 import random
 import struct
@@ -79,7 +84,22 @@ def cases():
     out = []
 
     def add(name, aspect, mode, blob):
-        out.append((name, aspect, mode, blob))
+        # Classification (SPEC.md section 5 'Error classes and exit code'). The generator
+        # "reject" calls below are file-level unless the case damages one object's own
+        # structure or data: icon-*, bitblk-*, obj-spec-{icon,image}-* (not "safe") and
+        # truncations that cut only bitmap data (n >= 160, after the BITBLK table) are
+        # object-level. defect = list of (object index, type) that must have no PNG.
+        defect = None
+        if mode == "reject":
+            if name.startswith(("icon-", "obj-spec-icon-")):
+                mode, defect = "object", [(1, "icon")]
+            elif name.startswith(("bitblk-", "obj-spec-image-")):
+                mode, defect = "object", [(2, "image")]
+            elif name.startswith("trunc-") and int(name[6:]) >= BB + 14:
+                # 160..175: icon mask/data and image data cut; 176..183: image data cut
+                mode = "object"
+                defect = [(2, "image")] if int(name[6:]) >= IMDATA else [(1, "icon"), (2, "image")]
+        out.append((name, aspect, mode, blob, defect))
 
     # --- RSHDR offsets (each one out of range; counts raised where an empty table is exempt)
     for f in ("object", "tedinfo", "iconblk", "bitblk", "frstr", "string", "imdata",
