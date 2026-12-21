@@ -1,7 +1,7 @@
 {
   "id": "T-0006",
   "title": "Mono G_ICON export with mask",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decode ICONBLK (monochrome data and mask, width/height from the structure) to RGBA with alpha from the mask, write one PNG per G_ICON as <rsc>_<index>_icon.png; index is the object-table index. Out: G_IMAGE, colour icons, free images. Builds on docs/research/core-format.md (polarity, mask, ICONBLK layout) and on the PNG writer and reader tickets (T-0003, T-0004).",
@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T23:06:19Z",
+  "updated": "2026-12-21T23:07:53Z",
   "amendments": [
     {
       "n": 1,
@@ -43,6 +43,21 @@
       "text": "A4 (spec proposal P-0005, apply after P-0004): G_ICON PNG width = ib_wicon, height = ib_hicon (pixels); ob_width/ob_height, ib_xicon/ib_yicon are ignored; row stride ((ib_wicon+15)/16)*2 bytes for data and mask. Same rule as A1 'pixel width from ib_wicon', now explicit about ob_width. Do not cut code until P-0005 is applied."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-21T23:07:53Z",
+    "commit": "0065c638d818be7a734d041eb55ce54ce13217a0",
+    "tree_clean": "no",
+    "ticket_sha256": "08571fbcf1d953d4816dfd7e29d5f3536eb9537dc9ad3155624f0f02e4eae21b",
+    "verdict_at": "2026-12-21T23:03:50Z",
+    "verdict_evidence": ".incipit/evidence/T-0006-test.md",
+    "verdict_sha256": "6ec3eed384590739ce1a74a93f7ba39f2f190cd383c79ff35e64eee1428ce230",
+    "audit_at": "2026-12-21T23:06:06Z",
+    "audit_evidence": ".incipit/evidence/T-0006-audit-recheck.md",
+    "audit_sha256": "39b13be7a1d60a8fdf3dab42f0df36c59ea6a0fa2d49be788a7fa3a59d56e156",
+    "security_at": "2026-12-21T23:06:19Z",
+    "security_evidence": ".incipit/evidence/T-0006-security-recheck.md",
+    "security_sha256": "4d84f34e86865aab39c342e140cd79d4ea881d817ecc6b85ddbbbc78fad34cec"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -122,6 +137,11 @@
       "detail": "Independent re-review: no high/medium findings; hard link and symlinked outdir are low notes",
       "evidence": ".incipit/evidence/T-0006-security-recheck.md",
       "sha256": "4d84f34e86865aab39c342e140cd79d4ea881d817ecc6b85ddbbbc78fad34cec"
+    },
+    {
+      "at": "2026-12-21T23:07:53Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
