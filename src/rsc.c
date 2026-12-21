@@ -25,7 +25,7 @@ static int fail(const char *path, const char *what, const char *field)
 
 /* Overflow-safe: does [off, off + count*unit) lie inside [0, size)?
  * count == 0 is always fine (empty tables may share any offset). */
-static int range_ok(size_t size, unsigned long off, unsigned long count, unsigned long unit)
+int rsc_range_ok(size_t size, unsigned long off, unsigned long count, unsigned long unit)
 {
     unsigned long bytes;
 
@@ -101,7 +101,7 @@ static int check_table(const struct rsc *r, const char *path, const char *field,
 {
     if (count != 0 && off < RSC_HDR_SIZE)
         return fail(path, "table overlaps the header", field);
-    if (!range_ok(r->size, off, count, unit))
+    if (!rsc_range_ok(r->size, off, count, unit))
         return fail(path, "table lies outside the file", field);
     return 0;
 }
@@ -151,7 +151,7 @@ static int list_objects(struct rsc *r, const char *path)
         if (type != RSC_G_CICON) {
             unsigned long unit = (type == RSC_G_ICON) ? RSC_ICONBLK_SIZE : RSC_BITBLK_SIZE;
 
-            if (!range_ok(r->size, spec, 1, unit)) {
+            if (!rsc_range_ok(r->size, spec, 1, unit)) {
                 snprintf(field, sizeof field, "ob_spec of object %lu", (unsigned long)i);
                 return fail(path, "structure lies outside the file", field);
             }

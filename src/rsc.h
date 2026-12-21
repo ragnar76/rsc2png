@@ -52,4 +52,8 @@ int rsc_open(const char *path, struct rsc *r);
 
 void rsc_close(struct rsc *r);
 
+/* Overflow-safe: does [off, off + count*unit) lie inside [0, size)?
+ * count == 0 is always fine. Works in unsigned long (32 bit on the Atari). */
+int rsc_range_ok(size_t size, unsigned long off, unsigned long count, unsigned long unit);
+
 #endif

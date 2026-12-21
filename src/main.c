@@ -7,11 +7,11 @@
 
 #include <errno.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include "icon.h"
 #include "rsc.h"
 
 #define RSC2PNG_VERSION "0.1.0"
@@ -69,6 +69,7 @@ static int make_dirs(const char *path)
 struct options {
     const char *outdir;
     const char *input;
+    int list_only; /* hidden: print the object list instead of exporting */
 };
 
 static int fail_usage(const char *msg, const char *arg)
@@ -94,12 +95,11 @@ static int take_outdir(int argc, char **argv, int *idx, struct options *opt)
     return 0;
 }
 
-/* Handle one option (argv[*idx] starts with '-'). Returns -1 to continue,
- * otherwise the exit code. *idx may advance over an option value. */
-static int parse_option(int argc, char **argv, int *idx, struct options *opt)
+/* Options without a value. Returns -1 if a is not one of them (*done = 0),
+ * otherwise -1 to continue (*done = 1) or the exit code. */
+static int parse_flag(const char *a, struct options *opt, int *done)
 {
-    const char *a = argv[*idx];
-
+    *done = 1;
     if (strcmp(a, "--help") == 0 || strcmp(a, "-h") == 0) {
         usage(stdout);
         return 0;
@@ -108,6 +108,24 @@ static int parse_option(int argc, char **argv, int *idx, struct options *opt)
         printf("rsc2png %s\n", RSC2PNG_VERSION);
         return 0;
     }
+    if (strcmp(a, "--list-objects") == 0) { /* hidden test hook, not in the help text */
+        opt->list_only = 1;
+        return -1;
+    }
+    *done = 0;
+    return -1;
+}
+
+/* Handle one option (argv[*idx] starts with '-'). Returns -1 to continue,
+ * otherwise the exit code. *idx may advance over an option value. */
+static int parse_option(int argc, char **argv, int *idx, struct options *opt)
+{
+    const char *a = argv[*idx];
+    int done;
+    int rc = parse_flag(a, opt, &done);
+
+    if (done)
+        return rc;
     if (strncmp(a, "-o", 2) != 0)
         return fail_usage("unknown option", a);
     if (take_outdir(argc, argv, idx, opt) != 0)
@@ -176,11 +194,43 @@ static int prepare_outdir(const char *outdir)
     return 0;
 }
 
-/* Load the file and list its objects. PNG writing follows in later tickets. */
+/* Hidden test option --list-objects: print the object list. */
+static void list_objects(const struct rsc *r)
+{
+    size_t i;
+
+    printf("objects: %lu\n", (unsigned long)r->nitems);
+    for (i = 0; i < r->nitems; i++)
+        printf("%u %u\n", r->items[i].index, r->items[i].type);
+}
+
+/* Export one object. Types without an exporter yet are skipped with a note. */
+static int export_item(const struct rsc *r, const struct rsc_item *it, const struct options *opt)
+{
+    if (it->type == RSC_G_ICON)
+        return icon_export(r, it, opt->input, opt->outdir);
+    fprintf(stderr, "rsc2png: object %u: type %u is not exported yet, skipped\n", it->index,
+            it->type);
+    return 0;
+}
+
+/* Export all objects. Returns 1 if anything failed. */
+static int export_all(const struct rsc *r, const struct options *opt)
+{
+    size_t i;
+    int rc = 0;
+
+    for (i = 0; i < r->nitems; i++)
+        if (export_item(r, &r->items[i], opt) != 0)
+            rc = 1;
+    return rc;
+}
+
+/* Load the file and export its objects. Exit code 1 if anything failed. */
 static int run_export(const struct options *opt)
 {
     struct rsc r;
-    size_t i;
+    int rc = 0;
 
     if (rsc_open(opt->input, &r) != 0)
         return 1;
@@ -189,18 +239,12 @@ static int run_export(const struct options *opt)
         rsc_close(&r);
         return 1;
     }
-    /* Debug hook for tests: print the object list instead of exporting. */
-    if (getenv("RSC2PNG_LIST") != NULL) {
-        printf("objects: %lu\n", (unsigned long)r.nitems);
-        for (i = 0; i < r.nitems; i++)
-            printf("%u %u\n", r.items[i].index, r.items[i].type);
-        rsc_close(&r);
-        return 0;
-    }
-    fprintf(stderr, "rsc2png: '%s': %lu objects found, export not implemented yet\n",
-            opt->input, (unsigned long)r.nitems);
+    if (opt->list_only)
+        list_objects(&r);
+    else
+        rc = export_all(&r, opt);
     rsc_close(&r);
-    return 1;
+    return rc;
 }
 
 int main(int argc, char **argv)
@@ -210,6 +254,7 @@ int main(int argc, char **argv)
 
     opt.outdir = NULL;
     opt.input = NULL;
+    opt.list_only = 0;
     rc = parse_args(argc, argv, &opt);
     if (rc >= 0)
         return rc;

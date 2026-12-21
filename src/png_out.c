@@ -5,12 +5,14 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include <errno.h>
+#include <fcntl.h>
 #include <png.h>
 #include <setjmp.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 #include "png_out.h"
 
@@ -81,6 +83,30 @@ static void drop_partial(const char *path)
         (void)remove(path);
 }
 
+#ifndef O_NOFOLLOW
+#define O_NOFOLLOW 0
+#endif
+
+/* Open the output file without following a symlink at the target name: a
+ * symlink there is removed (the link, never its target), then the file is
+ * opened with O_NOFOLLOW so a link planted in between makes the open fail. */
+static FILE *open_output(const char *path)
+{
+    struct stat st;
+    int fd;
+    FILE *fp;
+
+    if (lstat(path, &st) == 0 && S_ISLNK(st.st_mode) && unlink(path) != 0)
+        return NULL;
+    fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0666);
+    if (fd < 0)
+        return NULL;
+    fp = fdopen(fd, "wb");
+    if (fp == NULL)
+        close(fd);
+    return fp;
+}
+
 int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsigned h)
 {
     FILE *fp;
@@ -90,7 +116,7 @@ int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsig
         fprintf(stderr, "rsc2png: cannot write '%s': invalid image\n", path ? path : "(null)");
         return -1;
     }
-    fp = fopen(path, "wb");
+    fp = open_output(path);
     if (fp == NULL) {
         fprintf(stderr, "rsc2png: cannot create '%s': %s\n", path, strerror(errno));
         return -1;
