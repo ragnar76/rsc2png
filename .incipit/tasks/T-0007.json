@@ -15,7 +15,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:52:01Z",
+  "updated": "2026-12-21T22:55:41Z",
   "amendments": [
     {
       "n": 1,
@@ -34,6 +34,18 @@
       "at": "2026-12-21T22:52:01Z",
       "kind": "criterion",
       "text": "Output file policy and symlink behaviour are shared with T-0006 (same helper, same documented policy); if T-0007 is built first, it implements the policy and the RSC2PNG_LIST hook removal described in T-0006; the same policy test case is accepted for both."
+    },
+    {
+      "n": 4,
+      "at": "2026-12-21T22:55:41Z",
+      "kind": "clarification",
+      "text": "A4 (spec proposal P-0005, apply after P-0004): G_IMAGE PNG width = bi_wb*8, height = bi_hl; ob_width/ob_height, bi_x, bi_y are ignored. This replaces the 'unless core-format.md names a separate pixel width' wording of A1. A BITBLK whose ob_width differs from bi_wb*8 (T-0002 generator: ob_width 20, bi_wb 4, expected 32 px) must give a 32 px wide PNG. Do not cut code until P-0004 and P-0005 are applied."
+    },
+    {
+      "n": 5,
+      "at": "2026-12-21T22:55:41Z",
+      "kind": "criterion",
+      "text": "Pixel size rule (P-0005): PNG width equals bi_wb*8 and height bi_hl regardless of ob_width/ob_height; checked with the T-0002 case where ob_width (20) differs from bi_wb*8 (32)."
     }
   ],
   "history": [
@@ -53,6 +65,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 criterion"
+    },
+    {
+      "at": "2026-12-21T22:55:41Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A4 clarification, A5 criterion"
     }
   ]
 }

@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T22:52:01Z",
+  "updated": "2026-12-21T22:55:41Z",
   "amendments": [
     {
       "n": 1,
@@ -35,6 +35,12 @@
       "at": "2026-12-21T22:52:01Z",
       "kind": "criterion",
       "text": "Output file policy: the file name derives only from rsc name and object index; the output file is opened so that a pre-existing symlink is not followed (e.g. remove-then-create with exclusive create, or refuse with a message); behaviour documented in docs/ and covered by a test case with a symlink at the target name. The RSC2PNG_LIST environment hook in src/main.c is removed (or replaced by a hidden command-line option) in this ticket, and the tests that use it are switched by the tester accordingly or the replacement is documented in a comment on this ticket."
+    },
+    {
+      "n": 4,
+      "at": "2026-12-21T22:55:41Z",
+      "kind": "clarification",
+      "text": "A4 (spec proposal P-0005, apply after P-0004): G_ICON PNG width = ib_wicon, height = ib_hicon (pixels); ob_width/ob_height, ib_xicon/ib_yicon are ignored; row stride ((ib_wicon+15)/16)*2 bytes for data and mask. Same rule as A1 'pixel width from ib_wicon', now explicit about ob_width. Do not cut code until P-0005 is applied."
     }
   ],
   "history": [
@@ -54,6 +60,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 criterion"
+    },
+    {
+      "at": "2026-12-21T22:55:41Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A4 clarification"
     }
   ]
 }
