@@ -83,5 +83,11 @@
     "at": "2026-12-21T00:15:43Z",
     "kind": "note",
     "text": "Round 2 done: T-0011..T-0019 created, T-0003 amended (commit 29feff5). Security on T-0011,12,13 (plus 0004,0006,0007,0010). Pending: research docs docs/research/core-format.md and colour-icons.md (researchers running); T-0016 needs owner approval reference for frozen PNGs (owner approved generally, see D-0007); the 'do not start before P-0002/P-0003' warnings in T-0009/T-0010 are obsolete (both applied). SPEC.md uncommitted (owner)."
+  },
+  {
+    "id": "D-0015",
+    "at": "2026-12-21T00:20:30Z",
+    "kind": "note",
+    "text": "Research core-format done (docs/research/core-format.md, commit 8b78aa4). Key findings: RSHDR order puts nstring before nimages (legacy/main.c:14 swaps them: bug); ICONBLK 34 bytes (tos.hyp says 36, unresolved); polarity mask1=opaque, data1=foreground colour (from ib_char/bi_color), unconfirmed on real file; free image table = rsh_frimg offsets to BITBLK; all real files have nimages=0; thgtxt* have nobs=0, count 0 with shared offsets must be accepted; CICONBLK per EmuTOS (extension array at rsh_rssize, index 1 = colour icon table), legacy formula rss+spec*sizeof ruled out; colour planes contiguous vs legacy line-interleaved: unchecked. Open: owner decision whether to use ib_char/bi_color colours instead of fixed black/white (SPEC check needed); real-file pixel polarity not measured. Colour-icon research still running."
   }
 ]

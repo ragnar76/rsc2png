@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:13:20Z",
+  "updated": "2026-12-21T00:24:57Z",
   "amendments": [
     {
       "n": 1,
@@ -61,6 +61,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 clarification, A4 criterion"
+    },
+    {
+      "at": "2026-12-21T00:24:57Z",
+      "role": "researcher",
+      "action": "comment",
+      "detail": "Research note: docs/research/colour-icons.md. Key: ob_spec is a table index (not rss+spec*size); records variable size, count in CICONBLK long at +34, ICONBLK is 34 bytes in files; open: 8-plane palette, 16/24/32 bit."
     }
   ]
 }
