@@ -28,5 +28,8 @@ stage selftest 1 python3 -I tests/run_tests.py --selftest
 stage be-env 1 tests/be/selftest.sh
 stage pngout 1 python3 -I tests/test_png_out.py
 stage test "$b" python3 -I tests/run_tests.py
+stage broken "$b" python3 -I tests/test_broken.py
+stage brokensan "$b" python3 -I tests/test_broken.py --san
+stage brokenself 1 python3 -I tests/test_broken.py --selftest
 stage realfiles "$b" python3 -I tests/check_real.py
 exit $bad

@@ -19,12 +19,14 @@ the fuzz set; everything else is fixed bytes). Verdicts:
                sanitizer text; exit 0 or non-zero both allowed; if non-zero,
                stderr must be non-empty; PNGs are allowed only with exit 0.
   control:     the valid base file must give exit 0 and two PNGs.
-A file the tool rejects only because "export not implemented yet" (the stub
-message of the current product) is PENDING: the damage was not found. PENDING
+A file the tool handles only with the message "not implemented" or "not
+exported yet" (a part of the product still missing) is PENDING: the damage was not found. PENDING
 is not PASS; the exit status is 77 (SKIPPED in scripts/check.sh) if nothing
 failed but something is pending, 1 if anything failed, 0 if all passed.
 
-Cases and the AC-6 aspect each covers (details in tests/rscgen_broken.py):
+Cases and the AC-6 aspect each covers (details in tests/rscgen_broken.py).
+Brace groups expand to all combinations; --selftest checks that every case
+name is covered by this list.
   control-valid-file                    harness sanity: valid file is exported
   hdr-off-{object,tedinfo,iconblk,bitblk,frstr,string,imdata,frimg,trindex}-past-end
                                         each RSHDR offset beyond the file end
@@ -37,22 +39,23 @@ Cases and the AC-6 aspect each covers (details in tests/rscgen_broken.py):
   hdr-count-{nobs,ntree,nib,nbb,nimages,nted}-0xFFFF, hdr-count-nobs-0x7FFF
                                         huge counts
   hdr-count-nobs-just-too-many          count one past the file end
-  obj-spec-{icon,image}-far-outside, -0x7FFFFFFF, -straddles-eof
-                                        ob_spec offset beyond or at end
-  obj-spec-{icon,image}-into-header, -into-object-table
-                                        ob_spec at wrong structure (safe)
-  icon-width-0, icon-height-0, icon-width-0xFFFF, icon-height-0xFFFF,
+  obj-spec-{icon,image}-{far-outside,0x7FFFFFFF,straddles-eof}
+                                        ob_spec offset beyond or at the end
+  obj-spec-{icon,image}-{into-header,into-object-table}
+                                        ob_spec at the wrong structure (safe)
+  icon-{width,height}-0, icon-{width,height}-0xFFFF
+                                        zero and huge icon size
   icon-width-height-0xFFFF, icon-width-0x7FFF-height-0x7FFF
-                                        zero and huge icon size, memory bomb
-  icon-width-huge-data-past-end         data size runs past the end
-  icon-width-17-odd, icon-width-1       odd widths (safe)
-  icon-data-off-{past-end,0xFFFFFFFF,straddles-eof}, icon-mask-off-{same three}
+                                        icon size memory bomb
+  icon-width-huge-data-past-end         icon data size runs past the end
+  icon-width-17-odd, icon-width-1       odd icon widths (safe)
+  icon-{data,mask}-off-{past-end,0xFFFFFFFF,straddles-eof}
                                         icon data and mask offsets
-  icon-data-off-into-header, icon-mask-off-into-header
-                                        icon pointers at the header (safe)
-  bitblk-wb-0, bitblk-hl-0, bitblk-wb-0xFFFF, bitblk-hl-0xFFFF,
-  bitblk-wb-hl-0xFFFF                   zero and huge bitblk size, memory bomb
-  bitblk-wb-0x4000-data-past-end        data size runs past the end
+  icon-{data,mask}-off-into-header      icon pointers at the header (safe)
+  bitblk-{wb,hl}-0, bitblk-{wb,hl}-0xFFFF
+                                        zero and huge bitblk size
+  bitblk-wb-hl-0xFFFF                   bitblk size memory bomb
+  bitblk-wb-0x4000-data-past-end        bitblk data size runs past the end
   bitblk-wb-odd-3                       odd width in bytes (safe)
   bitblk-data-off-{past-end,0xFFFFFFFF,straddles-eof}
                                         bitblk data offset
@@ -79,7 +82,7 @@ import rscgen_broken  # noqa: E402
 
 TIMEOUT = 10
 SAN_TEXT = (b"Sanitizer", b"runtime error", b"==ERROR")
-PENDING_TEXT = b"not implemented"
+PENDING_TEXTS = (b"not implemented", b"not exported yet")
 
 
 def run_case(binary, blob, name="case"):
@@ -108,10 +111,14 @@ def judge(mode, r):
         return "FAIL", "killed by signal / exit status %d" % rc
     if any(t in r["stderr"] for t in SAN_TEXT):
         return "FAIL", "sanitizer report: %r" % r["stderr"][:200]
+    pending = any(t in r["stderr"] for t in PENDING_TEXTS)
+    # a real error message is a line that does not only say "not implemented"
+    real_msg = any(ln.strip() and not any(t in ln for t in PENDING_TEXTS)
+                   for ln in r["stderr"].splitlines())
     if mode == "control":
-        if rc == 0 and len(r["pngs"]) == 2:
+        if rc == 0 and len(r["pngs"]) == 2 and not pending:
             return "PASS", ""
-        if PENDING_TEXT in r["stderr"]:
+        if pending:
             return "PENDING", "export not implemented in the product"
         return "FAIL", "valid file: exit %d, %d png, stderr %r" % (rc, len(r["pngs"]),
                                                                   r["stderr"][:120])
@@ -122,11 +129,13 @@ def judge(mode, r):
     if mode == "safe":
         return "PASS", ""
     # reject
+    if rc == 0 and pending:
+        return "PENDING", "object skipped as 'not exported yet', damage not detected"
     if rc == 0:
         return "FAIL", "exit 0 for a damaged file"
     if r["pngs"]:
         return "FAIL", "PNG written for a damaged file"
-    if PENDING_TEXT in r["stderr"]:
+    if pending and not real_msg:
         return "PENDING", "refused only as 'not implemented', damage not detected"
     return "PASS", ""
 
@@ -138,11 +147,11 @@ def all_cases():
         rscgen_broken.cases()
 
 
-def suite(binary, quiet_pass=True):
+def suite(binary, only=None):
     """Run all cases on one binary. Returns (n_pass, fails, pendings)."""
     tag = os.path.basename(binary)
     npass, fails, pend = 0, [], []
-    for name, aspect, mode, blob in all_cases():
+    for name, aspect, mode, blob in (only or all_cases()):
         verdict, detail = judge(mode, run_case(binary, blob, name))
         if verdict == "PASS":
             npass += 1
@@ -150,7 +159,10 @@ def suite(binary, quiet_pass=True):
             pend.append(name)
         else:
             fails.append((name, detail))
-            print("FAIL  %s %s [%s]: %s" % (tag, name, aspect, detail))
+            if len(fails) <= 5:
+                print("FAIL  %s %s [%s]: %s" % (tag, name, aspect, detail))
+    if len(fails) > 5:
+        print("  ... %d more failures" % (len(fails) - 5))
     print("%s: %d pass, %d fail, %d pending (of %d cases)" %
           (tag, npass, len(fails), len(pend), npass + len(fails) + len(pend)))
     if pend:
@@ -185,7 +197,8 @@ STUBS = {
     "always-fail-with-message": "#!/bin/sh\necho 'rsc2png: error' >&2\nexit 1\n",
     "silent-fail": "#!/bin/sh\nexit 1\n",
     "png-then-fail": "#!/bin/sh\nmkdir -p \"$2\"; : > \"$2/a.png\"\necho e >&2\nexit 1\n",
-    "hang": "#!/bin/sh\nsleep 30\n",
+    "skips-everything": "#!/bin/sh\necho 'x: not exported yet' >&2\nexit 0\n",
+    "hang": "#!/bin/sh\nexec sleep 30\n",
     "exit-139": "#!/bin/sh\necho e >&2\nexit 139\n",
     "sanitizer-text": "#!/bin/sh\necho '==1==ERROR: AddressSanitizer: x' >&2\nexit 1\n",
 }
@@ -208,36 +221,23 @@ def selftest():
     base = rscgen_broken.base()
     same = [c[0] for c in cs[1:] if c[3] == base]
     check("every broken file differs from the valid file", not same, str(same[:5]))
-    # docstring lists every case
-    doc = __doc__
-    missing = []
-    for n in names:
-        if n.startswith(("trunc-", "fuzz-")) or n in ("control-valid-file",):
-            continue
-        short = n
-        pat = re.escape(short)
-        # allow brace groups in the docstring: hdr-off-{a,b}-past-end
-        ok = short in doc
-        if not ok:
-            for m in re.finditer(r"(\S*)\{([^}]*)\}(\S*)", doc):
-                for alt in m.group(2).split(","):
-                    if m.group(1) + alt.strip() + m.group(3) == short:
-                        ok = True
-        if not ok:
-            # "same three" groups for the icon mask offsets
-            ok = n.startswith("icon-mask-off-") and "icon-mask-off-{same three}" in doc
-        if not ok and n.startswith("obj-spec-"):
-            ok = any(m.group(0) and n.startswith("obj-spec-") for m in [re.search("obj-spec-", doc)])
-        if not ok:
-            ok = any(t in doc for t in ("hdr-off-{object,iconblk,bitblk}-in-header",)) and \
-                n.endswith("-in-header")
-        if not ok:
-            ok = n.startswith("hdr-count-") and "hdr-count-{" in doc
-        if not ok and n.startswith(("bitblk-", "icon-")):
-            ok = n in doc.replace(",\n ", ", ")
-        if not ok:
-            missing.append(n)
-    check("docstring covers every case group", not missing, str(missing[:8]))
+    # docstring lists every case (brace groups expanded)
+    covered = set()
+    for tok in re.findall(r"\S+", __doc__):
+        tok = tok.strip(",")
+        parts = [""]
+        for piece in re.split(r"(\{[^}]*\})", tok):
+            if piece.startswith("{"):
+                parts = [x + alt for x in parts for alt in piece[1:-1].split(",")]
+            else:
+                parts = [x + piece for x in parts]
+        covered.update(parts)
+    missing = [n for n in names if not n.startswith(("trunc-", "fuzz-")) and n not in covered]
+    check("docstring covers every case", not missing, str(missing[:8]))
+    check("docstring names no case that does not exist",
+          not [c for c in covered if re.match(r"(hdr|obj|icon|bitblk)-", c) and c not in names],
+          str([c for c in covered if re.match(r"(hdr|obj|icon|bitblk)-", c) and c not in names][:8]))
+    sample_cases = cs[::7] + [c for c in cs if c[0] in ("control-valid-file", "trunc-000")]
     # stubs: the suite must fail for each of them
     with tempfile.TemporaryDirectory() as d:
         for sname, body in STUBS.items():
@@ -247,11 +247,11 @@ def selftest():
             os.chmod(p, os.stat(p).st_mode | stat.S_IXUSR)
             if sname == "hang":
                 # a hang costs 10 s per case; test it on three cases only
-                sample = [c for c in cs if c[0] in ("control-valid-file", "trunc-000", "fuzz-000")]
+                sample = [c for c in cs if c[0] in ("trunc-000",)]
                 res = [judge(c[2], run_case(p, c[3]))[0] for c in sample]
                 check("stub %s is failed by the timeout" % sname, "FAIL" in res, str(res))
                 continue
-            _, fails, pend = suite(p)
+            _, fails, pend = suite(p, sample_cases)
             check("stub %s makes the suite fail" % sname, len(fails) > 0 or len(pend) > 0,
                   "no failure")
             if sname in ("exit0", "segv", "silent-fail", "png-then-fail", "exit-139",

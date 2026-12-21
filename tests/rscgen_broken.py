@@ -176,7 +176,8 @@ def cases():
     rnd = random.Random(FUZZ_SEED)
     for i in range(FUZZ_COUNT):
         b = bytearray(v)
-        for _ in range(rnd.randint(1, 4)):
-            b[rnd.randrange(TOTAL)] = rnd.choice((0x00, 0xFF, 0x80, 0x7F, rnd.randrange(256)))
+        while bytes(b) == v:  # the damage must change at least one byte
+            for _ in range(rnd.randint(1, 4)):
+                b[rnd.randrange(TOTAL)] = rnd.choice((0x00, 0xFF, 0x80, 0x7F, rnd.randrange(256)))
         add("fuzz-%03d" % i, "random corruption (seed 0x%X)" % FUZZ_SEED, "safe", bytes(b))
     return out
