@@ -17,12 +17,32 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:10:10Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T00:10:10Z",
+      "kind": "clarification",
+      "text": "Rule after P-0002 (replaces P-0001; apply with `incipit spec apply P-0002`): ALL depths of a CICON chain are exported, so the parser must hand every valid chain entry (in chain order, with its depth) to the export stage, not only one. Do not start before P-0002 is applied."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T00:10:10Z",
+      "kind": "criterion",
+      "text": "The parser result exposes every chain entry (planes, data and mask extents) in chain order; for a generator file with a 1/4/8-plane chain the test driver reports three entries with the right depths (supports AC-1 as reworded by P-0002)."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T00:10:10Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
     }
   ]
 }

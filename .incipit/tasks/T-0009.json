@@ -15,12 +15,32 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:09:16Z",
+  "updated": "2026-12-21T00:10:10Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-21T00:10:10Z",
+      "kind": "clarification",
+      "text": "Superseded text: P-0001 is replaced by P-0002 (apply with `incipit spec apply P-0002`). Rule after P-0002: ALL depths of a CICON chain are exported, one PNG per chain entry, named <rsc-name>_<index>_cicon_<N>bit.png (N = planes, or 16/24/32); only the normal image of an entry, not the selected one. Ignore the sentence 'Which chain entry is exported is fixed in SPEC section 5 after P-0001'. Do not start before P-0002 is applied."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-21T00:10:10Z",
+      "kind": "criterion",
+      "text": "Chain cases: a G_CICON with a multi-depth chain (e.g. 1, 4 and 8 planes) asserts one PNG per entry with the names <rsc-name>_<index>_cicon_<N>bit.png, each pixel-exact with alpha, and the total PNG count equals the number of chain entries (AC-1 as reworded by P-0002)."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-21T00:10:10Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
     }
   ]
 }

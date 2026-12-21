@@ -1,0 +1,16 @@
+{
+  "id": "P-0002",
+  "status": "pending",
+  "created": "2026-12-21T00:10:01Z",
+  "reason": "Replaces P-0001 (which recommended only the deepest chain entry; P-0001 is superseded and must be rejected, not applied). Records owner decisions: (a) .rsc without exportable objects: message, non-zero exit; (b) free images (rsh_frimg) exported for now as <rsc-name>_<k>_freeimage.png; (c) file names with RSC-name prefix; (d) colour icon with 9 to 15 planes: message, non-zero exit; (e) ALL depths of a CICON chain are exported, one PNG per depth, named <rsc-name>_<index>_cicon_<N>bit.png. AC-1 is reworded accordingly. Consequences for the test plan: tests/count_objects.py must count G_ICON, G_IMAGE and every entry of each G_CICON chain (and report free images separately); docs/test-plan.md AC-1 row follows.",
+  "edits": [
+    {
+      "old": "| AC-1 | For every G_ICON, G_CICON and G_IMAGE in an `.rsc` exactly one PNG file is written. | Compare the PNG count with the object count of a test file. | unproven |",
+      "new": "| AC-1 | For every G_ICON and G_IMAGE in an `.rsc` exactly one PNG file is written; for every G_CICON one PNG file per colour depth in its chain of CICON entries. Free images are additional (section 5). | Compare the PNG count with the independently counted objects (G_ICON, G_IMAGE, chain entries of every G_CICON) plus free images of a test file. | unproven |"
+    },
+    {
+      "old": "- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`. The old switches `--noswap`, `--debug` and `--log` are dropped.",
+      "new": "- Command line: `rsc2png [-o OUTPUT_DIR] file.rsc`. Without `-o` the PNGs go to the current directory. The output directory is created if missing. File names: `<rsc-name>_<index>_<type>.png`, for example `icons_12_cicon_8bit.png`; `<rsc-name>` is the input file name without extension and keeps names of several files from colliding; `<index>` is the object index. Types: `icon`, `image`, `cicon_<N>bit` (N = planes of the entry, or 16, 24, 32 for true colour). The old switches `--noswap`, `--debug` and `--log` are dropped.\n- Behaviour decisions: an `.rsc` file without any exportable object gives a message and a non-zero exit. A colour icon with 9 to 15 planes (at most 8 planes are expected) gives a message and a non-zero exit. For a G_CICON with several colour depths (chain of CICON entries) all depths are exported: one PNG per chain entry, named with its depth, for example `icons_12_cicon_4bit.png` and `icons_12_cicon_8bit.png`; only the normal (not the selected) image of an entry is exported. Free images (`rsh_frimg`, not referenced by an object) are exported for now, named `<rsc-name>_<k>_freeimage.png` with k counting free images from 0; the owner may remove this feature later."
+    }
+  ]
+}

@@ -47,5 +47,11 @@
     "at": "2026-12-21T00:07:59Z",
     "kind": "note",
     "text": "Root cause of researcher refusal: by design, not a bug. Server 0.1.7 (~/.claude/plugins/cache/incipit/incipit/0.1.7/server/src/tools.rs:395) hard-codes task_create roles to implementer|tester. Researcher is not a ticket role; lead sends it with order: research on a precise question, results in docs/research/. Plan change: no research tickets; lead orders research directly; implementer tickets reference docs/research/ results in their text. Architect re-sent for remaining tickets (T-0001 stays) plus 2 extra tester tickets (check.sh sanitizer/timeout/lint; docs/test-plan.md)."
+  },
+  {
+    "id": "D-0009",
+    "at": "2026-12-21T00:09:42Z",
+    "kind": "decision",
+    "text": "Owner (c, follow-up): all depths of a CICON chain are exported (one PNG per depth, name <rsc-name>_<index>_cicon_<N>bit.png). Contradicts architect's recommendation in P-0001 (only deepest entry); P-0001 must be replaced by a proposal that also rewords AC-1. T-0002..T-0010 created (commit 42370b7); round 2 tickets held until the spec proposal is applied."
   }
 ]
