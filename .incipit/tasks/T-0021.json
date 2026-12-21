@@ -1,7 +1,7 @@
 {
   "id": "T-0021",
   "title": "Make output-file helper in png_out.c compile on m68k-atari-mint-gcc, keep symlink policy on Linux",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: open_output in src/png_out.c (lstat at line 99, O_NOFOLLOW fallback at 86) so all product sources compile with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror (SPEC 5 and 7, AC-5); on Linux the policy stays exactly as now (symlink at output name unlinked, O_NOFOLLOW, 0666). Out: any other behaviour, the global output limit (separate ticket), the check.sh stage (T-0008).",
@@ -15,7 +15,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:37Z",
-  "updated": "2026-12-21T23:57:20Z",
+  "updated": "2026-12-21T23:57:39Z",
+  "receipt": {
+    "closed_at": "2026-12-21T23:57:39Z",
+    "commit": "d5b7fd8abc07f6072f27625cd3aaacdc14039072",
+    "tree_clean": "yes",
+    "ticket_sha256": "6b85e11fb0f84a952cea803dfd163df06b1c89547b10cd36845aacfde0c1d5df",
+    "verdict_at": "2026-12-21T23:56:40Z",
+    "verdict_evidence": ".incipit/evidence/T-0021-test.md",
+    "verdict_sha256": "f160a99aec0ec81dd26dd661f1122473809c72d11f6b8cc37ece9387d363d4d6",
+    "audit_at": "2026-12-21T23:57:20Z",
+    "audit_evidence": ".incipit/evidence/T-0021-audit.md",
+    "audit_sha256": "ce6d2f7becd41971d2139b1bb3767c7a2b8c39455469c12a809fcf07da790e9a"
+  },
   "history": [
     {
       "at": "2026-12-21T23:49:37Z",
@@ -47,6 +59,11 @@
       "detail": "Scope clean, no macro conflict; comment wording imprecise (note); SPEC silent on symlinks; m68k not guarded by check.sh yet.",
       "evidence": ".incipit/evidence/T-0021-audit.md",
       "sha256": "ce6d2f7becd41971d2139b1bb3767c7a2b8c39455469c12a809fcf07da790e9a"
+    },
+    {
+      "at": "2026-12-21T23:57:39Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
