@@ -1,7 +1,7 @@
 {
   "id": "T-0013",
   "title": "Free image export: <rsc-name>_<k>_freeimage.png",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: reading rsh_frimg and the BITBLK table of free images (not referenced by any object), exporting each as mono PNG named <rsc-name>_<k>_freeimage.png with k counting from 0; independent of object export so a file with free images only is exportable. Out: G_IMAGE objects (T-0007), any removal switch (owner may remove the feature later; keep it in one isolated function).",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T23:35:39Z",
+  "updated": "2026-12-21T23:41:31Z",
   "amendments": [
     {
       "n": 1,
@@ -47,6 +47,22 @@
       "at": "2026-12-21T23:35:39Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-21T23:40:36Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All criteria pass for T-0013; realfiles failures pre-exist (T-0011/T-0015); audit and security pending",
+      "evidence": ".incipit/evidence/T-0013-test.md",
+      "sha256": "2d0a0eb66e81a922a2558f6935fed74c42f0fbf3f483bb06c9e31e2f12ede6f2"
+    },
+    {
+      "at": "2026-12-21T23:41:31Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "PASS; notes: m68k lstat in png_out.c to architect, 4 spec gaps, header-pointer mutant test gap",
+      "evidence": ".incipit/evidence/T-0013-audit.md",
+      "sha256": "c925fad89944f38c3f5d0dac22846a8b437874e134fc25fe5d407ea8dcb6c3fb"
     }
   ]
 }
