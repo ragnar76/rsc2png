@@ -1,7 +1,7 @@
 {
   "id": "T-0021",
   "title": "Make output-file helper in png_out.c compile on m68k-atari-mint-gcc, keep symlink policy on Linux",
-  "status": "in_progress",
+  "status": "implemented",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: open_output in src/png_out.c (lstat at line 99, O_NOFOLLOW fallback at 86) so all product sources compile with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror (SPEC 5 and 7, AC-5); on Linux the policy stays exactly as now (symlink at output name unlinked, O_NOFOLLOW, 0666). Out: any other behaviour, the global output limit (separate ticket), the check.sh stage (T-0008).",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:37Z",
-  "updated": "2026-12-21T23:51:54Z",
+  "updated": "2026-12-21T23:54:34Z",
   "history": [
     {
       "at": "2026-12-21T23:49:37Z",
@@ -26,6 +26,11 @@
       "at": "2026-12-21T23:51:54Z",
       "role": "implementer",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T23:54:34Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
