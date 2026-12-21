@@ -31,6 +31,7 @@ stage test "$b" python3 -I tests/run_tests.py
 stage reader "$b" python3 -I tests/test_reader.py
 stage icon "$b" python3 -I tests/test_icon.py
 stage iconmore "$b" python3 -I tests/test_icon_more.py
+stage freeimage "$b" python3 -I tests/test_freeimage.py
 stage broken "$b" python3 -I tests/test_broken.py
 stage brokensan "$b" python3 -I tests/test_broken.py --san
 stage brokenself 1 python3 -I tests/test_broken.py --selftest

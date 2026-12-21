@@ -1,7 +1,7 @@
 {
   "id": "T-0013",
   "title": "Free image export: <rsc-name>_<k>_freeimage.png",
-  "status": "in_progress",
+  "status": "implemented",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: reading rsh_frimg and the BITBLK table of free images (not referenced by any object), exporting each as mono PNG named <rsc-name>_<k>_freeimage.png with k counting from 0; independent of object export so a file with free images only is exportable. Out: G_IMAGE objects (T-0007), any removal switch (owner may remove the feature later; keep it in one isolated function).",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T23:33:50Z",
+  "updated": "2026-12-21T23:35:39Z",
   "amendments": [
     {
       "n": 1,
@@ -42,6 +42,11 @@
       "at": "2026-12-21T23:33:50Z",
       "role": "implementer",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-21T23:35:39Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
