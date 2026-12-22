@@ -389,5 +389,11 @@
     "at": "2026-12-22T01:01:30Z",
     "kind": "note",
     "text": "Owner pushed origin/main 17698a1..59474cb (25 commits). Commit 1bdba6b (T-0025 implementation) contains pal/gem.pal and pal/nvdi.pal in the history on GitHub; they were removed from the tree in 3d0cb42 and are excluded locally via .git/info/exclude. Owner knew the history was not rewritten; decision to accept this stays with the owner (origin/licence undetermined, owner assumption: shipped by FreeMiNT/XaAES)."
+  },
+  {
+    "id": "D-0065",
+    "at": "2026-12-22T01:02:20Z",
+    "kind": "note",
+    "text": "T-0026 CLOSED (receipt dd23a2f). Closed: T-0001..T-0008, T-0013, T-0021, T-0022, T-0025, T-0026; T-0012 withdrawn. Small spec clarifications to bundle in a later proposal: (a) arguments processed left to right, first --help/--version/argument error ends parsing; (b) only '-p NAME' and '--pal NAME', not '--pal=NAME' / '-pNAME'. Next: T-0029 (PNG_LIMIT default 10000ul), then T-0027 (palette tables), T-0028 (option tests), then testers T-0014, T-0017, T-0020, T-0023."
   }
 ]

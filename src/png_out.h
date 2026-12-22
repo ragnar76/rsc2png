@@ -27,7 +27,7 @@ int png_out_join(char *path, size_t size, const char *outdir, const char *name);
  * build time with -DPNG_LIMIT=N. Once the limit is reached the first refusal prints
  * one message (png_out_reserve or png_out_write), nothing is written and -1 is returned. */
 #ifndef PNG_LIMIT
-#define PNG_LIMIT 100000ul
+#define PNG_LIMIT 10000ul
 #endif
 
 /* Global pixel cap: the sum of w*h over all PNG files written per run is at most
