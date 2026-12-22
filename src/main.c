@@ -12,6 +12,7 @@
 #include <sys/types.h>
 
 #include "cicon.h"
+#include "cicon_export.h"
 #include "freeimage.h"
 #include "icon.h"
 #include "image.h"
@@ -269,27 +270,31 @@ static int list_objects(const struct rsc *r)
     return rc;
 }
 
-/* Export one object. Types without an exporter yet are skipped with a note. */
-static int export_item(const struct rsc *r, const struct rsc_item *it, const struct options *opt)
+/* Export one object. */
+static int export_item(const struct rsc *r, const struct cicon_table *t,
+                       const struct rsc_item *it, const struct options *opt)
 {
     if (it->type == RSC_G_ICON)
         return icon_export(r, it, opt->input, opt->outdir);
     if (it->type == RSC_G_IMAGE)
         return image_export(r, it, opt->input, opt->outdir);
-    fprintf(stderr, "rsc2png: object %u: type %u is not exported yet, skipped\n", it->index,
-            it->type);
+    if (it->type == RSC_G_CICON)
+        return cicon_export(r, t, it, opt->input, opt->outdir, opt->pal);
     return 0;
 }
 
 /* Export all objects. Returns 1 if anything failed. */
 static int export_all(const struct rsc *r, const struct options *opt)
 {
+    struct cicon_table t;
     size_t i;
     int rc = 0;
 
+    cicon_table_open(r, &t);
     for (i = 0; i < r->nitems; i++)
-        if (export_item(r, &r->items[i], opt) != 0)
+        if (export_item(r, &t, &r->items[i], opt) != 0)
             rc = 1;
+    cicon_table_close(&t);
     return rc;
 }
 

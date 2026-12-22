@@ -1,7 +1,7 @@
 {
   "id": "T-0011",
   "title": "Colour icon export, 1-8 planes: normal and _sel images for every chain entry",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon_export.c/.h (or equivalent) decoding colour data of 1..8 planes (planar format and VDI palette per docs/research/colour-icons.md) to RGBA with alpha from the mask, and writing one PNG per chain entry (cicon_<N>bit) plus one per entry with a selected image (cicon_<N>bit_sel, selected mask else normal mask); wiring into main for G_CICON objects. Out: 16/24/32 bit (separate ticket), parsing (T-0010), PNG writer (T-0003).",
@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T09:40:49Z",
+  "updated": "2026-12-22T10:33:05Z",
   "amendments": [
     {
       "n": 1,
@@ -117,6 +117,17 @@
       "role": "architect",
       "action": "amended",
       "detail": "A8 clarification"
+    },
+    {
+      "at": "2026-12-22T10:29:53Z",
+      "role": "implementer",
+      "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T10:33:05Z",
+      "role": "implementer",
+      "action": "comment",
+      "detail": "Impl: src/cicon_export.c/.h (export), src/cicon_pen.c/.h (PROVISIONAL: cicon_pen_for() + CICON_PLANE_LAYOUT=contiguous; unconfirmed rule: pixel 2^N-1 = pen 1 for all N incl. 5..7; pixel 15 at 5..8 planes = pen 15; real file T-0016 decides). Crit 9 scratch builds (ch.rsc: 4+8 plane chain + 2 plane obj): -DPNG_LIMIT=1 -> only ch_1_cicon_4bit.png, one limit message naming _4bit_sel, rc=1; PNG_LIMIT=2 -> 4bit,4bit_sel, stops before 8bit; PNG_LIMIT=3 -> 3 PNGs, nothing of 2nd object; -DMAX_PIXELS=300 (and 301, 16x16=256 each) -> 4bit only, one message at _sel, rc=1. Over-8 message is the parser's: 'colour icon object <idx>: entry <n> has <planes> planes (1 to 8 are supported), entry skipped'. check.sh: all green except realfiles (thgtxt* exit 1 = T-0015; icons/big|small|colortos and thing0/1/2/5/14 'expected N got M' count mismatches: check_real expectations count one PNG per colour icon object, product writes _sel too / per entry; tester to review)."
     }
   ]
 }
