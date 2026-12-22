@@ -1,7 +1,7 @@
 {
   "id": "T-0011",
   "title": "Colour icon export, 1-8 planes: normal and _sel images for every chain entry",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon_export.c/.h (or equivalent) decoding colour data of 1..8 planes (planar format and VDI palette per docs/research/colour-icons.md) to RGBA with alpha from the mask, and writing one PNG per chain entry (cicon_<N>bit) plus one per entry with a selected image (cicon_<N>bit_sel, selected mask else normal mask); wiring into main for G_CICON objects. Out: 16/24/32 bit (separate ticket), parsing (T-0010), PNG writer (T-0003).",
@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T10:42:43Z",
+  "updated": "2026-12-22T10:42:49Z",
   "amendments": [
     {
       "n": 1,
@@ -70,6 +70,21 @@
       "text": "A8 (architect, after T-0009/T-0010 closed; do not start before P-0013 is applied; the clarifications below hold for T-0009 and T-0010 too, which could not be amended). (1) Parser contract: use only the extents of cicon_parse (docs: .incipit/evidence/T-0010-security.md items 8 and 9); never re-read col_data, col_mask, next_res; skip entries with valid==0 (message already written, exit non-zero); planes of a valid entry are 1..8; c->w, c->h are 1..2048 and the data/mask lengths are consistent with them, no own size arithmetic from file values; c->n == 0 means nothing to export for that object (not an error of the program, no message needed); decode stays inside [off, off+len). (2) Before any allocation: MAX_PIXELS check and png_out_reserve (T-0025/T-0022) per image, normal and _sel each separately; RGBA buffer size computed in size_t from the caps (w,h <= 2048, 4 bytes per pixel), never from file values. (3) Palette: palette_lookup (T-0027) with the pal id from the options; failure is an object-level defect (message, non-zero exit). (4) Pixel-to-pen mapping and plane layout are provisional (SPEC section 11): ONE small function plus ONE constant for the layout in src/ (separate file or clearly marked block), named in the evidence as provisional. Match the tester's defaults in tests/cicon_map.py (PEN_MAPPING emutos, PLANE_LAYOUT contiguous) so that the cicon stages can pass; for the contested pixel values (planes>=5 with pixel 15; planes 5..7 with pixel 2^N-1) the generator never shows them (mask 0), so choose and record the rule in the evidence (recommended: pixel 2^N-1 is pen 1 as for the other depths; pixel 15 at 5..8 planes as pen 15, flagged as unconfirmed). No owner decision is needed before building; the owner decides with a real file before real-file references are frozen (T-0016). (5) Mask rule (owner decision D-0074, P-0013): the selected image uses the selected mask only if the sel_mask long of the entry is non-zero, else the normal mask; the bytes in the selected-mask slot are ignored then (the parser already implements this). (6) Remove the 'G_CICON not exported yet' note of main; no skip note remains for any G_CICON. (7) Exit codes: per SPEC section 5; every png_out_write -1 is propagated, no success after a refusal; 0 only if no defect occurred and at least one PNG was written. (8) Chain format (from T-0009/T-0010 non-blocking findings): there is no pointer chain; the chain is walked by the entry count (parser); next_res is ignored; a count larger than the data present gives message and non-zero exit, no hang; a cyclic next_res with a consistent count is only 'safe' (no signal, no hang, PNGs correct). A count above CICON_MAX_ENTRIES = 256 skips that object (P-0013). A missing or faulty colour icon table / extension array is an object-level defect of each G_CICON (P-0013); mono objects stay exported. (9) T-0010 criterion 6 reading: 'check.sh clean' means no stage red because of the ticket; cicon and ciconsan must turn green with this ticket (T-0009 A8: with the provisional mapping 1 and 2 plane icons cannot show a palette difference, pens 0 to 3 are equal in both palettes), realfiles stays red until T-0015. (10) The over-8-planes message text is fixed here; the tester tightens the loose message check of tests/test_cicon.py after this ticket (note in evidence)."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T10:42:49Z",
+    "commit": "99f1462eece79e429232899383e4ba8c27d97a21",
+    "tree_clean": "yes",
+    "ticket_sha256": "a05385ca2b7c34cdd4fe87348a1c0b9a2de4ecb20897682ecb993e0024b64a35",
+    "verdict_at": "2026-12-22T10:40:16Z",
+    "verdict_evidence": ".incipit/evidence/T-0011-test.md",
+    "verdict_sha256": "3bfd03909eb1ec344ea7351464ee49e04ebd57745699d1d1889130bb7fbfd9f2",
+    "audit_at": "2026-12-22T10:42:00Z",
+    "audit_evidence": ".incipit/evidence/T-0011-audit.md",
+    "audit_sha256": "34227dcd752efa9dff2440b16bb3de74c3957623dd33d19eab43d26193d72dd2",
+    "security_at": "2026-12-22T10:41:52Z",
+    "security_evidence": ".incipit/evidence/T-0011-security.md",
+    "security_sha256": "103da48646e3e25d776019b4b9fe502b00774089ddc2d719084e709567385570"
+  },
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
@@ -163,6 +178,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Follow-ups. F1: G_CICON with entry count 0 as only object gives exit 0, no PNG, no message; SPEC s5 says nothing exportable = message + non-zero exit; small implementer ticket (main counts written PNGs; no defect and count 0: one message, non-zero exit). F3: two entries of one chain with same plane count get same file name, second overwrites first, exit 0; spec amendment first (repeat plane count in one chain = entry defect: message, no PNG, non-zero exit), then implementer ticket and tester case; owner decides. F2: image_bind recomputes sizes from capped parser values: harmless. F4: over-8-planes message check in tests/test_cicon.py to be tightened to product text (tester ticket). F5: truncated body skips whole object (SPEC line 54): not a finding. L1 (security, low): after sticky refusal build_lut and make_path still run per valid entry; call png_out_reserve before build_lut or stop object loop after refusal (CPU only). L2 (low): up to 16.7M stderr lines for invalid entries. T-0015: check_real.py must expect per G_CICON entries + entries with selected image, from an INDEPENDENT reader (not --list-objects, circular); product counts icons/big 780, small 778, colortos 118, thing0/1/2/5/14 104 verified by tester derivation from product parser, independent oracle must reproduce them; thgtxt* must expect message and non-zero exit. Pixel-to-pen mapping cicon_pen_for and CICON_PLANE_LAYOUT stay provisional, open per SPEC s11 until T-0016 (real file, owner decision)."
+    },
+    {
+      "at": "2026-12-22T10:42:49Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
