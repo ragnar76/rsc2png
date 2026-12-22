@@ -24,11 +24,27 @@ int png_out_join(char *path, size_t size, const char *outdir, const char *name);
 
 /* Global output limit: at most PNG_LIMIT PNG files are written per run, counted
  * in png_out_write (the one place every exporter goes through). Overridable at
- * build time with -DPNG_LIMIT=N. Once the limit is reached png_out_write prints
- * one message (the first refusal only), writes nothing and returns -1. */
+ * build time with -DPNG_LIMIT=N. Once the limit is reached the first refusal prints
+ * one message (png_out_reserve or png_out_write), nothing is written and -1 is returned. */
 #ifndef PNG_LIMIT
 #define PNG_LIMIT 100000ul
 #endif
+
+/* Global pixel cap: the sum of w*h over all PNG files written per run is at most
+ * MAX_PIXELS (2^23). Overridable at build time with -DMAX_PIXELS=N (tests only). */
+#ifndef MAX_PIXELS
+#define MAX_PIXELS 8388608ull
+#endif
+
+/* Reserve check, to be called by every exporter with the final w and h before it
+ * allocates the RGBA buffer or decodes (a refused image costs neither). Returns
+ * 0 if an image of w x h still fits under PNG_LIMIT and MAX_PIXELS, else -1 after
+ * one message (first refusal only; every later call returns -1 silently, so the
+ * remaining objects are skipped). It reserves nothing: png_out_write runs the
+ * same check again and is the only place that adds to the counters, after a
+ * successful write, so a failed write uses up no budget. -1 means the object
+ * failed and must reach the exit code. */
+int png_out_reserve(const char *path, unsigned w, unsigned h);
 
 /* Write a w x h 8-bit RGBA image (rgba holds w*h*4 bytes, row by row, no
  * padding) to path. Returns 0 on success. On any failure a message naming the

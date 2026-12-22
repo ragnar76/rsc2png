@@ -88,6 +88,8 @@ static int export_source(const struct rsc *r, const struct source *src, const ch
     if (png_out_name(name, sizeof name, rsc_path, src->index, src->type) != 0 ||
         png_out_join(path, sizeof path, outdir, name) != 0)
         return -1;
+    if (png_out_reserve(path, im.w, im.h) != 0)
+        return -1;
     /* w, h <= 2048 (checked), so w * h * 4 <= 16 MiB cannot overflow */
     rgba = malloc((size_t)im.w * im.h * 4u);
     if (rgba == NULL)

@@ -341,5 +341,11 @@
     "at": "2026-12-22T00:39:19Z",
     "kind": "note",
     "text": "Owner committed SPEC.md with P-0008+P-0009 (40bd836) and withdrew T-0012 (16/24/32 bit colour icons dropped). Push pending (owner). Waiting: architect amendment to P-0009 (planes 1-8, pixel-to-pen open point), auditor T-0008. Next: T-0025 (MAX_PIXELS) then T-0026 (--pal parsing) to implementer sequentially; then testers T-0014, T-0017, T-0020, T-0023 sequentially."
+  },
+  {
+    "id": "D-0057",
+    "at": "2026-12-22T00:40:13Z",
+    "kind": "note",
+    "text": "T-0008 CLOSED (receipt 6e150ea). Closed: T-0001..T-0008, T-0013, T-0021, T-0022; T-0012 withdrawn. Architect filed P-0010 (commit aa786f3; applies on top of applied P-0009): palette option affects 1-8 planes; pens 0-15 differ in 10 of 16; section 11 open points: pixel-to-pen mapping for 1-7 planes (EmuTOS: hardware register numbers, only for 1,2,4 planes; no rule for 3 and 5-7 planes) and 8 planes (VDI pen = pixel vs WinDom pen = pixel+1 for 16..254 = one-pen shift between gem/nvdi). Tickets amended: T-0026, T-0027 (embed 0..255 values from the note's gem 255/nvdi 255 columns; nvdi pens 60 and 248 embedded as in file; no formula), T-0028, T-0009 (A8), T-0011 (A7), T-0016 (A3). T-0025 (MAX_PIXELS) started with implementer (also fixes O_NOFOLLOW comment). Follow-ups: test_png_out.py sh() timeout (to T-0020 via architect); test_broken.py PENDING->77 can hide missing feature."
   }
 ]

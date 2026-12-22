@@ -86,7 +86,8 @@ static void drop_partial(const char *path)
         (void)remove(path);
 }
 
-/* Where the C library has no O_NOFOLLOW (mintlib has none) the flag is 0: the
+/* Where the C library has no O_NOFOLLOW (mintlib defines it only under __USE_GNU, so with
+ * this feature set it is not visible) the flag is 0: the
  * link planted between unlink and open can then be followed. This is weaker
  * than on Linux; there the flag is defined and used. The unlink of a symlink
  * at the target name stays on every target. */
@@ -114,22 +115,49 @@ static FILE *open_output(const char *path)
     return fp;
 }
 
-static unsigned long png_written; /* PNG files written so far, never above PNG_LIMIT */
-static int limit_told;            /* the limit message was printed */
+static unsigned long png_written;          /* PNG files written so far, never above PNG_LIMIT */
+static unsigned long long pixels_written;  /* sum of w*h over written PNGs, never above MAX_PIXELS */
+static int refused;                        /* a limit was hit: everything further is refused */
 
-/* 1 if no further PNG may be written; prints the message on the first refusal. */
-static int limit_hit(const char *path)
+static void refuse_message(const char *path, unsigned w, unsigned h)
 {
-    if (png_written < (unsigned long)PNG_LIMIT)
-        return 0;
-    if (!limit_told) {
+    if (png_written >= (unsigned long)PNG_LIMIT)
         fprintf(stderr,
                 "rsc2png: output limit of %lu PNG files reached, remaining objects skipped "
                 "(first skipped: '%s')\n",
                 (unsigned long)PNG_LIMIT, path ? path : "(null)");
-        limit_told = 1;
-    }
+    else
+        fprintf(stderr,
+                "rsc2png: output limit MAX_PIXELS of %llu pixels would be exceeded by %ux%u, "
+                "remaining objects skipped (first skipped: '%s')\n",
+                (unsigned long long)MAX_PIXELS, w, h, path ? path : "(null)");
+}
+
+/* 1 if the image would exceed PNG_LIMIT or MAX_PIXELS. Pure check, changes only
+ * the sticky refusal state and prints the message on the first refusal. The
+ * counters are below their limits, w and h are at most 0x7FFFFF (callers check
+ * 2048), so the unsigned long long sum cannot overflow. */
+static int over_budget(const char *path, unsigned w, unsigned h)
+{
+    unsigned long long px = (unsigned long long)w * h;
+
+    if (refused)
+        return 1;
+    if (png_written < (unsigned long)PNG_LIMIT &&
+        px <= (unsigned long long)MAX_PIXELS - pixels_written)
+        return 0;
+    refuse_message(path, w, h);
+    refused = 1;
     return 1;
+}
+
+int png_out_reserve(const char *path, unsigned w, unsigned h)
+{
+    if (w > 0x7FFFFFu || h > 0x7FFFFFu) {
+        fprintf(stderr, "rsc2png: cannot write '%s': invalid image\n", path ? path : "(null)");
+        return -1;
+    }
+    return over_budget(path, w, h) ? -1 : 0;
 }
 
 int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsigned h)
@@ -137,12 +165,12 @@ int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsig
     FILE *fp;
     const char *why;
 
-    if (limit_hit(path))
-        return -1;
     if (!valid_image(path, rgba, w, h)) {
         fprintf(stderr, "rsc2png: cannot write '%s': invalid image\n", path ? path : "(null)");
         return -1;
     }
+    if (over_budget(path, w, h))
+        return -1;
     fp = open_output(path);
     if (fp == NULL) {
         fprintf(stderr, "rsc2png: cannot create '%s': %s\n", path, strerror(errno));
@@ -155,7 +183,8 @@ int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsig
     if (fclose(fp) != 0 && why == NULL)
         why = strerror(errno != 0 ? errno : EIO);
     if (why == NULL) {
-        png_written++;
+        png_written++; /* the only place that counts, and only after success */
+        pixels_written += (unsigned long long)w * h;
         return 0;
     }
     fprintf(stderr, "rsc2png: cannot write '%s': %s\n", path, why);
