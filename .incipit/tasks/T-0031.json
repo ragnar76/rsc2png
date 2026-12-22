@@ -17,7 +17,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T09:40:30Z",
-  "updated": "2026-12-22T11:36:34Z",
+  "updated": "2026-12-22T11:38:21Z",
   "history": [
     {
       "at": "2026-12-22T09:40:30Z",
@@ -41,6 +41,14 @@
       "detail": "Audit pending (audit_required)",
       "evidence": ".incipit/evidence/T-0031-test.md",
       "sha256": "52ceddbd3968579c11580c5c54eef0b4109c8ed6f1a7de674947a4bc10f7c986"
+    },
+    {
+      "at": "2026-12-22T11:38:21Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Read-only audit; stage names consistent; notes on test-plan.md and thin bounds-mutant coverage.",
+      "evidence": ".incipit/evidence/T-0031-audit.md",
+      "sha256": "460930eb48caa631ef97af3b4aa47b68f2b481f7d9dabf0c57824d89dbe1ec90"
     }
   ]
 }
