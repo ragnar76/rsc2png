@@ -461,5 +461,18 @@
     "at": "2026-12-22T10:42:12Z",
     "kind": "note",
     "text": "T-0011: implemented 37cb331, tester PASS (7117d5b), security PASS (b58c4db; no high/medium; L1 low: build_lut/make_path continue after sticky refusal = CPU only, follow-up suggestion: call png_out_reserve before build_lut or stop object loop after refusal; L2 low: up to 16.7M stderr lines), audit pending (a0819e0e). Findings F1 (G_CICON with entry count 0 as only object: exit 0, no PNG, no message vs SPEC 'exit 0 only if >=1 PNG' / 'no exportable object = message + non-zero exit') and F3 (two chain entries with same plane count => same file name, second overwrites first; no real file affected) need owner/architect decisions; realfiles count mismatches are check_real.py bugs (expects 1 PNG per G_CICON object; T-0015 must expect per entry + selected: icons/big 780, small 778, colortos 118, thing{0,1,2,5,14} 104 - independent oracle needed, not the product parser). Tester follow-ups: tighten over-8-planes message check in tests/test_cicon.py to product text."
+  },
+  {
+    "id": "D-0077",
+    "at": "2026-12-22T10:43:01Z",
+    "kind": "question",
+    "text": "T-0011 CLOSED (receipt 99f1462). Colour icon export (1-8 planes, normal + _sel) is done. Two owner questions: (1) F3: a second entry with the same plane count in one chain gets the same file name and overwrites the first (no real file affected). Recommendation (auditor): spec amendment: second and later entry with the same plane count in one chain = entry-level defect (message, no PNG, exit non-zero, other entries exported), file names unchanged; alternative: numbered suffix (changes name contract, not recommended). (2) F1: create a small implementer ticket: main counts written PNGs; no defect and count 0 -> one message, non-zero exit (SPEC section 5), bundled with security L1 (call png_out_reserve before build_lut / stop object loop after sticky refusal). Recommendation yes. Also pending: pixel-to-pen mapping stays open until a real file decides (T-0016)."
+  },
+  {
+    "id": "D-0078",
+    "at": "2026-12-22T10:54:49Z",
+    "kind": "answer",
+    "text": "Owner: yes to both: architect files a spec proposal for F3 (second and later entry with the same plane count in one chain = entry-level defect: message, no PNG, exit non-zero, other entries exported; file names unchanged) and creates the small implementer ticket for F1 + L1 (no defect and zero PNGs written -> one message, non-zero exit; png_out_reserve before build_lut / stop object loop after sticky refusal); then start T-0015.",
+    "ref": "D-0077"
   }
 ]

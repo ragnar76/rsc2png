@@ -1,0 +1,27 @@
+{
+  "id": "T-0034",
+  "title": "Tests: no-PNG exit code (F1) and repeated plane count in a chain (F3), with mutant proof",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: new tests (extend tests/test_cicon.py or a small new file) with a stage in scripts/check.sh for the product behaviour of T-0032 (F1, L1) and T-0033 (F3), using generator files of tests/rscgen_cicon.py. Out: parser tests (T-0031), limit tests (T-0024, which keeps L1's limit behaviour), palette (T-0028/T-0030), real files, any src/ change. Start only after T-0032 and T-0033 are closed and P-0014 is applied; also tightens the loose over-8-planes message check of tests/test_cicon.py (T-0011 follow-up F4) to the fixed product text.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "F1 case: a valid .rsc whose only object is a G_CICON with entry count 0 gives exit non-zero, exactly one stderr line with the T-0032 text, no PNG; a file with that object plus a mono icon gives exit 0, the icon PNG and no message (entry count 0 is no defect); a file with defects but no PNG gives non-zero exit and no second 'nothing exportable' message (as T-0032 criterion 2).",
+    "F3 cases from the generator: chains [4,4], [4,8,4,8], [8,8,8], [9 planes, 4] (invalid entry does not reserve), [4,4] with selected image in both entries (no _sel of entry 2), and the same plane count in two different G_CICON objects (no defect): expected PNG set, expected messages with entry numbers and plane count (exact text of T-0033), non-zero exit where a repeat occurs, and the first entry's PNG pixel-exact against its generator grid via tests/pngcmp.py (not overwritten by the second entry, whose grid differs).",
+    "Over-8-planes check in tests/test_cicon.py compares the product's fixed text ('colour icon object <idx>: entry <n> has <planes> planes (1 to 8 are supported), entry skipped') instead of a loose match.",
+    "L1 behaviour is not re-tested here beyond: after a refusal at -DPNG_LIMIT=2 the number of messages on stderr for a chain of 50 valid entries is exactly one (no per-entry message flood); the rest stays with T-0024.",
+    "Mutant proof in scratch copies of src (never in the tree): (1) duplicate check removed, (2) invalid entry reserves its plane count, (3) set kept across objects instead of per object, (4) F1 count test replaced by the item count; each makes a case fail; results in the evidence and git status shows the tree unchanged.",
+    "The stage is independent of rsrc/ and pal/, passes in a clean checkout, uses timeouts of 10 s per product call, and fails against stub binaries (exit 0 without output; SIGSEGV), shown in evidence; the evidence states how it differs from T-0024, T-0031 and T-0015 in one line each; no duplicate scope."
+  ],
+  "audit_required": true,
+  "created": "2026-12-22T10:55:36Z",
+  "updated": "2026-12-22T10:55:36Z",
+  "history": [
+    {
+      "at": "2026-12-22T10:55:36Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

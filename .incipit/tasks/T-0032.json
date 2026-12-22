@@ -1,0 +1,28 @@
+{
+  "id": "T-0032",
+  "title": "Exit code when no PNG was written (F1) and stop after sticky output refusal in cicon_export (L1)",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: main counts the PNGs actually written (png_out has the counter png_written, static; add a small read accessor in src/png_out.c/.h); if no defect occurred and the count is 0, one fixed message and non-zero exit; in src/cicon_export.c stop the object loop after a refusal of png_out_reserve/png_out_write and call png_out_reserve before build_lut/make_path work. Out: duplicate plane counts (F3, separate ticket), file names, options, other messages, parser.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "F1: a valid .rsc whose only object is a G_CICON with entry count 0 (tester builds it with the T-0009 generator or a scratch file) gives exactly one stderr message with the fixed text 'rsc2png: '<file>': no PNG written, nothing exportable' (file name as in the existing 'no exportable images or icons found' message), exit code non-zero, no PNG file.",
+    "F1: the decision uses the number of PNGs written in this run (accessor over png_written), not the item count; when a defect already occurred (message and non-zero exit already given) no second 'nothing exportable' message is printed; the existing message for r.nitems == 0 && r.nimages == 0 stays unchanged and is not printed twice.",
+    "F1: no regression: every file that today gives exit 0 with at least one PNG still gives exit 0 (stages icons, cicon, realfiles output unchanged except the T-0015 items); --list-objects behaviour unchanged.",
+    "L1: after the first refusal (-1) of png_out_reserve or png_out_write in cicon_export the object's entry loop and the object loop stop: no further decode, build_lut, make_path or message for later entries; exactly one limit message as before and the return value is non-zero. png_out_reserve of an image is called before build_lut and make_path of that image.",
+    "L1: behaviour of outputs unchanged: with scratch builds -DPNG_LIMIT=1/2/3 and -DMAX_PIXELS=300 on a 4+8 plane chain the same PNGs and the same single message as in T-0011 comment of 2026-12-22T10:33:05Z (shown in evidence); the cicon and ciconsan stages stay green; the tester cases of T-0024 (if closed by then) stay green.",
+    "Builds warning-free with -std=c99 -Wall -Wextra -Werror under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean except stages red for T-0015 (realfiles); ASan/UBSan stages stay green."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-22T10:55:19Z",
+  "updated": "2026-12-22T10:55:19Z",
+  "history": [
+    {
+      "at": "2026-12-22T10:55:19Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}
