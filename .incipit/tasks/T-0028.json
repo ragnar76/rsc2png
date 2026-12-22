@@ -1,7 +1,7 @@
 {
   "id": "T-0028",
   "title": "Tests for the palette option: argument errors, default, both values, ignored without colour icons, help text",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: tests/ cases (shell or run_tests.py) for --pal/-p per SPEC AC-9 against the product built from the CLI ticket: argument errors with exit code 2, default equals gem, -p and --pal equivalent, last one wins, option on a mono-only file changes nothing, --help text, --version unchanged, output file names identical for both values. Pixel comparison of 8-plane files per palette is part of T-0016, not of this ticket. Out: product code.",
@@ -17,7 +17,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T17:35:55Z",
+  "updated": "2026-12-22T17:35:58Z",
   "amendments": [
     {
       "n": 1,
@@ -26,6 +26,18 @@
       "text": "A1 (after P-0010; do not start before P-0009 and P-0010 are applied): wherever criterion 6 says '8-plane file', read 'a colour icon file with 1 to 8 planes' (the option affects 1 to 8 planes); the name-set check also covers a 1-plane or 4-plane file once T-0009/T-0011 exist; otherwise PENDING with reason. Pixel mapping is not tested here (T-0016, T-0009)."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T17:35:58Z",
+    "commit": "db0957d0e48acf571dea44c562e7285eb87ab389",
+    "tree_clean": "yes",
+    "ticket_sha256": "1a4aa65085f4248b84a3628c4cd56f946a9b7fcd1f1fc10fbec25fe8c410f9fc",
+    "verdict_at": "2026-12-22T17:34:56Z",
+    "verdict_evidence": ".incipit/evidence/T-0028-test.md",
+    "verdict_sha256": "33508e445fd03ab274f69d3ed2319740285261e632ed66fd1f54534a173af6da",
+    "audit_at": "2026-12-22T17:35:38Z",
+    "audit_evidence": ".incipit/evidence/T-0028-audit.md",
+    "audit_sha256": "6e8c12aa057fb63b0c2752a5badfe9c8c4ba10af5e2eba642b37d64ff072cfab"
+  },
   "history": [
     {
       "at": "2026-12-22T00:32:04Z",
@@ -69,6 +81,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor notes: (1) unknown-value message does not name the bad value (SPEC line 53 requires only message, usage text, exit 2); (2) error cases assert non-empty stderr but not the usage text that SPEC line 53 also mentions - minor gap, candidate for a later tester ticket or T-0036-style cleanup."
+    },
+    {
+      "at": "2026-12-22T17:35:58Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
