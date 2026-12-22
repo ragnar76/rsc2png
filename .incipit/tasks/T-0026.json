@@ -1,7 +1,7 @@
 {
   "id": "T-0026",
   "title": "CLI option --pal/-p: parsing, usage text, argument errors, enum passed on",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/main.c (and a new src/palette.h holding only enum pal_id { PAL_GEM = 0, PAL_NVDI }) parse `--pal NAME` and `-p NAME`, store the choice in the options struct handed to the exporters (no palette data, no colour export yet), usage and --help text. Out: palette tables and lookup (separate ticket), colour export (T-0011), tests beyond what the build and a shell smoke run show (tester ticket).",
@@ -18,7 +18,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T00:58:05Z",
+  "updated": "2026-12-22T01:01:31Z",
   "amendments": [
     {
       "n": 1,
@@ -48,6 +48,22 @@
       "at": "2026-12-22T00:58:05Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T01:00:51Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All criteria pass; realfiles FAIL is pre-existing and identical to the parent. Audit and security pending.",
+      "evidence": ".incipit/evidence/T-0026-test.md",
+      "sha256": "04fc5280ed678068f8a5b627aaccfc2c36eda869f111c23a3d9cf39ceeff899b"
+    },
+    {
+      "at": "2026-12-22T01:01:31Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium findings; argv bounds correct, exact strcmp, constant-only error echo.",
+      "evidence": ".incipit/evidence/T-0026-security.md",
+      "sha256": "255eb02266a43ff74f0f0b74cb72f8caf6721c3a3ea90f1f531da6e868beae44"
     }
   ]
 }

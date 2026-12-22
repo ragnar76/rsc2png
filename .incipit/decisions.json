@@ -377,5 +377,17 @@
     "at": "2026-12-22T00:58:26Z",
     "kind": "note",
     "text": "Architect filed P-0011 (PNG_LIMIT 100000 -> 10000; commit be2d697): section 5 limits + reason sentence (hostile ~69,600 1x1 objects; assumption: up to 4 depths each with _sel ~8 PNGs per icon, so 388-icon colour file ~3100 PNGs, 10000 ~3x; the '4 depths' is an assumption not a count; colortos/icons.rsc has 71 CICONBLKs); section 11 open point: T-0015 tester counts PNGs of every colour icon file in rsrc/ against 10000. Tickets: T-0029 new (implementer, audit, no security: default in png_out.h to 10000ul; not before P-0011 applied), T-0024/T-0015/T-0019 amended. Only 100000 in tests is a stem length in tests/test_png_out.py 166-167 (unrelated). T-0026 implemented (c0ef07a) and with tester for verify. Owner to apply P-0011."
+  },
+  {
+    "id": "D-0063",
+    "at": "2026-12-22T01:00:55Z",
+    "kind": "decision",
+    "text": "Owner applied P-0011 (3 edits): PNG_LIMIT 10000 (released values 10000 and 8388608); section 11 open point: T-0015 counts PNGs of real colour icon files against 10000. SPEC.md commit pending (owner). T-0029 (default in png_out.h to 10000ul) startable after T-0026 is closed."
+  },
+  {
+    "id": "D-0064",
+    "at": "2026-12-22T01:01:30Z",
+    "kind": "note",
+    "text": "Owner pushed origin/main 17698a1..59474cb (25 commits). Commit 1bdba6b (T-0025 implementation) contains pal/gem.pal and pal/nvdi.pal in the history on GitHub; they were removed from the tree in 3d0cb42 and are excluded locally via .git/info/exclude. Owner knew the history was not rewritten; decision to accept this stays with the owner (origin/licence undetermined, owner assumption: shipped by FreeMiNT/XaAES)."
   }
 ]
