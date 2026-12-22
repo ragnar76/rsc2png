@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:09:26Z",
-  "updated": "2026-12-22T21:40:14Z",
+  "updated": "2026-12-22T21:40:59Z",
   "amendments": [
     {
       "n": 1,
@@ -61,6 +61,12 @@
       "detail": "Read-only audit; run results are the tester's.",
       "evidence": ".incipit/evidence/T-0020-audit.md",
       "sha256": "3f0f366cc889f8328b3309d1db811bf802aea99ba4c01fc87c98134efc310019"
+    },
+    {
+      "at": "2026-12-22T21:40:59Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Auditor notes: no mutant covers the symlinked -o directory case; with only one binary present test_icon.py runs on that one only."
     }
   ]
 }
