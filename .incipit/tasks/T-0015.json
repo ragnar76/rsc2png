@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T11:22:13Z",
+  "updated": "2026-12-22T11:22:43Z",
   "amendments": [
     {
       "n": 1,
@@ -98,6 +98,12 @@
       "detail": "Read-only audit; stubs and mutants go through the same judge; weaknesses noted (info-only count disagreement on mutants, selftest partial skip is PASS)",
       "evidence": ".incipit/evidence/T-0015-audit.md",
       "sha256": "26af36bef3d2d53115bd31ace7ee05ed00a29a5ee0396a16d75c6c6d36222767"
+    },
+    {
+      "at": "2026-12-22T11:22:43Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Follow-ups from audit (non-blocking, no change now): (1) realmut: a PNG count difference on a countable mutated file with exit 0 is only INFO (0 differing today); make it a failure (small tester ticket). (2) realself without rsrc/ or sanitizer binary prints 'e2e stub proofs skipped' but exits 0; should exit 77/SKIPPED. (3) mutation hooks REAL_CHECK_MUTANT live in production check_real.py, env never set by check.sh. (4) broad 'except Exception' around oracle could hide an oracle bug. (5) SKIPPED path with rsrc/ missing only read, not run. (6) PNG_LIMIT: largest real file icons/big 780 < 10000, no blocker."
     }
   ]
 }
