@@ -16,12 +16,26 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T10:55:36Z",
-  "updated": "2026-12-22T10:55:36Z",
+  "updated": "2026-12-22T11:04:44Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T11:04:44Z",
+      "kind": "clarification",
+      "text": "A1 (after the T-0014 audit): once P-0014 is applied, count_png in tests/count_objects.py must subtract duplicate-depth entries and their selected images (as the product does after T-0033); its selftest case 'duplicate depth reported, not subtracted' (expected total 4) must change accordingly to the subtracting count, and the tests of this ticket keep the oracle independent: expected PNG sets come from the generator layout (and may be cross-checked with count_png), never from product output. Files with object-level faults are handled separately: count_png raises CountError on them, so such cases here take their expectation from the generator, not from count_png; and in check_real (T-0015) a CountError on a mutated file means 'no expectation', only the robustness rule applies."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-22T10:55:36Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T11:04:44Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }
