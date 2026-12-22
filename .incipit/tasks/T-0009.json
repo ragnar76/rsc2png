@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T01:32:00Z",
+  "updated": "2026-12-22T01:33:50Z",
   "amendments": [
     {
       "n": 1,
@@ -119,6 +119,14 @@
       "detail": "Tool proven by selftest (model product, 17 oracle mutants, 9 stubs). Product stages cicon/ciconsan FAIL until T-0010/T-0011 by design. Audit pending.",
       "evidence": ".incipit/evidence/T-0009-test.md",
       "sha256": "91d6f7001a493d4478cf0d30dffb70788933576e0970821ab3d9627617feb357"
+    },
+    {
+      "at": "2026-12-22T01:33:50Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "PASS; notes: criterion 3 cycle and A8 1/2-plane reinterpretations need a clarification; over-8 message regex loose",
+      "evidence": ".incipit/evidence/T-0009-audit.md",
+      "sha256": "bd13c47352e682ff4b16c327d73d4573cba4a62d79d7faf568aa98249eb5cd6e"
     }
   ]
 }
