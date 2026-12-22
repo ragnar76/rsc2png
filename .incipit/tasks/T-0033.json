@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T10:55:26Z",
-  "updated": "2026-12-22T12:27:47Z",
+  "updated": "2026-12-22T12:28:12Z",
   "history": [
     {
       "at": "2026-12-22T10:55:26Z",
@@ -69,6 +69,12 @@
       "detail": "Code matches SPEC section 5 / P-0014; criterion 2 wording imprecise (generator size), intent met.",
       "evidence": ".incipit/evidence/T-0033-audit.md",
       "sha256": "27ed34aa4965f4ed2a66108966eddd68e01ab43ff56cca57a7a4758b7fd58b22"
+    },
+    {
+      "at": "2026-12-22T12:28:12Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Notes for later tickets. (1) audit: criterion 2 wording 'PNG equals the single-entry case' is imprecise (generator sizes a chain by its deepest entry); intent met; architect may reword: 'the PNG of the first entry equals the PNG of the same chain without the repeated entries'. (2) style: '1u << (planes & 15u)' in plane_repeat is correct (valid implies planes 1..8, cicon.c:125/257) but the '& 15u' mask is slightly misleading; low. (3) docs: no user doc for colour icon export (docs/ holds research notes only; mono-icon-export.md covers mono): doc due, not ticketed. (4) T-0034 must contain: [4,8,4,8] with _sel (messages entries 3,4), [4,4], [4,4,4], [1..8,1..8], [4 nosel,4 sel] (no _sel PNG), [9,4,4], [0,4,4], [4,9,4], REQUIRED [17 planes,1] and [33 planes,1,1] (only cases catching the 'invalid entries also set the bit' mutant; 9-plane cases do not), two objects [4],[4] (exit 0, no message), objects [4,4],[4,4],[4], [4,4] alone (one stderr line, no 'nothing exportable'), byte compare first entry vs same chain without duplicate ([4,4] vs single(4); [4,8,4,8] vs [4,8]), scratch builds -DPNG_LIMIT=2 on [4,4,8] and -DMAX_PIXELS=520/768. (5) security: no high/medium findings; low N1: stderr volume of repeat messages stays within the known T-0010/T-0011 L2 bound; T-0011 F3 (overwrite) closed: no overwrite possible within one input."
     }
   ]
 }
