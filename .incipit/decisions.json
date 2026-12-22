@@ -269,5 +269,11 @@
     "at": "2026-12-21T23:57:51Z",
     "kind": "note",
     "text": "T-0021 CLOSED (receipt de2d3af). Closed: T-0001..T-0007, T-0013, T-0021. Follow-ups: correct O_NOFOLLOW comment in png_out.c (mintlib defines it only under __USE_GNU) with T-0008 or small ticket; owner decision whether SPEC section 7 states the weaker symlink policy on the Atari target (wording proposed in .incipit/evidence/T-0021-audit.md); T-0008 may now proceed. Next: T-0022 to implementer."
+  },
+  {
+    "id": "D-0045",
+    "at": "2026-12-22T00:03:14Z",
+    "kind": "note",
+    "text": "T-0022: tester PASS (dc48d5c), audit PASS (4776be8), security PASS (4f1a886); close ordered. Owner decisions arising: (1) PNG_LIMIT 100000 inert against hostile files (~69,600 reachable: 65535 G_IMAGE + 4096 free); security recommends MAX_PIXELS = 2^30 total w*h cap (or lower count ~10000, or content dedup of same-BITBLK objects); (2) build-time override wording ('only for tests'); (3) edge: exactly PNG_LIMIT files, exit 0; (4) SPEC.md line 124 still lists limits as recommendations awaiting owner confirmation. For T-0011/T-0012/T-0024: every CICON PNG incl _sel via png_out_write, -1 propagated, lowered-limit test cutting between normal and _sel PNG. Owner asked why new tickets keep appearing; lead admitted deviating from order (T-0008 lowest unblocked id was skipped for T-0021/T-0022); proposed order T-0008, T-0014, T-0017, T-0020; awaiting owner yes. Awaiting owner decisions: 8-plane palette, 16/24/32 bit, Atari symlink spec sentence, hardening ticket."
   }
 ]

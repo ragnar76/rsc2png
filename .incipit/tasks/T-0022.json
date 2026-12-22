@@ -1,7 +1,7 @@
 {
   "id": "T-0022",
   "title": "Global output limit PNG_LIMIT and FREEIMAGE_MAX defect handling per applied spec",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "MUST NOT START before proposal P-0007 is applied to SPEC.md (check SPEC.md section 5 contains PNG_LIMIT; otherwise comment and stop). In: a counter of PNG files written per run across export_all, G_ICON, G_IMAGE, CICON entries and free images; at PNG_LIMIT one message, remaining objects skipped, exit non-zero; FREEIMAGE_MAX overflow reported as one object-level defect message, rest skipped, exit non-zero (verify the existing code against the applied text, change only what differs). Out: dedup by content, odd bi_wb handling, portability (separate ticket).",
@@ -16,7 +16,22 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T23:49:37Z",
-  "updated": "2026-12-22T00:02:49Z",
+  "updated": "2026-12-22T00:03:23Z",
+  "receipt": {
+    "closed_at": "2026-12-22T00:03:23Z",
+    "commit": "4f1a886df9243722b58e6db3cd561a75583a29c2",
+    "tree_clean": "yes",
+    "ticket_sha256": "a9e2ba89f75c2aea6e83eba4189094b4f61e503ab3b72e6d18ad66ed3db6a9e1",
+    "verdict_at": "2026-12-22T00:01:38Z",
+    "verdict_evidence": ".incipit/evidence/T-0022-test.md",
+    "verdict_sha256": "7c96146c6438383d86ae9a0df317ea23b22b6a7899dc5ce3f8bb5edab6d53d32",
+    "audit_at": "2026-12-22T00:02:45Z",
+    "audit_evidence": ".incipit/evidence/T-0022-audit.md",
+    "audit_sha256": "4fd66b536f27964f66d3dc6f52e0b52099807562f8844a4bc7e1d5bf282660ba",
+    "security_at": "2026-12-22T00:02:49Z",
+    "security_evidence": ".incipit/evidence/T-0022-security.md",
+    "security_sha256": "4ddd1f02a983fbfa0b77bda2b3726749100eb63c0af82ce37822bbd0850ee002"
+  },
   "history": [
     {
       "at": "2026-12-21T23:49:37Z",
@@ -62,6 +77,11 @@
       "detail": "No high/medium. D1 low: limit 100000 does not bound DoS; pixel cap recommended.",
       "evidence": ".incipit/evidence/T-0022-security.md",
       "sha256": "4ddd1f02a983fbfa0b77bda2b3726749100eb63c0af82ce37822bbd0850ee002"
+    },
+    {
+      "at": "2026-12-22T00:03:23Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
