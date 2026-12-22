@@ -1,7 +1,7 @@
 {
   "id": "T-0024",
   "title": "Tests for the global output limit and FREEIMAGE_MAX overflow",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P3",
   "role": "tester",
   "scope": "Must not start before T-0022 is closed (and P-0007 applied). In: tests in tests/ (stage in scripts/check.sh) that build the product with a lowered PNG_LIMIT and check the limit behaviour, and a table with more than 4096 free-image entries. Out: src/, SPEC.md.",
@@ -14,7 +14,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-22T22:29:58Z",
+  "updated": "2026-12-22T22:30:00Z",
   "amendments": [
     {
       "n": 1,
@@ -47,6 +47,18 @@
       "text": "A5 (generator for the PNG_LIMIT default boundary check of A4): tests/rscgen_objs.py cannot build the 10000/10001-object files because it is limited by the 16-bit header offsets. The tester of this ticket writes and commits its own generator under tests/ (a new script or an extension of an existing tests/ generator); it must not depend on the T-0029 tester's scratchpad script (/tmp/claude-1000/s/497726443441/scratchpad/w/gen2.py), which is not in the repository and may vanish. Derive it from docs/research/core-format.md: the header holds 16-bit offsets and 16-bit counts (nobs fits, 10001 < 65536), but ob_spec, bi_pdata and the trindex entries are 32-bit. The tester must verify, from the format and the product's reader, how an object table that extends past 64 KB is addressed: the table start (rsh_object) is a 16-bit offset and must lie below 64 KB, while the table's end (10001 x 24 bytes = about 240 KB) may lie beyond; the later sections whose header offsets are 16-bit (bitblk, imdata, frimg, string and so on) must be placed below 64 KB, ahead of the long object table, if the file is to be a valid file. If a section cannot be addressed by a 16-bit offset (e.g. rsh_rssize, or any section that must follow the table), the tester says so in the evidence, builds the file the way the product reads it (as the T-0029 tester did: all objects share ONE BITBLK, object table extending past 64 KB), and names in the evidence which header rules the file bends (for example rsh_rssize truncated or inconsistent with the file size, sections out of the usual order). The boundary checks: 10000 objects gives exit 0, exactly 10000 PNGs, no message; 10001 objects gives non-zero exit, exactly 10000 PNGs, one message naming the limit. They run against the default build (no -DPNG_LIMIT) and, with the same generator, against a build with -DPNG_LIMIT=N for small N (N-1/N/N+1 objects). The count oracle for such a file is the generator's own object count, not any count taken from the product; PNGs are counted and their content compared as in criterion 4."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T22:30:00Z",
+    "commit": "bc475f84e22f7d133c82a911d295afbf5690ae93",
+    "tree_clean": "yes",
+    "ticket_sha256": "fb8f3d404eae66328eaef10502c3851217fbcedd4d307c169ea3fd9c4bfc3c01",
+    "verdict_at": "2026-12-22T22:25:46Z",
+    "verdict_evidence": ".incipit/evidence/T-0024-test.md",
+    "verdict_sha256": "f66a50fa810d933fed024ca3ea28687c35e7f40abc2170bdfe772554beef74b0",
+    "audit_at": "2026-12-22T22:26:51Z",
+    "audit_evidence": ".incipit/evidence/T-0024-audit.md",
+    "audit_sha256": "e215b13ab07bd0b8c359816531ef250f0bdb0512299c3145e3d5a15c3984bda0"
+  },
   "history": [
     {
       "at": "2026-12-21T23:49:49Z",
@@ -108,6 +120,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor notes: (a) 5c memory proof covers G_IMAGE only (icon.c:114, cicon_export.c:154 reserve before allocating, no test kills a moved check there); (b) driver unit cases (limits_driver.c) not covered by stub selftest, only mutant 12 shows they can fail; (c) exit 77 (PIL, compiler or binary missing) counts as skipped by convention; (d) docs/test-plan.md rows for stages limits, limitssan, limitsself, limitsmut pending in T-0019."
+    },
+    {
+      "at": "2026-12-22T22:30:00Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
