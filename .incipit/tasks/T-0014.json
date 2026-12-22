@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T11:03:58Z",
+  "updated": "2026-12-22T11:04:32Z",
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
@@ -48,6 +48,12 @@
       "detail": "Oracle independent, rules match SPEC 5; check_real.py edit acceptable scope creep; notes for P-0014 and T-0015.",
       "evidence": ".incipit/evidence/T-0014-audit.md",
       "sha256": "c4d5a97bdaa76109cbd41f21f4b8b9a9d0602158f6aaa542764ce2625b18dfb0"
+    },
+    {
+      "at": "2026-12-22T11:04:32Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Close notes: (1) count_png() is independent of the product; audit accepted the check_real.py edit as scope creep (T-0015 territory: count comparison and thgtxt expectation message + non-zero exit done). T-0015 still has: ASan/UBSan runs on every real file with timeout 10 s, AC-6 mutation runs with fixed seed, stub/scratch proof, the table, PNG_LIMIT statement (largest real file icons/big 780 vs 10000). (2) Once P-0014 (repeated plane count in one chain = entry defect) is applied, count_png must subtract the duplicate-depth entry and its selected image; selftest case 'duplicate depth reported, not subtracted' (expected total 4) must change: ticket T-0034 or small amendment. (3) count_png raises CountError for faults the spec treats as object-level (e.g. bad colour icon table): fine for valid real files; on a faulty file check_real shows a traceback and exit 1 = FAIL, never a false PASS; handle faulty files separately in T-0015 or T-0034."
     }
   ]
 }
