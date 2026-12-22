@@ -1,7 +1,7 @@
 {
   "id": "T-0014",
   "title": "Update tests/count_objects.py and the AC-1 row in docs/test-plan.md to the applied AC-1",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: tests/count_objects.py counts G_ICON, G_IMAGE, every chain entry of every G_CICON, every chain entry's selected image, and free images (reported separately and as total); independent of the product, cycle-safe. docs/test-plan.md AC-1 row rewritten to the applied AC-1 wording. Out: product runs (see real-file ticket).",
@@ -16,7 +16,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T11:04:32Z",
+  "updated": "2026-12-22T11:04:38Z",
+  "receipt": {
+    "closed_at": "2026-12-22T11:04:38Z",
+    "commit": "184077310b797875b76a738286d5b7c4962dd5a5",
+    "tree_clean": "yes",
+    "ticket_sha256": "d54e0c4a80a53e8c157ea4196531725770d63345dac5139987934efdd782c8f8",
+    "verdict_at": "2026-12-22T11:02:28Z",
+    "verdict_evidence": ".incipit/evidence/T-0014-test.md",
+    "verdict_sha256": "06798a84cf3e26d4823f5f9c8a7f451f88dd91cbac7c20fc0e42abe9408dbd03",
+    "audit_at": "2026-12-22T11:03:58Z",
+    "audit_evidence": ".incipit/evidence/T-0014-audit.md",
+    "audit_sha256": "c4d5a97bdaa76109cbd41f21f4b8b9a9d0602158f6aaa542764ce2625b18dfb0"
+  },
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
@@ -54,6 +66,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Close notes: (1) count_png() is independent of the product; audit accepted the check_real.py edit as scope creep (T-0015 territory: count comparison and thgtxt expectation message + non-zero exit done). T-0015 still has: ASan/UBSan runs on every real file with timeout 10 s, AC-6 mutation runs with fixed seed, stub/scratch proof, the table, PNG_LIMIT statement (largest real file icons/big 780 vs 10000). (2) Once P-0014 (repeated plane count in one chain = entry defect) is applied, count_png must subtract the duplicate-depth entry and its selected image; selftest case 'duplicate depth reported, not subtracted' (expected total 4) must change: ticket T-0034 or small amendment. (3) count_png raises CountError for faults the spec treats as object-level (e.g. bad colour icon table): fine for valid real files; on a faulty file check_real shows a traceback and exit 1 = FAIL, never a false PASS; handle faulty files separately in T-0015 or T-0034."
+    },
+    {
+      "at": "2026-12-22T11:04:38Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
