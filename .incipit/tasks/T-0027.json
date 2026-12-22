@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T01:14:21Z",
+  "updated": "2026-12-22T01:14:41Z",
   "amendments": [
     {
       "n": 1,
@@ -62,6 +62,14 @@
       "detail": "No high/medium findings; low notes only",
       "evidence": ".incipit/evidence/T-0027-security.md",
       "sha256": "44ef9efa1780d0a9e3bce32c30fdefc417233b462480796d2a2ef852397aa1a2"
+    },
+    {
+      "at": "2026-12-22T01:14:41Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "No blocking finding; notes on tie wording, rounding rule documentation, missing permanent test",
+      "evidence": ".incipit/evidence/T-0027-audit.md",
+      "sha256": "2c893ba827b3075e593d7a444dc3181e88f73973ae0cb732aea75a7955eb0cb2"
     }
   ]
 }
