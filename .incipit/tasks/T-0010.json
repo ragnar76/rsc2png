@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T09:30:26Z",
+  "updated": "2026-12-22T09:30:45Z",
   "amendments": [
     {
       "n": 1,
@@ -105,6 +105,14 @@
       "detail": "Spec-conformant; notes: criterion 2 wording (no pointer chain), entry cap 256 not in SPEC, colour icon table fault class, criterion 6 reading for owner.",
       "evidence": ".incipit/evidence/T-0010-audit.md",
       "sha256": "2bad85d05b40cde548b24a15f7f06271859a686e3f5d825a94655ae7025a7f89"
+    },
+    {
+      "at": "2026-12-22T09:30:45Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium finding; overflow checks precede multiplications, loops bounded by file size, no leaks",
+      "evidence": ".incipit/evidence/T-0010-security.md",
+      "sha256": "fa13aa57e982be625db0d124f49e1bb454f391da0ab548d48dd5ce87664ef00d"
     }
   ]
 }
