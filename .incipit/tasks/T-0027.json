@@ -1,7 +1,7 @@
 {
   "id": "T-0027",
   "title": "Embedded 8-plane palettes gem and nvdi: src/palette.c with lookup function",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/palette.c and the lookup declaration in src/palette.h: two const tables of 256 entries (the Atari TOS palette gem and the NVDI palette nvdi), RGB 0..255, and `palette_lookup(enum pal_id, unsigned pen, unsigned char rgb[3])` (or equivalent) that returns non-zero for an out-of-range pen or pal id. Values only from the confirmed tables of docs/research/palettes-8plane.md. Out: colour export (T-0011), option parsing (CLI ticket), any reading of .pal files at run time.",
@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T01:09:07Z",
+  "updated": "2026-12-22T01:14:21Z",
   "amendments": [
     {
       "n": 1,
@@ -46,6 +46,22 @@
       "at": "2026-12-22T01:09:07Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T01:13:42Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 5 criteria pass; audit and security pending",
+      "evidence": ".incipit/evidence/T-0027-test.md",
+      "sha256": "57d37c6a6c2d9ec6902a07aae6f6864876364ac590edd22c3d3319397ca36c66"
+    },
+    {
+      "at": "2026-12-22T01:14:21Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium findings; low notes only",
+      "evidence": ".incipit/evidence/T-0027-security.md",
+      "sha256": "44ef9efa1780d0a9e3bce32c30fdefc417233b462480796d2a2ef852397aa1a2"
     }
   ]
 }
