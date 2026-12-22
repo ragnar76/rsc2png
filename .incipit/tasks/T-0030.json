@@ -18,7 +18,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T01:17:45Z",
-  "updated": "2026-12-22T17:04:56Z",
+  "updated": "2026-12-22T17:05:15Z",
   "history": [
     {
       "at": "2026-12-22T01:17:45Z",
@@ -50,6 +50,12 @@
       "detail": "All 8 criteria met; AC-4 deviation follows palette.h and is correct; ticket wording should be fixed.",
       "evidence": ".incipit/evidence/T-0030-audit.md",
       "sha256": "b8cb81113f3a40880468e78f971f6f7015c7782d201e53adb6565da4390a3641"
+    },
+    {
+      "at": "2026-12-22T17:05:15Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Auditor note: AC-4 wording lists pal ids 0 and 1 as refused, but src/palette.h defines them as valid (gem, nvdi); the test follows palette.h. Ticket wording should read ids 2, -1, 0x7FFFFFFF refused."
     }
   ]
 }
