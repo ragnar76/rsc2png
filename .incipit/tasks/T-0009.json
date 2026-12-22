@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T00:32:15Z",
+  "updated": "2026-12-22T00:39:50Z",
   "amendments": [
     {
       "n": 1,
@@ -58,6 +58,12 @@
       "at": "2026-12-22T00:32:15Z",
       "kind": "clarification",
       "text": "A7 (after P-0009; do not start before it is applied): 8-plane generator files must contain pixel values (pens) on which the gem and nvdi palettes differ, so that the palette choice is visible: the generator reads the two confirmed tables of docs/research/palettes-8plane.md (stop if they are not marked confirmed), picks at least one pen in 0-15 that differs and at least a dozen pens in 16-255 that differ, and writes expected grids per palette (expected RGB per palette, alpha unchanged). It also adds a file whose 8-plane pens are all equal in both palettes (control). The tests of the option's argument errors are NOT in this ticket: they belong to T-0028. Planes 1 to 7: expected grids per palette only if SPEC section 5 'Palette for colour icons' names them as affected; otherwise one grid."
+    },
+    {
+      "n": 8,
+      "at": "2026-12-22T00:39:50Z",
+      "kind": "clarification",
+      "text": "A8 (after P-0010; replaces the plane-count limits of A7; do not start before P-0010 is applied): the palette option affects colour icons with 1 to 8 planes. Expected grids per palette (gem and nvdi) are required for planes 1..8, not only 8: for 1 to 4 planes use pixel values whose pens lie in pens 0-15 where gem.pal and nvdi.pal differ (pens 5, 7, 8-15; identical are 0, 1, 2, 3, 4, 6), plus a control grid with identical pens. Planes 5 to 7: pick pens that differ in 0-15 or 16-255. The pixel-to-pen mapping is an open point of SPEC section 11 (hardware register order per colour-icons.md section 5 for 1, 2 and 4 planes; no source rule for 3 and 5 to 7 planes; for 8 planes VDI pen = pixel versus pen = pixel + 1): the generator must keep the mapping in ONE documented table or function, marked as provisional, so that it can be changed in one place; do not invent a rule for 3 and 5 to 7 planes without recording it as an assumption in the evidence."
     }
   ],
   "history": [
@@ -89,6 +95,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A7 clarification"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A8 clarification"
     }
   ]
 }

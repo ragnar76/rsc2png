@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T00:32:15Z",
+  "updated": "2026-12-22T00:39:50Z",
   "amendments": [
     {
       "n": 1,
@@ -29,6 +29,12 @@
       "at": "2026-12-22T00:32:15Z",
       "kind": "clarification",
       "text": "A2 (after P-0009; replaces the palette sentence of A1): frozen references exist per palette for the 8-plane files: tests/golden/gem/ and tests/golden/nvdi/ (or an equivalent manifest column 'palette'), default run (no option) is compared with gem, --pal nvdi with nvdi; files without affected icons are frozen once. Synthetic references come from generator grids (T-0009 A7). Real-file 8-plane references must not be frozen before the pixel-to-entry question (VDI pen number versus hardware register, docs/research/colour-icons.md section 5) is answered: it is answered by a tester with a real 8-plane file (identify an icon whose appearance is known, compare both readings, evidence with the images) and then confirmed by the owner, who also approves the frozen PNGs (SPEC section 9 item 4). Until then the 8-plane real-file part reports PENDING, not PASS. Depends on T-0026, T-0027, T-0011."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-22T00:39:50Z",
+      "kind": "clarification",
+      "text": "A3 (after P-0010; extends A2): per-palette references apply to colour icons with 1 to 8 planes, not only 8. Real-file references of colour icons with 1 to 8 planes stay PENDING (not PASS) until the pixel-to-pen question (SPEC section 11: pixel to pen for 1 to 7 planes; VDI pen = pixel versus pen = pixel + 1 for 8 planes) is answered with a real file and confirmed by the owner. Real-file candidates: rsrc/thing/thing{0,1,2,5,14}.rsc and rsrc/icons/colortos/icons.rsc; plane counts are not recorded anywhere yet: the tester first lists the num_planes of their chain entries (evidence), then picks an icon with known appearance whose pixels use pens where gem and nvdi differ. Synthetic references per palette for planes 1..8 come from the generator grids (T-0009 A8)."
     }
   ],
   "history": [
@@ -48,6 +54,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A2 clarification"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 clarification"
     }
   ]
 }

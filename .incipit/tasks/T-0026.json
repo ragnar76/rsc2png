@@ -18,12 +18,26 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T00:32:04Z",
+  "updated": "2026-12-22T00:39:50Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T00:39:50Z",
+      "kind": "clarification",
+      "text": "A1 (after P-0010; no change to this ticket's work): the option affects colour icons with 1 to 8 planes; this ticket passes only the enum and reads no plane count. Do not start before P-0009 AND P-0010 are applied. Any '8-plane' wording in the criteria is read as '1 to 8 planes'."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-22T00:32:04Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }

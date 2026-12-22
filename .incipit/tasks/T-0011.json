@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T00:32:15Z",
+  "updated": "2026-12-22T00:39:50Z",
   "amendments": [
     {
       "n": 1,
@@ -56,6 +56,12 @@
       "at": "2026-12-22T00:32:15Z",
       "kind": "criterion",
       "text": "With --pal gem, --pal nvdi and without the option, the 8-plane PNGs of a T-0009 generator file equal the generator grids mapped through the respective palette (default equals gem); the same file names for both values; palette_lookup failure is handled as an object-level defect (message, non-zero exit), never a read outside a table. (added A6, after P-0009)"
+    },
+    {
+      "n": 7,
+      "at": "2026-12-22T00:39:50Z",
+      "kind": "clarification",
+      "text": "A7 (after P-0010; replaces the plane-count limit of A5; do not start before P-0010 is applied): the selected palette applies to colour icons with 1 to 8 planes (pens 0-255), not only 8. The pixel-to-pen mapping is the open point of SPEC section 11: implement it in one small function with the provisional rule recorded in evidence and do not freeze it as final; it is confirmed with a real file by the tester (T-0016) and the owner. No palette tables are written in this ticket."
     }
   ],
   "history": [
@@ -93,6 +99,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A6 criterion"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A7 clarification"
     }
   ]
 }

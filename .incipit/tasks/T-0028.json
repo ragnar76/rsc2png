@@ -17,12 +17,26 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T00:32:04Z",
+  "updated": "2026-12-22T00:39:50Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T00:39:50Z",
+      "kind": "clarification",
+      "text": "A1 (after P-0010; do not start before P-0009 and P-0010 are applied): wherever criterion 6 says '8-plane file', read 'a colour icon file with 1 to 8 planes' (the option affects 1 to 8 planes); the name-set check also covers a 1-plane or 4-plane file once T-0009/T-0011 exist; otherwise PENDING with reason. Pixel mapping is not tested here (T-0016, T-0009)."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-22T00:32:04Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }

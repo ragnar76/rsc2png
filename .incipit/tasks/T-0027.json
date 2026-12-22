@@ -16,12 +16,26 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T00:32:04Z",
+  "updated": "2026-12-22T00:39:50Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T00:39:50Z",
+      "kind": "clarification",
+      "text": "A1 (after P-0010; do not start before P-0009 and P-0010 are applied): (a) The tables serve colour icons with 1 to 8 planes, pens 0..255 (pens 0-15 differ in 10 of 16 entries, so 1 to 4 plane icons are affected too); read 'Embedded 8-plane palettes' as 'palettes for pens 0..255'. (b) Embedded values: the 0..255 integers, round(v*255/1000) with v the 0..1000 value of the file, i.e. exactly the columns 'gem 255' and 'nvdi 255' of the 'Tables' section of docs/research/palettes-8plane.md, which equal the '[r255,g255,b255]' column of the owner's dump. The tester compares all 2 x 256 x 3 bytes to those columns, and in addition checks round(raw*255/1000) of the 'raw' columns (no tie case occurs in these tables). (c) The exact source is the dump docs/research/palettes-8plane-dump.txt; if the note's prose and tables differ, the tables and the dump win. The note's line 48 contains a garbled formula for the grey ramp (pens 240-255): the correct rule is 1000*(15-k)/15 rounded down, k = pen - 240; the tables, not that formula text, are the source (do not implement any formula: embed the table values). (d) Marking: the note's findings 1 and 4 mark the dump complete and the comparison confirmed ([confirmed]); the Tables section has no separate CONFIRMED label. This is accepted as the 'marked confirmed' condition of criterion 1 (the note is the researcher's completed second version, commit 0041f82); if the implementer doubts it, report BLOCKED instead of choosing values. (e) nvdi pens 60 (0,0,192 in 0..255) and 248 (51,51,153) look swapped in the file; embed them exactly as in the file, do not correct them; the intent is an open question (note, Open 5), to be recorded in the file header comment. (f) Pen order is the file's pen order (index = pen); how a pixel value maps to a pen is an open point of SPEC section 11 and is not decided here."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-22T00:32:04Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }
