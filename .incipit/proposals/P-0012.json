@@ -1,0 +1,20 @@
+{
+  "id": "P-0012",
+  "status": "pending",
+  "created": "2026-12-22T01:17:45Z",
+  "reason": "Owner decision (palette follow-ups from T-0026/T-0027 audit and test notes): (a) rounding rule of the embedded palettes incl. the 9 tie values, (b) left-to-right argument processing, (c) option value forms. No other change.",
+  "edits": [
+    {
+      "old": "they are not stated in this spec. Which pen",
+      "new": "they are not stated in this spec. Rounding rule: the 0..255 channel values of the embedded tables are round-half-up of v*255/1000 from the 0..1000 values of the source files; the 9 tie values (palette `gem`, raw value 500) are 128, as in the owner's dump. Which pen"
+    },
+    {
+      "old": "NAME is exactly `gem` or `nvdi`, case-sensitive, no file path.",
+      "new": "NAME is exactly `gem` or `nvdi`, case-sensitive, no file path. The value is given as a separate argument only: `-p NAME` and `--pal NAME`; `--pal=NAME` and `-pNAME` are not accepted (unknown option, message, usage text, exit code 2)."
+    },
+    {
+      "old": "`--help` names the option and both values; `--version` is unchanged.",
+      "new": "`--help` names the option and both values; `--version` is unchanged. Arguments are processed left to right; the first `--help`, `--version` or argument error ends parsing (so `--pal foo --help` is an argument error with exit code 2, and `--help --pal foo` prints the help with exit code 0; the same as for `-o`)."
+    }
+  ]
+}

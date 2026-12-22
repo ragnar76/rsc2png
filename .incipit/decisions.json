@@ -401,5 +401,17 @@
     "at": "2026-12-22T01:07:31Z",
     "kind": "note",
     "text": "T-0029 CLOSED (receipt ac0e217). PNG_LIMIT default now 10000ul. Boundary 10000/10001 has no repo test until T-0024; T-0024 needs a generator with one shared BITBLK and object table past 64 KB (rscgen_objs.py cannot: 16-bit header offsets): architect to amend T-0024. 388 is an object count (count_objects.py), not a PNG count; T-0015 counts real PNGs against 10000. Next: T-0027 (palette tables) to implementer."
+  },
+  {
+    "id": "D-0067",
+    "at": "2026-12-22T01:15:24Z",
+    "kind": "note",
+    "text": "T-0027 CLOSED (receipt e120742). Closed: T-0001..T-0008, T-0013, T-0021, T-0022, T-0025..T-0027, T-0029; T-0012 withdrawn. Pending proposal bundle (awaiting owner yes): architect to (a) create a small tester ticket for a permanent palette test (all 2x256x3 values vs docs/research/palettes-8plane-dump.txt + lookup contract with sentinel), (b) file one spec proposal with: rounding rule 'round-half-up of v*255/1000, the 9 tie values (gem raw 500) are 128 as in the dump'; arguments processed left to right (first --help/--version/argument error ends parsing); only '-p NAME'/'--pal NAME' (not '--pal=NAME' / '-pNAME'). Low optional implementer items: int/unsigned parameter instead of enum in palette_lookup; 'rgb must not be NULL' comment. Next ticket by order: T-0009 (tester: colour icon generators 1-8 planes, chains, _sel, faults), then T-0010, T-0011."
+  },
+  {
+    "id": "D-0068",
+    "at": "2026-12-22T01:17:28Z",
+    "kind": "decision",
+    "text": "Owner: yes, architect to create a tester ticket for a permanent palette test and file ONE spec proposal with: rounding rule (round-half-up of v*255/1000, 9 tie values gem raw 500 = 128 as in the dump); arguments processed left to right (first --help/--version/argument error ends parsing); only '-p NAME' / '--pal NAME' accepted (not '--pal=NAME', '-pNAME')."
   }
 ]

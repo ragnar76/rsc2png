@@ -1,0 +1,29 @@
+{
+  "id": "T-0030",
+  "title": "Permanent palette test: embedded tables against the dump, structure rules, lookup contract, mutant proof",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: a test tests/test_palette.py with a small C driver (compiled in the test like tests/png_out_driver.c is in tests/test_png_out.py) over src/palette.c, and a stage palette in scripts/check.sh. Out: colour generators (T-0009), option tests (T-0028), any change to src/; uses no pal/*.pal and no rsrc/, only docs/research/palettes-8plane-dump.txt, so it works from a clean checkout.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "The test parses docs/research/palettes-8plane-dump.txt with its own parser and compares all 2 x 256 x 3 values of the embedded tables (read through the driver over src/palette.c) against the [r255, g255, b255] column; and separately against round-half-up of v*255/1000 computed from the raw 0..1000 columns; both comparisons must agree for every value.",
+    "The 9 tie values (palette gem, raw 500) are checked to be 128.",
+    "Structure rules checked: gem pens 16..231 are the 6x6x6 cube with index 16+36r+6g+b; gem pens 240..255 are a grey ramp; nvdi[p] = gem[p+1] for p 16..229 except p = 60; nvdi pens 60 and 248 equal the values in the dump file (as stated by T-0027 evidence .incipit/evidence/T-0027-test.md).",
+    "Lookup contract with a sentinel rgb: pen 0 and 255 succeed for pal id gem and nvdi; pen 256 and 0xFFFFFFFF, and pal id 0, 1, 2, -1, 0x7FFFFFFF (as the valid ids are defined by src/palette.h), return non-zero and leave the sentinel rgb untouched.",
+    "The driver is compiled and run plain and under -fsanitize=address,undefined (-fno-sanitize-recover=all) with no finding, in the manner of tests/test_png_out.py.",
+    "scripts/check.sh has a stage named palette in the format of the other stages; scripts/check.sh runs it and it passes.",
+    "Mutant proof, in a scratch copy of src/palette.c, never in the tree: (1) one table value changed, (2) nvdi pens 60/248 swapped back to the shifted-gem values, (3) the pal id check changed; each makes the test fail. The result is recorded in the test evidence.",
+    "The test reads no pal/*.pal file and nothing under rsrc/; it passes in a clean checkout containing only tracked files."
+  ],
+  "audit_required": true,
+  "created": "2026-12-22T01:17:45Z",
+  "updated": "2026-12-22T01:17:45Z",
+  "history": [
+    {
+      "at": "2026-12-22T01:17:45Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}
