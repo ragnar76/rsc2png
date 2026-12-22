@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T23:49:37Z",
-  "updated": "2026-12-22T00:02:45Z",
+  "updated": "2026-12-22T00:02:49Z",
   "history": [
     {
       "at": "2026-12-21T23:49:37Z",
@@ -54,6 +54,14 @@
       "detail": "counter in png_out_write only path; exit non-zero in all paths; notes for chains, override, F2 worst case",
       "evidence": ".incipit/evidence/T-0022-audit.md",
       "sha256": "4fd66b536f27964f66d3dc6f52e0b52099807562f8844a4bc7e1d5bf282660ba"
+    },
+    {
+      "at": "2026-12-22T00:02:49Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium. D1 low: limit 100000 does not bound DoS; pixel cap recommended.",
+      "evidence": ".incipit/evidence/T-0022-security.md",
+      "sha256": "4ddd1f02a983fbfa0b77bda2b3726749100eb63c0af82ce37822bbd0850ee002"
     }
   ]
 }
