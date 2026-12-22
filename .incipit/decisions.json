@@ -455,5 +455,11 @@
     "at": "2026-12-22T09:41:09Z",
     "kind": "note",
     "text": "T-0010 closed (receipt 13bc3e7). Architect filed P-0013 (5 edits sec 5/11: CICON_MAX_ENTRIES 256; colour-icon table/extension fault = object-level; chain by count, next_res ignored; mask rule D-0074; mono size rule already in spec) and T-0031 (tester: permanent parser test cparse), amended T-0011 (A8) and T-0016 (A4); T-0009/T-0010 are closed and cannot be amended. Pixel-to-pen mapping: no owner decision needed to BUILD T-0011 (product follows tests/cicon_map.py defaults: emutos mapping, contiguous planes; contested pixels recommended: pixel 2^N-1 = pen 1 for 5-7 planes, pixel 15 = pen 15 for 5-8 planes, flagged unconfirmed); owner decides the real mapping with a real file before T-0016 freezes real-file references. Research note colour-icons.md lines 76/81/101 (w/8)*h differ from spec rule: researcher correction later. T-0011 must not start before P-0013 is applied (owner: spec apply P-0013 + commit SPEC.md)."
+  },
+  {
+    "id": "D-0076",
+    "at": "2026-12-22T10:42:12Z",
+    "kind": "note",
+    "text": "T-0011: implemented 37cb331, tester PASS (7117d5b), security PASS (b58c4db; no high/medium; L1 low: build_lut/make_path continue after sticky refusal = CPU only, follow-up suggestion: call png_out_reserve before build_lut or stop object loop after refusal; L2 low: up to 16.7M stderr lines), audit pending (a0819e0e). Findings F1 (G_CICON with entry count 0 as only object: exit 0, no PNG, no message vs SPEC 'exit 0 only if >=1 PNG' / 'no exportable object = message + non-zero exit') and F3 (two chain entries with same plane count => same file name, second overwrites first; no real file affected) need owner/architect decisions; realfiles count mismatches are check_real.py bugs (expects 1 PNG per G_CICON object; T-0015 must expect per entry + selected: icons/big 780, small 778, colortos 118, thing{0,1,2,5,14} 104 - independent oracle needed, not the product parser). Tester follow-ups: tighten over-8-planes message check in tests/test_cicon.py to product text."
   }
 ]

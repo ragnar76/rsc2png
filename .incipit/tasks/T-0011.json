@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T10:42:00Z",
+  "updated": "2026-12-22T10:42:43Z",
   "amendments": [
     {
       "n": 1,
@@ -157,6 +157,12 @@
       "detail": "PASS by reading; F1 and F3 are spec/product gaps for follow-up tickets, not T-0011 criteria",
       "evidence": ".incipit/evidence/T-0011-audit.md",
       "sha256": "34227dcd752efa9dff2440b16bb3de74c3957623dd33d19eab43d26193d72dd2"
+    },
+    {
+      "at": "2026-12-22T10:42:43Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Follow-ups. F1: G_CICON with entry count 0 as only object gives exit 0, no PNG, no message; SPEC s5 says nothing exportable = message + non-zero exit; small implementer ticket (main counts written PNGs; no defect and count 0: one message, non-zero exit). F3: two entries of one chain with same plane count get same file name, second overwrites first, exit 0; spec amendment first (repeat plane count in one chain = entry defect: message, no PNG, non-zero exit), then implementer ticket and tester case; owner decides. F2: image_bind recomputes sizes from capped parser values: harmless. F4: over-8-planes message check in tests/test_cicon.py to be tightened to product text (tester ticket). F5: truncated body skips whole object (SPEC line 54): not a finding. L1 (security, low): after sticky refusal build_lut and make_path still run per valid entry; call png_out_reserve before build_lut or stop object loop after refusal (CPU only). L2 (low): up to 16.7M stderr lines for invalid entries. T-0015: check_real.py must expect per G_CICON entries + entries with selected image, from an INDEPENDENT reader (not --list-objects, circular); product counts icons/big 780, small 778, colortos 118, thing0/1/2/5/14 104 verified by tester derivation from product parser, independent oracle must reproduce them; thgtxt* must expect message and non-zero exit. Pixel-to-pen mapping cicon_pen_for and CICON_PLANE_LAYOUT stay provisional, open per SPEC s11 until T-0016 (real file, owner decision)."
     }
   ]
 }
