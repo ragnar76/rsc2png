@@ -1,7 +1,7 @@
 {
   "id": "T-0025",
   "title": "MAX_PIXELS: total pixel cap in the png_out_write path, checked before allocation",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "Must not start before P-0008 is applied: check SPEC.md section 5 for MAX_PIXELS first and stop (report BLOCKED) if it is missing. In: a run-wide pixel total in src/png_out.c/.h (MAX_PIXELS default 8388608 under #ifndef, build-time override for tests) and a refusal made before the RGBA buffer is allocated or the image decoded, for every exporter that writes a PNG. Out: colour icon parsing/decoding (T-0010, T-0011), tests (T-0024).",
@@ -20,7 +20,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:11:27Z",
-  "updated": "2026-12-22T00:41:45Z",
+  "updated": "2026-12-22T00:45:57Z",
   "history": [
     {
       "at": "2026-12-22T00:11:27Z",
@@ -36,6 +36,22 @@
       "at": "2026-12-22T00:41:45Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T00:44:59Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "AC1-9 pass; colour icon path not testable until T-0011; realfiles fails identically on parent",
+      "evidence": ".incipit/evidence/T-0025-test.md",
+      "sha256": "26007bd6de842d701ddccb317e8dbdc7f64f7ac6a684bf1575b944d5be255ae8"
+    },
+    {
+      "at": "2026-12-22T00:45:57Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium; D1 (about 69,600 1x1 PNGs) remains as low",
+      "evidence": ".incipit/evidence/T-0025-security.md",
+      "sha256": "4e481cf40402b263f007cdc0eda5b8594bccd96b7776a8ddb745b8958a556b94"
     }
   ]
 }
