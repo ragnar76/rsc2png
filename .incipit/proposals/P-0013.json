@@ -1,6 +1,6 @@
 {
   "id": "P-0013",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-22T09:40:20Z",
   "reason": "Owner decision D-0074 (mask rule) and the lead's recommendations after T-0010: CICON_MAX_ENTRIES = 256; colour icon table / extension array faults are object-level defects of each G_CICON; sel_mask long 0 means the normal mask. Mono size rule ((w+15)/16)*2*h is already in section 5 'Mono pixel size', so nothing added for it.",
   "edits": [
@@ -24,5 +24,6 @@
       "old": "PNG_LIMIT = 10000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5);",
       "new": "PNG_LIMIT = 10000, MAX_PIXELS = 8388608, FREEIMAGE_MAX = 4096 and CICON_MAX_ENTRIES = 256 are decided (section 5);"
     }
-  ]
+  ],
+  "decided": "2026-12-22T10:29:27Z"
 }
