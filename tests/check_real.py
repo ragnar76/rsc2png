@@ -15,13 +15,15 @@
                                1..127 WITH a message on stderr; never a signal, a timeout or a
                                sanitizer report. No count expectation on mutated files (the
                                oracle may raise CountError there); where the oracle can count a
-                               mutated file and the product exits 0, agreement is logged only.
+                               mutated file and the product exits 0, a different PNG count is a failure.
+                               A CountError (or any oracle exception) means no expectation.
                                Defaults: seed 20261222, 40 flips and 12 extra truncations per
                                file (about 450 runs, well under a minute). Raise --flips and
                                --truncs for a longer run.
   check_real.py --selftest     proves the check: stub binaries and mutants of the check logic
 Files are counted, never looked up by name; every file in the output folder must carry the
-PNG signature. Exit codes: 0 pass, 1 fail, 77 skipped (binary or rsrc/ missing).
+PNG signature. Exit codes: 0 pass, 1 fail, 77 skipped (binary or rsrc/ missing; for --selftest also when
+its stub proofs could not run, unless the judge part failed: failure wins over skip).
 """
 import glob
 import os
@@ -165,8 +167,12 @@ def mutations(data, rng, flips, truncs):
         yield "flip@" + ",".join(map(str, parts)), bytes(b)
 
 
-def mutate_stage(files, binary, seed, flips, truncs, timeout=TIMEOUT, stop_after=None, out=print):
-    """Returns (failures, stats)."""
+def mutate_stage(files, binary, seed, flips, truncs, timeout=TIMEOUT, stop_after=None, out=print,
+                 count_fn=None):
+    """Returns (failures, stats). A PNG count that differs from the oracle on a countable
+    mutated file (product exit 0) is a failure and counted in st["disagree"] too.
+    count_fn replaces the oracle (selftest only)."""
+    count_fn = count_fn or count_objects.count_png
     st = dict(runs=0, exit0=0, nonzero_msg=0, fail=0, oracle_error=0, agree=0, disagree=0)
     for f in files:
         data = open(f, "rb").read()
@@ -190,7 +196,7 @@ def mutate_stage(files, binary, seed, flips, truncs, timeout=TIMEOUT, stop_after
                 else:
                     st["nonzero_msg"] += 1
                 try:
-                    want = count_objects.count_png(m)["total"]
+                    want = count_fn(m)["total"]
                 except count_objects.CountError:
                     st["oracle_error"] += 1
                     continue
@@ -202,8 +208,11 @@ def mutate_stage(files, binary, seed, flips, truncs, timeout=TIMEOUT, stop_after
                         st["agree"] += 1
                     else:
                         st["disagree"] += 1
-                        out("INFO  %s %s: oracle %d png, product %d (not a failure)"
+                        st["fail"] += 1
+                        out("FAIL  %s %s: oracle %d png, product %d"
                             % (rel(f), label, want, r["files"]))
+                        if stop_after and st["fail"] >= stop_after:
+                            return st["fail"], st
     return st["fail"], st
 
 
@@ -240,8 +249,9 @@ def main_mutate(argv):
           % (seed, flips, truncs, len(files), TIMEOUT))
     t = time.time()
     bad, st = mutate_stage(files, SAN, seed, flips, truncs)
-    print("runs %(runs)d: exit 0 %(exit0)d, non-zero with message %(nonzero_msg)d, failures %(fail)d; "
-          "oracle: %(oracle_error)d CountError, %(agree)d agree, %(disagree)d differ (info only)" % st)
+    print("runs %(runs)d: exit 0 %(exit0)d, non-zero with message %(nonzero_msg)d, failures %(fail)d "
+          "(including %(disagree)d count differences); "
+          "oracle: %(oracle_error)d CountError, %(agree)d agree" % st)
     print("runtime %.1f s" % (time.time() - t))
     return 1 if bad else 0
 
@@ -377,6 +387,24 @@ def selftest_stubs(real):
         n, st = mutate_stage(sub, S["real"], 1, 2, 1, TIMEOUT, out=buf.append)
         lines.append("stub real, mutation runs (control): %d failures in %d runs" % (n, st["runs"]))
         bad += n != 0
+        # count difference on countable mutated input: a stub that drops one PNG, exit 0
+        _script(d, "drop1", 'out=$2\n%s "$@"; rc=$?\nif [ $rc -eq 0 ]; then '
+                'f=$(ls "$out" | head -n 1); [ -n "$f" ] && rm "$out/$f"; fi\nexit $rc\n' % real)
+        buf = []
+        n, st = mutate_stage(sub, os.path.join(d, "drop1"), 1, 2, 1, TIMEOUT, out=buf.append)
+        fl = [x for x in buf if x.startswith("FAIL")]
+        lines.append("stub drop1 (one PNG removed, exit 0), mutation runs: %d failures in %d runs, "
+                     "%d count differences" % (n, st["runs"], st["disagree"]))
+        bad += not (n > 0 and n == st["disagree"] and all("oracle" in x and "png" in x for x in fl))
+
+        def noexp(data):
+            raise count_objects.CountError("selftest: no expectation")
+        buf = []
+        n, st = mutate_stage(sub, os.path.join(d, "drop1"), 1, 2, 1, TIMEOUT, out=buf.append,
+                             count_fn=noexp)
+        lines.append("stub drop1 with oracle CountError: %d failures, %d CountError of %d runs (no expectation)"
+                     % (n, st["oracle_error"], st["runs"]))
+        bad += not (n == 0 and st["disagree"] == 0 and st["oracle_error"] > 0)
     for ln in lines:
         print(ln)
     return bad
@@ -384,12 +412,22 @@ def selftest_stubs(real):
 
 def main_selftest():
     bad = selftest_judge()
-    if os.path.exists(SAN):
-        bad += selftest_stubs(SAN)
+    skip = None
+    if not os.path.exists(SAN):
+        skip = "build/rsc2png-san missing"
+    elif not find_files():
+        skip = "rsrc/ missing"
     else:
-        print("e2e stub proofs skipped: build/rsc2png-san missing")
-    print("selftest %s" % ("FAILED" if bad else "ok"))
-    return 1 if bad else 0
+        bad += selftest_stubs(SAN)
+    if bad:
+        print("selftest FAILED")
+        return 1
+    if skip:
+        print("e2e stub proofs not run: " + skip)
+        print("SKIPPED: judge part ok, stub proofs not run (%s)" % skip)
+        return 77
+    print("selftest ok")
+    return 0
 
 
 if __name__ == "__main__":

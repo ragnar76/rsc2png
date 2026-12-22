@@ -1,7 +1,7 @@
 {
   "id": "T-0036",
   "title": "check_real.py: PNG count difference on countable mutated files is a failure; selftest reports SKIPPED (77) when its stub proof is skipped",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P3",
   "role": "tester",
   "scope": "In: two fixes in tests/check_real.py (scripts/check.sh only if needed): (a) stage realmut, (b) stage realself (--selftest). Out: src/, SPEC.md, other stages, new mutations, changing the mutation list or seed 20261222.",
@@ -18,12 +18,23 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T12:47:30Z",
-  "updated": "2026-12-22T12:47:30Z",
+  "updated": "2026-12-22T17:58:42Z",
   "history": [
     {
       "at": "2026-12-22T12:47:30Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T17:58:42Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Overlap check: T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024, T-0028, T-0030 do not change tests/check_real.py (no overlap); git log of the file shows only T-0014, T-0015, T-0034."
+    },
+    {
+      "at": "2026-12-22T17:58:42Z",
+      "role": "tester",
+      "action": "status:in_progress"
     }
   ]
 }
