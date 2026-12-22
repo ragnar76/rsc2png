@@ -1,7 +1,7 @@
 {
   "id": "T-0029",
   "title": "Lower PNG_LIMIT default in src/png_out.h from 100000 to 10000",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: change the default `#define PNG_LIMIT 100000ul` in src/png_out.h to 10000ul and its comment if it names the value; nothing else. Out: all other code, tests, SPEC.md. Must not start before spec proposal P-0011 is applied; read SPEC.md section 5 (global output limits) first.",
@@ -13,7 +13,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T00:58:06Z",
-  "updated": "2026-12-22T01:03:40Z",
+  "updated": "2026-12-22T01:06:48Z",
   "history": [
     {
       "at": "2026-12-22T00:58:06Z",
@@ -29,6 +29,22 @@
       "at": "2026-12-22T01:03:40Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T01:06:07Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 3 criteria pass; realfiles fails identically on parent. Audit pending.",
+      "evidence": ".incipit/evidence/T-0029-test.md",
+      "sha256": "107166b1aafe6ef32efd6637f3e0f147213ce6a490aea32cada22efa0874d206"
+    },
+    {
+      "at": "2026-12-22T01:06:48Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "One-line change matches SPEC 5; boundary test deferred to T-0024; 388 is object count, T-0015 must count PNGs",
+      "evidence": ".incipit/evidence/T-0029-audit.md",
+      "sha256": "61312318cedb42d6c6b0301994f7ffcdd35e50429408719aab61fc356f8d6e78"
     }
   ]
 }
