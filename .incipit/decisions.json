@@ -522,5 +522,11 @@
     "at": "2026-12-22T17:59:53Z",
     "kind": "note",
     "text": "T-0036 closed (receipt commit 56b1646): check_real.py realmut count difference = failure; realself SKIPPED/77. 29 tickets closed. Open (7, all tester): T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024. Next proposed: T-0017 (Atari starter, needs Hatari/EmuTOS toolchain - may block on environment), then T-0020, T-0023, T-0024; T-0018 after T-0017; T-0016 after owner names a real 8-plane file of known appearance; T-0019 last. Push pending (commits since fd598a0 local)."
+  },
+  {
+    "id": "D-0087",
+    "at": "2026-12-22T18:46:57Z",
+    "kind": "note",
+    "text": "T-0017 closed (receipt commit ca58f47): tests/be/ Atari starter (starter.c, atari_run.sh, argsprobe.c, fcopy.c, pngset_cmp.py, run_selftest.sh), check.sh stages be-cmp + be-run (33 stages; be-run ~5 min, 9 Hatari boots; fallback TOS image ~/Schreibtisch/emutos-512k-1.4/etos512de.img when RSC2PNG_TOS unset). 30 tickets closed. Open (6, all tester): T-0016, T-0018, T-0019, T-0020, T-0023, T-0024. Next proposed: T-0018 (big-endian product run, now unblocked), then T-0020, T-0023, T-0024; T-0016 waits for owner's real 8-plane file of known appearance; T-0019 last. Push pending (commits since fd598a0 local)."
   }
 ]

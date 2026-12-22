@@ -32,6 +32,8 @@ stage selftest 1 python3 -I tests/run_tests.py --selftest
 stage be-env 1 tests/be/selftest.sh
 stage be-cmp 1 python3 -I tests/be/test_pngset_cmp.py
 stage be-run 1 tests/be/run_selftest.sh
+stage be-pself 1 python3 -I tests/be/product_run.py --selftest
+stage be-product "$b" python3 -I tests/be/product_run.py
 stage cross 1 tests/cross_compile.sh
 stage pngout 1 python3 -I tests/test_png_out.py
 stage palette 1 python3 -I tests/test_palette.py
