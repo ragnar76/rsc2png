@@ -1,7 +1,7 @@
 {
   "id": "T-0023",
   "title": "Test gap: BITBLK crafted inside the 36-byte header must be rejected in free-image export",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P3",
   "role": "tester",
   "scope": "In: a case in tests/test_freeimage.py (generator in tests/ as needed): a free-image table entry whose pointer is below 36 (inside RSHDR) and whose 14 header bytes there read as a valid BITBLK (wb, hl nonzero, pdata inside the file), killing the survived mutant 'drop off < RSC_HDR_SIZE' (freeimage.c:54, T-0013 audit). Out: src/, SPEC.md, T-0020 policy tests.",
@@ -14,7 +14,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-22T21:43:35Z",
+  "updated": "2026-12-22T21:44:23Z",
   "history": [
     {
       "at": "2026-12-21T23:49:49Z",
@@ -30,6 +30,22 @@
       "at": "2026-12-22T21:43:35Z",
       "role": "tester",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T21:43:40Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "Audit pending",
+      "evidence": ".incipit/evidence/T-0023-test.md",
+      "sha256": "52569823c61f895fa177c081d43ec4b213639c9f2ae6888386c2922ddba89c0f"
+    },
+    {
+      "at": "2026-12-22T21:44:23Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Read-only audit; run results are the tester's.",
+      "evidence": ".incipit/evidence/T-0023-audit.md",
+      "sha256": "0219abae1dfdf2901a8afecdb29961e589929b15485b496e890dece2619b108a"
     }
   ]
 }
