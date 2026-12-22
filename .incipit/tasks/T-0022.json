@@ -1,7 +1,7 @@
 {
   "id": "T-0022",
   "title": "Global output limit PNG_LIMIT and FREEIMAGE_MAX defect handling per applied spec",
-  "status": "in_progress",
+  "status": "implemented",
   "priority": "P2",
   "role": "implementer",
   "scope": "MUST NOT START before proposal P-0007 is applied to SPEC.md (check SPEC.md section 5 contains PNG_LIMIT; otherwise comment and stop). In: a counter of PNG files written per run across export_all, G_ICON, G_IMAGE, CICON entries and free images; at PNG_LIMIT one message, remaining objects skipped, exit non-zero; FREEIMAGE_MAX overflow reported as one object-level defect message, rest skipped, exit non-zero (verify the existing code against the applied text, change only what differs). Out: dedup by content, odd bi_wb handling, portability (separate ticket).",
@@ -33,6 +33,11 @@
       "role": "implementer",
       "action": "comment",
       "detail": "Precondition: P-0007 applied, SPEC.md section 5 has PNG_LIMIT = 100000 and FREEIMAGE_MAX = 4096. Counter lives in png_out_write (png_out.c), PNG_LIMIT defined once in png_out.h with #ifndef for -DPNG_LIMIT=N. FREEIMAGE_MAX handling in freeimage.c already matched the spec, unchanged."
+    },
+    {
+      "at": "2026-12-21T23:59:24Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
