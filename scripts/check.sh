@@ -52,6 +52,10 @@ stage chain "$b" python3 -I tests/test_chain.py
 stage chainsan "$b" python3 -I tests/test_chain.py --san
 stage chainself 1 python3 -I tests/test_chain.py --selftest
 stage chainmut 1 python3 -I tests/test_chain.py --mutants
+stage limits "$b" python3 -I tests/test_limits.py
+stage limitssan "$b" python3 -I tests/test_limits.py --san
+stage limitsself 1 python3 -I tests/test_limits.py --selftest
+stage limitsmut 1 python3 -I tests/test_limits.py --mutants
 stage cparse "$b" python3 -I tests/test_cparse.py
 stage cparsesan "$b" python3 -I tests/test_cparse.py --san
 stage cparsemut 1 python3 -I tests/test_cparse.py --selftest
