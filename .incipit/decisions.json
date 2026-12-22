@@ -323,5 +323,23 @@
     "at": "2026-12-22T00:35:18Z",
     "kind": "note",
     "text": "Researcher finished docs/research/palettes-8plane.md (commit 0041f82). Findings: gem.pal = formula palette, VDI pen order (pens 0-15 VDI colours, 16-231 6x6x6 cube levels 0,200..1000 as 16+36r+6g+b, 232-239 cube corners, 240-255 grey ramp); nvdi.pal = same cube shifted by one pen (nvdi[p]=gem[p+1] for p 16..229 except p=60), odd pens 5/7/14, pens 60/248 look swapped, values are 8-bit scaled to 1000. Same-pen identical only 7 of 256 (pens 0-15: 6; 240-255: 1). WinDom uses pen = pixel+1 for pixels 16..254 = exactly the one-pen shift: palette choice and pixel mapping are tied. Pixel-to-pen mapping still open; candidates for real 8-plane files: rsrc/thing/thing{0,1,2,5,14}.rsc, rsrc/icons/colortos/icons.rsc (unconfirmed). Pens 0-15 differ in 10 of 16, so 1-4 plane icons are affected too: P-0009 must name 1 to 8 planes (needs amend). Defect in note line 48 (garbled formula, should be 1000*(15-k)/15 rounded down) - researcher has no edit tool; fix by researcher with a new order or leave."
+  },
+  {
+    "id": "D-0054",
+    "at": "2026-12-22T00:38:39Z",
+    "kind": "decision",
+    "text": "Owner applied P-0008 (9 edits): AC-3 cut to 1-8 planes, MAX_PIXELS 8388608 (2^23), PNG_LIMIT 100000, Atari symlink sentence, limits decided, build-time override for tests. Value MAX_PIXELS accepted as proposed (not yet measured against real icon sizes). SPEC.md commit pending (owner). P-0009 not yet applied; needs amendment to cover 1-8 planes (pens 0-15 differ in 10 of 16) before applying."
+  },
+  {
+    "id": "D-0055",
+    "at": "2026-12-22T00:39:06Z",
+    "kind": "decision",
+    "text": "Owner applied P-0009 (5 edits) before the architect's amendment (planes 1-8, pixel-to-pen open point) was filed. SPEC.md now has the --pal/-p option text with 'to be fixed from the researcher's result' for plane counts. The architect's amendment must apply as an additional proposal on top of the applied P-0009; apply order/commands to be reported. SPEC.md commit for P-0008/P-0009 pending (owner). T-0012 not yet withdrawn."
+  },
+  {
+    "id": "D-0056",
+    "at": "2026-12-22T00:39:19Z",
+    "kind": "note",
+    "text": "Owner committed SPEC.md with P-0008+P-0009 (40bd836) and withdrew T-0012 (16/24/32 bit colour icons dropped). Push pending (owner). Waiting: architect amendment to P-0009 (planes 1-8, pixel-to-pen open point), auditor T-0008. Next: T-0025 (MAX_PIXELS) then T-0026 (--pal parsing) to implementer sequentially; then testers T-0014, T-0017, T-0020, T-0023 sequentially."
   }
 ]
