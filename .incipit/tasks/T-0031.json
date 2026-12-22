@@ -1,7 +1,7 @@
 {
   "id": "T-0031",
   "title": "Permanent CICONBLK parser test through --list-objects (stage cparse), from the T-0010 driver",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: turn .incipit/evidence/T-0010-driver.py (111 cases, expected offsets from the generator layout) into a committed test tests/test_cparse.py over the hidden --list-objects option, plus a check.sh stage cparse; adds the 0xFFFFFFFF entry-count regression case. Out: any change to src/, the export (T-0011), the other cicon stages (T-0009), palette (T-0030) and option tests (T-0028).",
@@ -17,7 +17,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T09:40:30Z",
-  "updated": "2026-12-22T11:38:21Z",
+  "updated": "2026-12-22T11:46:48Z",
+  "receipt": {
+    "closed_at": "2026-12-22T11:46:48Z",
+    "commit": "bb7877162e4b3d125b8af6aaee3e41d23aed0877",
+    "tree_clean": "yes",
+    "ticket_sha256": "181a97f3722fda772b774a9f06242682abffd927278853a91aa969a8ecc9e658",
+    "verdict_at": "2026-12-22T11:36:34Z",
+    "verdict_evidence": ".incipit/evidence/T-0031-test.md",
+    "verdict_sha256": "52ceddbd3968579c11580c5c54eef0b4109c8ed6f1a7de674947a4bc10f7c986",
+    "audit_at": "2026-12-22T11:38:21Z",
+    "audit_evidence": ".incipit/evidence/T-0031-audit.md",
+    "audit_sha256": "460930eb48caa631ef97af3b4aa47b68f2b481f7d9dabf0c57824d89dbe1ec90"
+  },
   "history": [
     {
       "at": "2026-12-22T09:40:30Z",
@@ -49,6 +61,17 @@
       "detail": "Read-only audit; stage names consistent; notes on test-plan.md and thin bounds-mutant coverage.",
       "evidence": ".incipit/evidence/T-0031-audit.md",
       "sha256": "460930eb48caa631ef97af3b4aa47b68f2b481f7d9dabf0c57824d89dbe1ec90"
+    },
+    {
+      "at": "2026-12-22T11:46:48Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Audit notes: (1) stage cparsemut was renamed from cparseself after the last full check.sh run; the T-0032 tester later ran full scripts/check.sh (23 passed, 0 skipped, 0 failed, incl. cparse, cparsesan, cparsemut), which covers the renamed stage. (2) Three mutants (two bounds checks, record_end count bound) are caught by only 1-2 cases each (mutant builds use ASan/UBSan); a few more targeted short-file cases would be sturdier (low). (3) docs/test-plan.md does not list cparse, cparsesan, cparsemut: belongs to T-0019."
+    },
+    {
+      "at": "2026-12-22T11:46:48Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
