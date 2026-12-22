@@ -1,7 +1,7 @@
 {
   "id": "T-0014",
   "title": "Update tests/count_objects.py and the AC-1 row in docs/test-plan.md to the applied AC-1",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "tester",
   "scope": "In: tests/count_objects.py counts G_ICON, G_IMAGE, every chain entry of every G_CICON, every chain entry's selected image, and free images (reported separately and as total); independent of the product, cycle-safe. docs/test-plan.md AC-1 row rewritten to the applied AC-1 wording. Out: product runs (see real-file ticket).",
@@ -16,12 +16,17 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T00:15:07Z",
+  "updated": "2026-12-22T11:02:19Z",
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T11:02:19Z",
+      "role": "tester",
+      "action": "status:in_progress"
     }
   ]
 }
