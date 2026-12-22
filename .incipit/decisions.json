@@ -287,5 +287,23 @@
     "at": "2026-12-22T00:10:26Z",
     "kind": "decision",
     "text": "Owner: MAX_PIXELS to be set from the largest real test file (388 icons): the limit is the pixel total of 512 icons (headroom over 388). Architect to file the spec proposal (colour icons cut to max 8 planes, MAX_PIXELS, Atari symlink sentence, PNG_LIMIT test-only override sentence, exactly-PNG_LIMIT edge case). Pixel value to be derived from the real files by the architect and confirmed by the owner when applying."
+  },
+  {
+    "id": "D-0048",
+    "at": "2026-12-22T00:12:07Z",
+    "kind": "note",
+    "text": "Architect filed P-0008 (commit e8859cb): AC-3 cut to 1-8 planes (>8 planes = object-level defect); MAX_PIXELS = 8388608 (2^23 = 512 x 128 x 128, NOT derived from measured icon sizes; unknown largest real icon; option B: 2097152 = 512 x 64x64 would also refuse 2048x2048 images); PNG_LIMIT 100000; exact-limit writes are not a hit; both overridable at build time for tests (-DMAX_PIXELS added beyond owner's point 4, owner may strike); Atari symlink sentence in section 7; limits 'decided'. Tickets: T-0025 new (implementer, audit+security, MAX_PIXELS before allocation; not before P-0008 applied), T-0009/T-0010/T-0011/T-0015/T-0016/T-0018/T-0019/T-0024 amended. T-0012 to be withdrawn by owner. Palette open. Tester should measure real largest icon and total of 388-icon file to confirm MAX_PIXELS."
+  },
+  {
+    "id": "D-0049",
+    "at": "2026-12-22T00:15:23Z",
+    "kind": "note",
+    "text": "Owner placed gem.pal and nvdi.pal in /home/ragnar/git_repos/rsc2png/pal (candidate 8-plane palettes: Atari TOS/GEM and NVDI). Researcher to analyse (order research); palette decision stays with the owner. T-0008 started (tester build) in parallel; other tester tickets (T-0014, T-0017, T-0020, T-0023) to follow sequentially to avoid collisions on check.sh/tests."
+  },
+  {
+    "id": "D-0050",
+    "at": "2026-12-22T00:18:00Z",
+    "kind": "note",
+    "text": "Owner idea (not yet a final decision): support both candidate palettes via CLI option --pal / -p instead of choosing one. Open details to settle: default palette, accepted values (gem, nvdi, maybe a file path), whether palette is embedded in source (licence of the .pal files unknown), effect on frozen reference PNGs and file names, effect on 1-7 plane icons. Needs spec proposal (CLI and output behaviour) after the researcher's palette analysis."
   }
 ]
