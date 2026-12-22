@@ -437,5 +437,11 @@
     "at": "2026-12-22T01:39:24Z",
     "kind": "note",
     "text": "T-0010 implemented (commit d735c22): src/cicon.c/.h parser, hidden --list-objects shows cicon entries. Implementer's own choices needing confirmation: CICON_MAX_ENTRIES 256 per CICONBLK (not in spec/research); selected-mask fallback when sel_mask long is 0 (real file colortos/icons.rsc shows same offset for normal and selected mask); mono size formula ((w+15)/16)*2*h vs research note (w/8)*h; bad table offset/rssize = object-level skip (maybe file-level). Next: tester verify T-0010 (then auditor+security in parallel, then close); T-0009 tester close. Owner stopped for the day."
+  },
+  {
+    "id": "D-0073",
+    "at": "2026-12-22T09:31:10Z",
+    "kind": "note",
+    "text": "T-0009 closed (receipt 9775bca). T-0010: tester PASS, security PASS (18b2915), audit PASS (aa53ae9), close ordered. Open items for ONE architect order after T-0010 closes: (1) clarify T-0009 crit 3 and T-0010 crit 2 (no pointer chain; count larger than data = error, next_res ignored) and T-0010 crit 6 reading; (2) spec proposal: CICON_MAX_ENTRIES 256 per CICONBLK; colour-icon table/extension fault class (file-level vs object-level, currently object-level skip); selected-mask rule when sel_mask long is 0 but slot bytes differ (needed before T-0011); mono size formula ((w+15)/16)*2*h confirmed SPEC rule; (3) small tester ticket: permanent --list-objects parser test (driver at .incipit/evidence/T-0010-driver.py, plus regression with count 0xFFFFFFFF); (4) 1/2-plane icons cannot show palette difference (A8) note. Then T-0011."
   }
 ]

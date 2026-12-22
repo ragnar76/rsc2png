@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T09:30:45Z",
+  "updated": "2026-12-22T09:31:19Z",
   "amendments": [
     {
       "n": 1,
@@ -113,6 +113,12 @@
       "detail": "No high/medium finding; overflow checks precede multiplications, loops bounded by file size, no leaks",
       "evidence": ".incipit/evidence/T-0010-security.md",
       "sha256": "fa13aa57e982be625db0d124f49e1bb454f391da0ab548d48dd5ce87664ef00d"
+    },
+    {
+      "at": "2026-12-22T09:31:19Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Non-blocking: (1) no pointer chain in format: crit 2 should read 'count larger than data present gives message+non-zero exit, no hang; next_res ignored' (same T-0009 crit 3); (2) CICON_MAX_ENTRIES=256 is implementer's own cap, not in SPEC: spec proposal advised next to FREEIMAGE_MAX; (3) missing/faulty colour-icon table or extension array skips each G_CICON object (object-level); SPEC s5 silent whether file-level: owner/architect confirm; (4) sel_mask long 0 uses normal mask extent; slot bytes skipped when sel_data non-zero; SPEC silent on their meaning: T-0011 decides; (5) crit 6 'check.sh clean' read as 'no new red stage': cicon, ciconsan (T-0011), realfiles (T-0011; check_real.py demands exit 0 for thgtxt*: T-0015) are red; (6) later-object message 'ob_spec is not an index of the colour icon table' after a broken record is misleading; (7) security low: regression test with entry count 0xFFFFFFFF and short file would pin record_end forward progress; permanent --list-objects parser test recommended as small tester ticket (driver in .incipit/evidence not run by check.sh); (8) guarantees T-0011 may rely on (security evidence item 8), must not rely on (item 9)."
     }
   ]
 }
