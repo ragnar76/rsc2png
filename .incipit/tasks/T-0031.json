@@ -1,7 +1,7 @@
 {
   "id": "T-0031",
   "title": "Permanent CICONBLK parser test through --list-objects (stage cparse), from the T-0010 driver",
-  "status": "in_progress",
+  "status": "accepted",
   "priority": "P2",
   "role": "tester",
   "scope": "In: turn .incipit/evidence/T-0010-driver.py (111 cases, expected offsets from the generator layout) into a committed test tests/test_cparse.py over the hidden --list-objects option, plus a check.sh stage cparse; adds the 0xFFFFFFFF entry-count regression case. Out: any change to src/, the export (T-0011), the other cicon stages (T-0009), palette (T-0030) and option tests (T-0028).",
@@ -17,7 +17,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T09:40:30Z",
-  "updated": "2026-12-22T11:36:29Z",
+  "updated": "2026-12-22T11:36:34Z",
   "history": [
     {
       "at": "2026-12-22T09:40:30Z",
@@ -28,6 +28,19 @@
       "at": "2026-12-22T11:36:29Z",
       "role": "tester",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T11:36:31Z",
+      "role": "tester",
+      "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T11:36:34Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "Audit pending (audit_required)",
+      "evidence": ".incipit/evidence/T-0031-test.md",
+      "sha256": "52ceddbd3968579c11580c5c54eef0b4109c8ed6f1a7de674947a4bc10f7c986"
     }
   ]
 }
