@@ -1,7 +1,7 @@
 {
   "id": "T-0036",
   "title": "check_real.py: PNG count difference on countable mutated files is a failure; selftest reports SKIPPED (77) when its stub proof is skipped",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P3",
   "role": "tester",
   "scope": "In: two fixes in tests/check_real.py (scripts/check.sh only if needed): (a) stage realmut, (b) stage realself (--selftest). Out: src/, SPEC.md, other stages, new mutations, changing the mutation list or seed 20261222.",
@@ -18,7 +18,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T12:47:30Z",
-  "updated": "2026-12-22T17:59:43Z",
+  "updated": "2026-12-22T17:59:45Z",
+  "receipt": {
+    "closed_at": "2026-12-22T17:59:45Z",
+    "commit": "0733e66da0d50c06d53fbdae4182698587008cb9",
+    "tree_clean": "yes",
+    "ticket_sha256": "51c474320fb490d6d48e87627683327e8b4e8ff8cf2e9d9ff6e9b115c4f8acde",
+    "verdict_at": "2026-12-22T17:58:48Z",
+    "verdict_evidence": ".incipit/evidence/T-0036-test.md",
+    "verdict_sha256": "0af7715df2213f7c3928ea54ef552b9f9a0ecc8fb009ad2c4bcb85b500108416",
+    "audit_at": "2026-12-22T17:59:25Z",
+    "audit_evidence": ".incipit/evidence/T-0036-audit.md",
+    "audit_sha256": "538b5b1dd0cb789821a69ca0453d0de1009f2b152321de77fcbcfcfc84411e50"
+  },
   "history": [
     {
       "at": "2026-12-22T12:47:30Z",
@@ -62,6 +74,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor note: drop1 selftest case sees only 1 failure in 30 runs (enough for detection, thinly sized); the 1157 in criterion 3 came from a larger T-0015 run, default-size seed 7 gives 312 comparable cases with 0 differences."
+    },
+    {
+      "at": "2026-12-22T17:59:45Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
