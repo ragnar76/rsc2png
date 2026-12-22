@@ -1,7 +1,7 @@
 {
   "id": "T-0009",
   "title": "Test generators: colour icons (1-8 planes, 16/24/32 bit), chains and CICON faults",
-  "status": "in_progress",
+  "status": "accepted",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py with G_CICON files: CICONBLK with ICONBLK part, chain of CICON entries of several depths, planes 1..8 (with and without selected variant), 16, 24 and 32 bit true colour, data/mask layout per docs/research/colour-icons.md (to be written by the researcher before this ticket starts), 9-15 plane files, and faulty chains (cyclic, next pointer out of file, planes 0, size overflow, truncated data); run_tests.py cases with expected grids/alpha and AC-6 cases. Which chain entry is exported is fixed in SPEC section 5 after P-0001; cases assert only what that text says. Out: product code.",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T01:27:08Z",
+  "updated": "2026-12-22T01:32:00Z",
   "amendments": [
     {
       "n": 1,
@@ -106,6 +106,19 @@
       "at": "2026-12-22T01:27:08Z",
       "role": "tester",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T01:31:59Z",
+      "role": "tester",
+      "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T01:32:00Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "Tool proven by selftest (model product, 17 oracle mutants, 9 stubs). Product stages cicon/ciconsan FAIL until T-0010/T-0011 by design. Audit pending.",
+      "evidence": ".incipit/evidence/T-0009-test.md",
+      "sha256": "91d6f7001a493d4478cf0d30dffb70788933576e0970821ab3d9627617feb357"
     }
   ]
 }
