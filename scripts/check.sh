@@ -1,31 +1,36 @@
 #!/bin/sh
 # One command for all checks. Every stage prints exactly one summary line.
-# Exit code is non-zero if any stage failed or was skipped.
+# Exit code is non-zero if any stage FAILED. A SKIPPED stage (tool or data missing) is
+# printed as such and does not fail; a stage skipped because build failed is covered by
+# the failed build stage itself.
+# Every product invocation in the tests runs under a timeout (see docs/test-plan.md).
 cd "$(dirname "$0")/.." || exit 1
 LOG=$(mktemp -d)
-bad=0
+bad=0; npass=0; nskip=0; nfail=0
 
 # stage NAME PREREQ_OK COMMAND...   (PREREQ_OK=1 runs it; 0 gives SKIPPED)
-# Exit code 77 or 2 or 3 means "skipped with a reason" (the reason is the last output line).
+# Exit code 77 or 3 means "skipped with a reason" (the reason is the last output line).
 stage() {
   name=$1; ok=$2; shift 2
   if [ "$ok" != 1 ]; then
-    printf '%-9s SKIPPED (%s)\n' "$name" "$ok"; bad=1; return 1
+    printf '%-9s SKIPPED (%s)\n' "$name" "$ok"; nskip=$((nskip+1)); return 2
   fi
   "$@" >"$LOG/$name.out" 2>&1; rc=$?
   last=$(tail -n 1 "$LOG/$name.out")
   case $rc in
-    0) printf '%-9s PASS\n' "$name" ;;
-    2|3|77) printf '%-9s SKIPPED (%s)\n' "$name" "$last"; bad=1; return 2 ;;
-    *) printf '%-9s FAIL (%s) -> %s\n' "$name" "$last" "$LOG/$name.out"; bad=1; return 1 ;;
+    0) printf '%-9s PASS\n' "$name"; npass=$((npass+1)) ;;
+    3|77) printf '%-9s SKIPPED (%s)\n' "$name" "$last"; nskip=$((nskip+1)); return 2 ;;
+    *) printf '%-9s FAIL (%s) -> %s\n' "$name" "$last" "$LOG/$name.out"; bad=1; nfail=$((nfail+1)); return 1 ;;
   esac
 }
 
 stage build 1 scripts/build.sh;          build=$?
+[ $build -eq 0 ] || bad=1   # a build that did not pass fails, whatever its exit code was
 if [ $build -eq 0 ]; then b=1; else b="build did not pass"; fi
 stage lint 1 scripts/lint.sh
 stage selftest 1 python3 -I tests/run_tests.py --selftest
 stage be-env 1 tests/be/selftest.sh
+stage cross 1 tests/cross_compile.sh
 stage pngout 1 python3 -I tests/test_png_out.py
 stage test "$b" python3 -I tests/run_tests.py
 stage reader "$b" python3 -I tests/test_reader.py
@@ -36,4 +41,5 @@ stage broken "$b" python3 -I tests/test_broken.py
 stage brokensan "$b" python3 -I tests/test_broken.py --san
 stage brokenself 1 python3 -I tests/test_broken.py --selftest
 stage realfiles "$b" python3 -I tests/check_real.py
+printf 'summary: %d passed, %d skipped, %d failed\n' "$npass" "$nskip" "$nfail"
 exit $bad

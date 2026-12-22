@@ -1,7 +1,26 @@
 # Test plan
 
 One row per acceptance criterion of `SPEC.md` section 3. Run everything with `scripts/check.sh`.
-Stages: `build`, `lint`, `selftest` (harness, needs no product), `be-env` (big-endian mechanism, needs no product), `test` (product), `realfiles` (AC-1 on `rsrc/`).
+Stages (one summary line each, `PASS`, `SKIPPED (reason)` or `FAIL (last line) -> log`; the final line counts them; exit status is non-zero if any stage FAILED, a SKIPPED stage does not fail):
+
+| Stage | What it runs | Supports |
+|---|---|---|
+| `build` | `scripts/build.sh`: release and ASan+UBSan binaries (`build/rsc2png`, `build/rsc2png-san`) with `-std=c99 -Wall -Wextra -Wpedantic -Werror` | AC-8 |
+| `lint` | `scripts/lint.sh`: cppcheck, `gcc -fanalyzer`, `clang --analyze`; SKIPPED if a tool is missing | quality |
+| `selftest` | `tests/run_tests.py --selftest`: harness and oracle, no product | oracle |
+| `be-env` | `tests/be/selftest.sh`: big-endian mechanism, no product; SKIPPED without Hatari/EmuTOS | AC-5 |
+| `cross` | `tests/cross_compile.sh`: every `src/*.c` with `m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror -c` (headers from `/usr/m68k-atari-mint/include`, no `-Wpedantic`); SKIPPED if the compiler or the headers are missing | AC-5, T-0021 |
+| `pngout` | `tests/test_png_out.py`: PNG writer and output names | T-0003 |
+| `test` | `tests/run_tests.py`: product cases on release and sanitizer binary | AC-1 to AC-8 |
+| `reader` | `tests/test_reader.py`: reader, truncation, mutations, real files | T-0004 |
+| `icon` | `tests/test_icon.py`: icon cases | T-0006 |
+| `iconmore` | `tests/test_icon_more.py`: limits, naming, hook, real files | T-0006 |
+| `freeimage`, `broken`, `brokensan`, `brokenself` | free images; damaged files on release and sanitizer binary; mutant self-test of `test_broken.py` | T-0007 and others |
+| `realfiles` | `tests/check_real.py`: AC-1 on `rsrc/`; SKIPPED where `rsrc/` is missing | AC-1 |
+
+A test program exits 0 (pass), 1 (fail) or 77 (skipped, with the reason as last output line). The sanitizer binary runs every test program that takes `BINS`; a sanitizer report (non-zero exit or `runtime error`/`Sanitizer` on stderr) fails the case.
+
+Timeouts: every product invocation goes through `subprocess.run(..., timeout=N)`, which kills the process and fails the case. Default 10 s (`run_tests.py`, `test_reader.py`, `test_broken.py`, `test_objects.py`); longer, deliberately, in `test_icon.py` (20 s), `test_icon_more.py` (30 s), `test_freeimage.py` and `check_real.py` (60 s, whole real files).
 
 | AC | Check | Kind | Tool or command | Status | Evidence |
 |---|---|---|---|---|---|

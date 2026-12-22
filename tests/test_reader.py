@@ -16,6 +16,7 @@ sys.path.insert(0, HERE)
 import count_objects  # noqa: E402
 import rscgen  # noqa: E402
 
+RSRC_SKIPPED = []
 BINS = [os.path.join(ROOT, "build", b) for b in ("rsc2png", "rsc2png-san")]
 FAILED = []
 
@@ -157,7 +158,7 @@ def main():
         files = [f for f in files if f.lower().endswith(".rsc")]
         if not files:
             print("SKIPPED  AC-5 rsrc/ missing")
-            FAILED.append("rsrc missing")
+            RSRC_SKIPPED.append(1)
         for f in files:
             data = open(f, "rb").read()
             try:
@@ -178,8 +179,14 @@ def main():
                     ok = r is not None and r.returncode == 0 and listed(r) == exp
                     check("AC-5 %s %s: count == oracle (%d)" % (os.path.basename(b), rel, exp), ok,
                           "" if r is None else "exit %d out %r err %r" % (r.returncode, r.stdout[:20], r.stderr[:100]))
-    print("%d failed" % len(FAILED) if FAILED else "all passed")
-    return 1 if FAILED else 0
+    if FAILED:
+        print("%d failed" % len(FAILED))
+        return 1
+    if RSRC_SKIPPED:
+        print("rsrc/ missing: other checks passed, AC-5 on real files not run")
+        return 77
+    print("all passed")
+    return 0
 
 
 if __name__ == "__main__":

@@ -317,5 +317,11 @@
     "at": "2026-12-22T00:32:36Z",
     "kind": "note",
     "text": "Architect filed P-0009 (commit ca71b7e): --pal/-p (gem|nvdi, default gem, no path, exit 2 for argument errors, last one wins, ignored without affected icons, file names unchanged), AC-8 help text, new AC-9 palette check, section 5 palette bullet, section 10 row, section 11 two open points (licence assumption; affected plane counts 1-7 vs 8 and pen-vs-register still open). Apply order: P-0008 first, then P-0009. Tickets: T-0026 impl+security (CLI parsing, pal_id enum; needs P-0009), T-0027 impl+security (src/palette.c tables + palette_lookup; BLOCKED unless P-0009 applied and research note marks tables CONFIRMED), T-0028 tester (option tests). Amended T-0009, T-0011, T-0016, T-0019. T-0011 must not start before T-0026/T-0027 closed. Owner to confirm: last-one-wins, ignored without message, licence assumption. Researcher still completing docs/research/palettes-8plane.md from dump."
+  },
+  {
+    "id": "D-0053",
+    "at": "2026-12-22T00:35:18Z",
+    "kind": "note",
+    "text": "Researcher finished docs/research/palettes-8plane.md (commit 0041f82). Findings: gem.pal = formula palette, VDI pen order (pens 0-15 VDI colours, 16-231 6x6x6 cube levels 0,200..1000 as 16+36r+6g+b, 232-239 cube corners, 240-255 grey ramp); nvdi.pal = same cube shifted by one pen (nvdi[p]=gem[p+1] for p 16..229 except p=60), odd pens 5/7/14, pens 60/248 look swapped, values are 8-bit scaled to 1000. Same-pen identical only 7 of 256 (pens 0-15: 6; 240-255: 1). WinDom uses pen = pixel+1 for pixels 16..254 = exactly the one-pen shift: palette choice and pixel mapping are tied. Pixel-to-pen mapping still open; candidates for real 8-plane files: rsrc/thing/thing{0,1,2,5,14}.rsc, rsrc/icons/colortos/icons.rsc (unconfirmed). Pens 0-15 differ in 10 of 16, so 1-4 plane icons are affected too: P-0009 must name 1 to 8 planes (needs amend). Defect in note line 48 (garbled formula, should be 1000*(15-k)/15 rounded down) - researcher has no edit tool; fix by researcher with a new order or leave."
   }
 ]

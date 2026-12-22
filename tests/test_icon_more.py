@@ -490,8 +490,14 @@ def main():
             with tempfile.TemporaryDirectory() as d:
                 fn(b, tag, d)
         real_cases(b, tag)
-    print("%d failed" % len(FAILED) if FAILED else "all passed")
-    return 1 if FAILED else 0
+    if FAILED:
+        print("%d failed" % len(FAILED))
+        return 1
+    if SKIPPED:
+        print("rsrc/ missing: other checks passed, real-file icon checks not run")
+        return 77
+    print("all passed")
+    return 0
 
 
 if __name__ == "__main__":
