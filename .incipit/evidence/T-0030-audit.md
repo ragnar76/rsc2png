@@ -1,0 +1,18 @@
+# T-0030 audit (auditor)
+
+Verdict: PASS. I did not run the test (my shell cannot run python3); the claims below come from reading the code and git.
+
+## Findings
+1. read: Expected values come only from the test's own parser (tests/test_palette.py parse_dump, lines 29-45) and own half_up (line 48). It does not import or parse src/palette.c for values. The test reads palette.c only to build mutants. The only table access is through the driver, which calls palette_lookup.
+2. read: The two comparisons are independent. Lines 87-88 compare against the dump's r255 column and against half_up(raw). Line 89 checks that the two oracles agree. All three are per value, 768 per palette.
+3. read: The structure rules are asserted with check(), not printed. Cube (lines 101-104): levels are computed by half_up, index 16+36r+6g+b. Grey ramp (105-108): r=g=b and 255-17k. nvdi[p]=gem[p+1] for 16..229 except 60 (109-110). nvdi[60]=(0,0,192) and nvdi[248]=(51,51,153), each against the dump and the literal (112-115). Ties (95-98): the test requires exactly 9 raw-500 values in the gem dump and that each is 128 in the table.
+4. read/derived: The AC-4 deviation is right. src/palette.h:9 defines PAL_GEM=0 and PAL_NVDI=1 as valid, and palette.c lines 166-178 return 0 for them. Refusing 0 and 1 would contradict the code and the spec. The ticket's own parenthetical "as the valid ids are defined by src/palette.h" supports this. The test checks that 0 and 1 succeed (pens 0 and 255, value equals the table). It checks that 2, -1 and 0x7FFFFFFF fail with the sentinel (A5,5A,C3) untouched, and that pens 256 and 0xFFFFFFFF fail for both ids. I recommend the architect correct the ticket text. This is a note and does not affect the verdict.
+5. read/derived: Mutant M2 sets nvdi pens 60/248 to gem[61]/gem[249]. For pen 60, gem[61] is exactly what the rule nvdi[p]=gem[p+1] gives. For pen 248 the rule does not cover the pen (it only covers 16..229), so gem[249] is the natural reading of "shifted". M2b changes pen 60 alone, which is the strict form of the criterion. The anchors are asserted unique and the mutation positions are asserted to hold the dump values (line 162), so a mutation cannot silently miss. The mutants run the same content_checks as the real run, with output suppressed. A caught mutant is recorded as PASS and an undetected one as FAIL, so the proof can fail. M1 (table value), M3/M3b (id check) and M4 (pen limit) are also covered. The ASan driver build is real (lines 205-209).
+6. read: git log -p of scripts/check.sh shows the T-0030 change is one added line, `stage palette 1 python3 -I tests/test_palette.py`, in the same form as the neighbouring stages (stage name, "1" for an independent-of-binary stage, python3 -I). Nothing was removed or weakened. The T-0034 and T-0031 commits before it are also additions only.
+7. read: The test and driver contain no pal/*.pal file read and nothing under rsrc/. The only "pal/" string is the header-line prefix inside the dump file (line 34). The test opens only the dump, src/palette.c, the driver and src/palette.h by include.
+8. read: `git diff HEAD --stat -- src SPEC.md` is empty. `git log -- src/palette.c` shows only 91aca92 (T-0027). The test therefore ran against the unchanged tables.
+9. read: Commit 06d65d4 also swept .incipit/decisions.json and P-0015.json. This does not touch tests or src and is not an issue for this ticket.
+
+## Notes (no verdict impact)
+- The 9-tie check is partly redundant with the AC-1 comparison, but it is a separate assertion as required.
+- The polarity project note concerns golden images and does not apply here.
