@@ -1,7 +1,7 @@
 {
   "id": "T-0033",
   "title": "Repeated plane count in one G_CICON chain: entry-level defect, no overwrite",
-  "status": "in_progress",
+  "status": "implemented",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon_export.c: per G_CICON object a small set of plane counts of already exported (valid) entries; a later valid entry with a seen plane count is skipped with a message and non-zero exit. Out: file names, parser, other messages, F1/L1 (T-0032). DO NOT START before proposal P-0014 is applied to SPEC.md and T-0032 is closed (same file, same loop).",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T10:55:26Z",
-  "updated": "2026-12-22T11:55:37Z",
+  "updated": "2026-12-22T11:55:39Z",
   "history": [
     {
       "at": "2026-12-22T10:55:26Z",
@@ -40,6 +40,11 @@
       "role": "implementer",
       "action": "comment",
       "detail": "Scratch cases (generator tests/rscgen_cicon.py, scratchpad t33): chain [4,8,4,8] sel each -> 4bit,4bit_sel,8bit,8bit_sel + 2 messages (entry 3 plane count 4, entry 4 plane count 8), exit 1. [9 invalid,4] -> 4bit+_sel exported, only the existing 9-planes message, exit 1. [4,4] -> 1 PNG, message entry 2, exit 1. Two objects each [4]: 4 PNGs, no message, exit 0; object 1 PNG byte-identical to single-entry file. check.sh 23/23 pass (no stage red, cicon/ciconsan green; no existing test chain repeats a plane count). gcc/clang -Wpedantic -Werror and m68k ok."
+    },
+    {
+      "at": "2026-12-22T11:55:39Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
