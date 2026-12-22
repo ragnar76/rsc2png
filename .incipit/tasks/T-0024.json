@@ -14,7 +14,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-22T22:26:51Z",
+  "updated": "2026-12-22T22:29:58Z",
   "amendments": [
     {
       "n": 1,
@@ -102,6 +102,12 @@
       "detail": "Read-only audit; run results are the tester's. Notes: 5c covers G_IMAGE only; test-plan rows pending (T-0019).",
       "evidence": ".incipit/evidence/T-0024-audit.md",
       "sha256": "e215b13ab07bd0b8c359816531ef250f0bdb0512299c3145e3d5a15c3984bda0"
+    },
+    {
+      "at": "2026-12-22T22:29:58Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Auditor notes: (a) 5c memory proof covers G_IMAGE only (icon.c:114, cicon_export.c:154 reserve before allocating, no test kills a moved check there); (b) driver unit cases (limits_driver.c) not covered by stub selftest, only mutant 12 shows they can fail; (c) exit 77 (PIL, compiler or binary missing) counts as skipped by convention; (d) docs/test-plan.md rows for stages limits, limitssan, limitsself, limitsmut pending in T-0019."
     }
   ]
 }
