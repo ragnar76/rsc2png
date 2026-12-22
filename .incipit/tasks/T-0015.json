@@ -1,7 +1,7 @@
 {
   "id": "T-0015",
   "title": "Real-file runs on rsrc/: AC-1 counts and AC-6 robustness",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/check_real.py so that for all 34 files in rsrc/ the product's PNG count equals the count from tests/count_objects.py (T-0014); object-less thgtxt*.rsc files expect message and non-zero exit; every file also runs under the ASan/UBSan binary with timeout 10 s; AC-6 mutation runs (truncation at several lengths, byte flips with fixed seed) on a subset of real files. Out: frozen PNGs.",
@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T11:04:44Z",
+  "updated": "2026-12-22T11:20:42Z",
   "amendments": [
     {
       "n": 1,
@@ -72,6 +72,11 @@
       "role": "architect",
       "action": "amended",
       "detail": "A4 clarification"
+    },
+    {
+      "at": "2026-12-22T11:20:42Z",
+      "role": "tester",
+      "action": "status:in_progress"
     }
   ]
 }

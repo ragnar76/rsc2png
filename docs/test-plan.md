@@ -16,11 +16,13 @@ Stages (one summary line each, `PASS`, `SKIPPED (reason)` or `FAIL (last line) -
 | `icon` | `tests/test_icon.py`: icon cases | T-0006 |
 | `iconmore` | `tests/test_icon_more.py`: limits, naming, hook, real files | T-0006 |
 | `freeimage`, `broken`, `brokensan`, `brokenself` | free images; damaged files on release and sanitizer binary; mutant self-test of `test_broken.py` | T-0007 and others |
-| `realfiles` | `tests/check_real.py`: AC-1 on `rsrc/`; SKIPPED where `rsrc/` is missing | AC-1 |
+| `realfiles` | `tests/check_real.py`: AC-1 on `rsrc/`, every file under the release and the sanitizer binary (10 s each), counts compared with `count_objects.py`; the six `thgtxt` files expect message, non-zero exit, no PNG; SKIPPED where `rsrc/` is missing | AC-1, T-0015 |
+| `realmut` | `tests/check_real.py --mutate`: AC-6 on 12 real files under the sanitizer binary: truncations and byte flips, fixed seed (20261222), defaults 40 flips + 12 fixed + 12 random truncations per file (`--seed`, `--flips`, `--truncs` raise it); exit 0 or non-zero with message, never a signal, timeout or sanitizer report | AC-6, T-0015 |
+| `realself` | `tests/check_real.py --selftest`: judge cases, mutants of the check logic, stub binaries (noop, PNG for thgtxt, SIGSEGV, hang, no message, sanitizer text) | T-0015 |
 
 A test program exits 0 (pass), 1 (fail) or 77 (skipped, with the reason as last output line). The sanitizer binary runs every test program that takes `BINS`; a sanitizer report (non-zero exit or `runtime error`/`Sanitizer` on stderr) fails the case.
 
-Timeouts: every product invocation goes through `subprocess.run(..., timeout=N)`, which kills the process and fails the case. Default 10 s (`run_tests.py`, `test_reader.py`, `test_broken.py`, `test_objects.py`); longer, deliberately, in `test_icon.py` (20 s), `test_icon_more.py` (30 s), `test_freeimage.py` and `check_real.py` (60 s, whole real files).
+Timeouts: every product invocation goes through `subprocess.run(..., timeout=N)`, which kills the process and fails the case. Default 10 s (`run_tests.py`, `test_reader.py`, `test_broken.py`, `test_objects.py`); longer, deliberately, in `test_icon.py` (20 s), `test_icon_more.py` (30 s), `test_freeimage.py` (and `check_real.py`: 10 s, also on whole real files).
 
 | AC | Check | Kind | Tool or command | Status | Evidence |
 |---|---|---|---|---|---|

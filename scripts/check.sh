@@ -44,5 +44,7 @@ stage cicon "$b" python3 -I tests/test_cicon.py
 stage ciconsan "$b" python3 -I tests/test_cicon.py --san
 stage ciconself 1 python3 -I tests/test_cicon.py --selftest
 stage realfiles "$b" python3 -I tests/check_real.py
+stage realmut "$b" python3 -I tests/check_real.py --mutate
+stage realself "$b" python3 -I tests/check_real.py --selftest
 printf 'summary: %d passed, %d skipped, %d failed\n' "$npass" "$nskip" "$nfail"
 exit $bad
