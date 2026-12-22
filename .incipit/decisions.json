@@ -311,5 +311,11 @@
     "at": "2026-12-22T00:25:58Z",
     "kind": "decision",
     "text": "Owner: option --pal / -p selects the 8-plane palette. Default (no option) = Atari TOS palette (gem). Accepted values only gem and nvdi, NO file path: the program embeds both palettes so users need no palette files. Output file names are NOT extended with the palette. Licence: owner has no source for the two .pal files but other open-source projects (e.g. FreeMiNT/XaAES) ship both palette files too; owner assumes they carry the licence of those projects; this is an unverified assumption (origin/licence of pal/gem.pal and pal/nvdi.pal not determined by researcher). Embedding needs the 256-entry tables (researcher blocked: needs a dump of pal/*.pal by the owner or tester). Pixel value to palette-entry mapping (VDI pen vs hardware register) still open."
+  },
+  {
+    "id": "D-0052",
+    "at": "2026-12-22T00:32:36Z",
+    "kind": "note",
+    "text": "Architect filed P-0009 (commit ca71b7e): --pal/-p (gem|nvdi, default gem, no path, exit 2 for argument errors, last one wins, ignored without affected icons, file names unchanged), AC-8 help text, new AC-9 palette check, section 5 palette bullet, section 10 row, section 11 two open points (licence assumption; affected plane counts 1-7 vs 8 and pen-vs-register still open). Apply order: P-0008 first, then P-0009. Tickets: T-0026 impl+security (CLI parsing, pal_id enum; needs P-0009), T-0027 impl+security (src/palette.c tables + palette_lookup; BLOCKED unless P-0009 applied and research note marks tables CONFIRMED), T-0028 tester (option tests). Amended T-0009, T-0011, T-0016, T-0019. T-0011 must not start before T-0026/T-0027 closed. Owner to confirm: last-one-wins, ignored without message, licence assumption. Researcher still completing docs/research/palettes-8plane.md from dump."
   }
 ]
