@@ -1,7 +1,7 @@
 {
   "id": "T-0012",
   "title": "Colour icon export, 16/24/32 bit true colour: normal and _sel images",
-  "status": "open",
+  "status": "withdrawn",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: decoding true-colour CICON entries of 16, 24 and 32 bit (layout, byte order and alpha treatment per docs/research/colour-icons.md) to RGBA, mask handling, PNG output named cicon_16bit, cicon_24bit, cicon_32bit and the _sel variants. Out: 1-8 planes (sibling ticket), parsing (T-0010).",
@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T23:02:49Z",
+  "updated": "2026-12-22T00:38:41Z",
   "amendments": [
     {
       "n": 1,
@@ -36,6 +36,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 criterion"
+    },
+    {
+      "at": "2026-12-22T00:38:41Z",
+      "role": "owner",
+      "action": "withdrawn",
+      "detail": "was open: 16/24/32 bit colour icons dropped by owner (P-0008)"
     }
   ]
 }
