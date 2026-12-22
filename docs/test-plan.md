@@ -9,6 +9,8 @@ Stages (one summary line each, `PASS`, `SKIPPED (reason)` or `FAIL (last line) -
 | `lint` | `scripts/lint.sh`: cppcheck, `gcc -fanalyzer`, `clang --analyze`; SKIPPED if a tool is missing | quality |
 | `selftest` | `tests/run_tests.py --selftest`: harness and oracle, no product | oracle |
 | `be-env` | `tests/be/selftest.sh`: big-endian mechanism, no product; SKIPPED without Hatari/EmuTOS | AC-5 |
+| `be-cmp` | `tests/be/test_pngset_cmp.py`: `pngset_cmp.py` compares two PNG folders by content (sha256 or `--pixels`), not by name; fails for a differing pixel, count difference, 8.3 name collision; no emulator | AC-5, T-0017 |
+| `be-run` | `tests/be/run_selftest.sh`: cross-built `starter.c` (Pexec, Pascal command line, mkdir) and probes in Hatari/EmuTOS: arguments echoed, non-zero exit, absent program, directory creation, real 8.3 collision; SKIPPED without Hatari, EmuTOS image or `m68k-atari-mint-gcc` | AC-5, T-0017 |
 | `cross` | `tests/cross_compile.sh`: every `src/*.c` with `m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror -c` (headers from `/usr/m68k-atari-mint/include`, no `-Wpedantic`); SKIPPED if the compiler or the headers are missing | AC-5, T-0021 |
 | `pngout` | `tests/test_png_out.py`: PNG writer and output names | T-0003 |
 | `test` | `tests/run_tests.py`: product cases on release and sanitizer binary | AC-1 to AC-8 |

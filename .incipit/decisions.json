@@ -516,5 +516,11 @@
     "at": "2026-12-22T17:36:05Z",
     "kind": "note",
     "text": "T-0028 closed (close commit db0957d, receipt ccff5a5): tests/test_palopt.py (55 cases) + check.sh stages palopt, paloptsan, paloptself (31 stages). 28 tickets closed. Open (8, all tester): T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024, T-0036. Auditor notes (no ticket): unknown-value message omits the value; error cases do not assert usage text (SPEC line 53). Proposed next: T-0036, T-0017, T-0020, T-0023, T-0024; T-0018 after T-0017; T-0016 after pen-mapping answer; T-0019 last."
+  },
+  {
+    "id": "D-0086",
+    "at": "2026-12-22T17:59:53Z",
+    "kind": "note",
+    "text": "T-0036 closed (receipt commit 56b1646): check_real.py realmut count difference = failure; realself SKIPPED/77. 29 tickets closed. Open (7, all tester): T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024. Next proposed: T-0017 (Atari starter, needs Hatari/EmuTOS toolchain - may block on environment), then T-0020, T-0023, T-0024; T-0018 after T-0017; T-0016 after owner names a real 8-plane file of known appearance; T-0019 last. Push pending (commits since fd598a0 local)."
   }
 ]
