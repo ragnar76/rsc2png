@@ -171,12 +171,31 @@ static int export_entry(const struct ctx *x, const struct cicon *c, size_t k)
     return 0;
 }
 
+/* Plane counts 1..8 of the entries exported so far in this object, one flag bit each.
+ * A valid entry whose plane count is already taken is skipped with one message; returns 1
+ * then. Otherwise the plane count is taken and 0 is returned. */
+static int plane_repeat(const struct ctx *x, unsigned *seen, size_t k, unsigned planes)
+{
+    unsigned bit = 1u << (planes & 15u); /* planes is 1..8 for a valid entry */
+
+    if ((*seen & bit) != 0) {
+        fprintf(stderr,
+                "rsc2png: colour icon object %u: entry %lu repeats the plane count %u of an "
+                "earlier entry, entry skipped\n",
+                x->it->index, (unsigned long)k + 1, planes);
+        return 1;
+    }
+    *seen |= bit;
+    return 0;
+}
+
 int cicon_export(const struct rsc *r, const struct cicon_table *t, const struct rsc_item *it,
                  const char *rsc_path, const char *outdir, enum pal_id pal)
 {
     struct ctx x;
     struct cicon c;
     size_t k;
+    unsigned seen = 0;
     int rc = 0;
 
     x.r = r;
@@ -191,6 +210,10 @@ int cicon_export(const struct rsc *r, const struct cicon_table *t, const struct 
     for (k = 0; k < c.n; k++) {
         if (!c.entries[k].valid)
             continue;
+        if (plane_repeat(&x, &seen, k, c.entries[k].planes) != 0) {
+            rc = -1; /* entry-level defect: the others are exported */
+            continue;
+        }
         if (export_entry(&x, &c, k) != 0) {
             rc = -1;
             break;
