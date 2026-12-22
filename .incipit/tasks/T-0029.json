@@ -1,7 +1,7 @@
 {
   "id": "T-0029",
   "title": "Lower PNG_LIMIT default in src/png_out.h from 100000 to 10000",
-  "status": "in_progress",
+  "status": "implemented",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: change the default `#define PNG_LIMIT 100000ul` in src/png_out.h to 10000ul and its comment if it names the value; nothing else. Out: all other code, tests, SPEC.md. Must not start before spec proposal P-0011 is applied; read SPEC.md section 5 (global output limits) first.",
@@ -13,7 +13,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T00:58:06Z",
-  "updated": "2026-12-22T01:02:23Z",
+  "updated": "2026-12-22T01:03:40Z",
   "history": [
     {
       "at": "2026-12-22T00:58:06Z",
@@ -24,6 +24,11 @@
       "at": "2026-12-22T01:02:23Z",
       "role": "implementer",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T01:03:40Z",
+      "role": "implementer",
+      "action": "status:implemented"
     }
   ]
 }
