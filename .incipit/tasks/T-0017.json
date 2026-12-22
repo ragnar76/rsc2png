@@ -1,7 +1,7 @@
 {
   "id": "T-0017",
   "title": "Atari starter for AC-5: Pexec with arguments, 8.3 names, compare by content",
-  "status": "in_progress",
+  "status": "accepted",
   "priority": "P2",
   "role": "tester",
   "scope": "In: a small m68k program (tests/be/) that starts rsc2png on the emulated Atari via Pexec with a command line (input .rsc, -o output dir), handles GEMDOS 8.3 names and the result file; scripts in tests/be/ that copy input files to the Hatari drive, run, collect PNGs and compare them with the Linux output by content and order, not by name. Out: the product run itself (next ticket).",
@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T18:45:29Z",
+  "updated": "2026-12-22T18:46:25Z",
   "history": [
     {
       "at": "2026-12-21T00:15:29Z",
@@ -27,6 +27,27 @@
       "at": "2026-12-22T18:45:29Z",
       "role": "tester",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T18:45:34Z",
+      "role": "tester",
+      "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T18:45:37Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 6 criteria shown by real Hatari runs; audit pending",
+      "evidence": ".incipit/evidence/T-0017-test.md",
+      "sha256": "fb8052dd158c7b691878de3a7411da098e3a6b6147c31b4e8a982d23db50e3fb"
+    },
+    {
+      "at": "2026-12-22T18:46:25Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Code-read audit; emulator runs not re-executed (tester-claimed)",
+      "evidence": ".incipit/evidence/T-0017-audit.md",
+      "sha256": "85508538e20a7b467bcaa802ebb68a1a8a0c7ae5b572147c8c807598ba76b799"
     }
   ]
 }
