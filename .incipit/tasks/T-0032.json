@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T10:55:19Z",
-  "updated": "2026-12-22T11:45:59Z",
+  "updated": "2026-12-22T11:47:11Z",
   "history": [
     {
       "at": "2026-12-22T10:55:19Z",
@@ -47,6 +47,22 @@
       "detail": "All six criteria PASS; audit and security review pending",
       "evidence": ".incipit/evidence/T-0032-test.md",
       "sha256": "46328f5f96fe7a6a1303a2f80c1b2d31519302c522aeedb7e659946174c9ade8"
+    },
+    {
+      "at": "2026-12-22T11:47:09Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium findings; L1 resolved, L2 unchanged",
+      "evidence": ".incipit/evidence/T-0032-security.md",
+      "sha256": "e14aff1033702d0dc8abce57b21f4eec1f1cc089970c6611679e69ddeac54fe3"
+    },
+    {
+      "at": "2026-12-22T11:47:11Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Conforms to SPEC s5; order deviation meets intent; later-defect silence follows 'skips all remaining objects'",
+      "evidence": ".incipit/evidence/T-0032-audit.md",
+      "sha256": "69af9ec9c2ef13efe2e80d2f5962f485e2e9b87d17261e4273f52989da5e62a3"
     }
   ]
 }
