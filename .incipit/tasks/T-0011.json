@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T10:41:52Z",
+  "updated": "2026-12-22T10:42:00Z",
   "amendments": [
     {
       "n": 1,
@@ -149,6 +149,14 @@
       "detail": "No high/medium; L1 low: work after sticky refusal not stopped",
       "evidence": ".incipit/evidence/T-0011-security.md",
       "sha256": "103da48646e3e25d776019b4b9fe502b00774089ddc2d719084e709567385570"
+    },
+    {
+      "at": "2026-12-22T10:42:00Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "PASS by reading; F1 and F3 are spec/product gaps for follow-up tickets, not T-0011 criteria",
+      "evidence": ".incipit/evidence/T-0011-audit.md",
+      "sha256": "34227dcd752efa9dff2440b16bb3de74c3957623dd33d19eab43d26193d72dd2"
     }
   ]
 }
