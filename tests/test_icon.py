@@ -168,9 +168,12 @@ def symlinks(b, d, tag):
     os.makedirs(vdir)
     os.symlink(vdir, os.path.join(out, name))
     r = run(b, ["-o", out, p], d)
-    check("T-0006 %s: symlink to a directory: directory untouched, no crash" % tag,
-          os.listdir(vdir) == [] and r is not None and r.returncode in (0, 1)
-          and b"Sanitizer" not in r.stderr)
+    t = os.path.join(out, name)
+    check("T-0020 %s: symlink to a directory: exit 0, link replaced by regular PNG, directory stays empty" % tag,
+          r is not None and r.returncode == 0 and os.listdir(vdir) == []
+          and not os.path.islink(t) and os.path.isfile(t)
+          and pngcmp.diff(pngcmp.load_rgba(t), exp) is None
+          and b"Sanitizer" not in r.stderr, "" if r is None else "rc=%d" % r.returncode)
     # 4. existing regular file is overwritten
     out = os.path.join(d, "o4")
     os.makedirs(out)
@@ -179,7 +182,35 @@ def symlinks(b, d, tag):
     t = os.path.join(out, name)
     check("T-0006 %s: existing regular file overwritten" % tag,
           r is not None and r.returncode == 0 and pngcmp.diff(pngcmp.load_rgba(t), exp) is None)
-    # 5. hard link: must not be written through? (documented only: no check, reported in evidence)
+    # 5. hard link: documented limit, written through (shared inode overwritten in place)
+    out = os.path.join(d, "o5")
+    os.makedirs(out)
+    other = os.path.join(d, "other_name")
+    open(other, "wb").write(b"known content" * 10)
+    t = os.path.join(out, name)
+    os.link(other, t)
+    ino = os.stat(other).st_ino
+    r = run(b, ["-o", out, p], d)
+    so, st = os.stat(other), os.stat(t)
+    check("T-0020 %s: hard link at output name: written through, same valid PNG under both names" % tag,
+          r is not None and r.returncode == 0 and so.st_ino == st.st_ino == ino
+          and so.st_nlink == 2 and st.st_nlink == 2
+          and not os.path.islink(t) and open(other, "rb").read() == open(t, "rb").read()
+          and pngcmp.diff(pngcmp.load_rgba(other), exp) is None
+          and pngcmp.diff(pngcmp.load_rgba(t), exp) is None,
+          "" if r is None else "rc=%d nlink=%d" % (r.returncode, st.st_nlink))
+    # 6. -o directory is itself a symlink: followed, files land in the target
+    real = os.path.join(d, "realdir")
+    os.makedirs(real)
+    lnk = os.path.join(d, "outlink")
+    os.symlink(real, lnk)
+    r = run(b, ["-o", lnk, p], d)
+    g = pngs_of(real)
+    check("T-0020 %s: symlinked -o directory: PNG in link target, link still a symlink" % tag,
+          r is not None and r.returncode == 0 and os.path.islink(lnk)
+          and os.readlink(lnk) == real and len(g) == 1 and os.path.basename(g[0]) == name
+          and pngcmp.diff(pngcmp.load_rgba(g[0]), exp) is None,
+          "" if r is None else "rc=%d files=%r" % (r.returncode, g))
 
 
 def main():
