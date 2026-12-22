@@ -1,0 +1,24 @@
+{
+  "id": "T-0029",
+  "title": "Lower PNG_LIMIT default in src/png_out.h from 100000 to 10000",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: change the default `#define PNG_LIMIT 100000ul` in src/png_out.h to 10000ul and its comment if it names the value; nothing else. Out: all other code, tests, SPEC.md. Must not start before spec proposal P-0011 is applied; read SPEC.md section 5 (global output limits) first.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "grep of src/ shows PNG_LIMIT defined once, under #ifndef, with value 10000ul; no other file in src/ changes (git diff --stat shows only src/png_out.h).",
+    "Release build and scripts/check.sh pass; a build with -DPNG_LIMIT=5 still overrides the default (same behaviour as before).",
+    "The value matches SPEC.md section 5 as applied (10000); no getenv/argv path for the limit is added."
+  ],
+  "audit_required": true,
+  "created": "2026-12-22T00:58:06Z",
+  "updated": "2026-12-22T00:58:06Z",
+  "history": [
+    {
+      "at": "2026-12-22T00:58:06Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

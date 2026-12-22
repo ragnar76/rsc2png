@@ -14,7 +14,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-22T00:11:46Z",
+  "updated": "2026-12-22T00:58:06Z",
   "amendments": [
     {
       "n": 1,
@@ -33,6 +33,12 @@
       "at": "2026-12-22T00:11:46Z",
       "kind": "criterion",
       "text": "Cut in the middle of a chain: a G_CICON with entries having selected images, run with a lowered -DPNG_LIMIT=N (and again with a lowered -DMAX_PIXELS) so that the cut falls between the normal and the _sel PNG of one entry: exactly the PNGs before the cut exist, one message, non-zero exit, no PNG of later entries or objects; also a chain with an entry of more than 8 planes in the middle is covered by T-0009 and not repeated here."
+    },
+    {
+      "n": 4,
+      "at": "2026-12-22T00:58:06Z",
+      "kind": "clarification",
+      "text": "A4: after P-0011 is applied the released PNG_LIMIT is 10000 (was 100000), set by the implementer ticket that changes the default in src/png_out.h. Cases use a lowered -DPNG_LIMIT=N as before; add one check that the default build (no override) stops at exactly 10000 PNGs with one message and non-zero exit, e.g. a hand-built file of 10001 tiny G_IMAGE objects (well under MAX_PIXELS), and exits 0 with exactly 10000. No test currently hard-codes 100000 as the limit (tests/test_png_out.py lines 166-167 use a 100000-char stem, unrelated)."
     }
   ],
   "history": [
@@ -52,6 +58,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 criterion"
+    },
+    {
+      "at": "2026-12-22T00:58:06Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A4 clarification"
     }
   ]
 }

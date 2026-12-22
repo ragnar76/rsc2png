@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T00:11:46Z",
+  "updated": "2026-12-22T00:58:06Z",
   "amendments": [
     {
       "n": 1,
@@ -29,6 +29,12 @@
       "at": "2026-12-22T00:11:46Z",
       "kind": "clarification",
       "text": "A2 (after P-0008; do not start before it is applied): criterion 1 no longer depends on T-0012 (16/24/32 bit dropped, T-0012 to be withdrawn by the owner); it builds on T-0006, T-0007, T-0010, T-0011, T-0013, T-0025. If a real file has a CICON entry with more than 8 planes the expected count excludes it and the exit code is non-zero; tests/count_objects.py must count entries with more than 8 planes separately (stated in evidence) and no real file is known to have one."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-22T00:58:06Z",
+      "kind": "criterion",
+      "text": "PNG_LIMIT recheck (SPEC section 11, open point after P-0011): for every colour icon file in rsrc/ count the PNGs the tool would write (every chain entry, normal and _sel) and record the counts in evidence with the largest one named; state whether it is below 10000. If any real file would exceed 10000, report it to the lead as a blocker for the owner (PNG_LIMIT must be raised again)."
     }
   ],
   "history": [
@@ -48,6 +54,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A2 clarification"
+    },
+    {
+      "at": "2026-12-22T00:58:06Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 criterion"
     }
   ]
 }

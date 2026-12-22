@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T00:32:15Z",
+  "updated": "2026-12-22T00:58:06Z",
   "amendments": [
     {
       "n": 1,
@@ -28,6 +28,12 @@
       "at": "2026-12-22T00:32:15Z",
       "kind": "clarification",
       "text": "A2 (after P-0009): add the row AC-9 (palette option, T-0026/T-0027/T-0028, T-0016 per-palette references) and the --help/option mention in AC-8; list the open points 'affected plane counts' and 'pen versus register' and the unverified origin/licence of the palettes (SPEC section 11) as open with their reason."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-22T00:58:06Z",
+      "kind": "clarification",
+      "text": "A2: PNG_LIMIT is 10000 after P-0011 (not 100000); list that value in the limits row, and the open point that real colour icon files must be counted against it (T-0015)."
     }
   ],
   "history": [
@@ -47,6 +53,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A2 clarification"
+    },
+    {
+      "at": "2026-12-22T00:58:06Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 clarification"
     }
   ]
 }
