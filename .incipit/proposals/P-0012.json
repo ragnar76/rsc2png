@@ -1,6 +1,6 @@
 {
   "id": "P-0012",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-22T01:17:45Z",
   "reason": "Owner decision (palette follow-ups from T-0026/T-0027 audit and test notes): (a) rounding rule of the embedded palettes incl. the 9 tie values, (b) left-to-right argument processing, (c) option value forms. No other change.",
   "edits": [
@@ -16,5 +16,6 @@
       "old": "`--help` names the option and both values; `--version` is unchanged.",
       "new": "`--help` names the option and both values; `--version` is unchanged. Arguments are processed left to right; the first `--help`, `--version` or argument error ends parsing (so `--pal foo --help` is an argument error with exit code 2, and `--help --pal foo` prints the help with exit code 0; the same as for `-o`)."
     }
-  ]
+  ],
+  "decided": "2026-12-22T01:33:21Z"
 }
