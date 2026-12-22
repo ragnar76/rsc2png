@@ -17,7 +17,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T17:35:38Z",
+  "updated": "2026-12-22T17:35:55Z",
   "amendments": [
     {
       "n": 1,
@@ -63,6 +63,12 @@
       "detail": "All 7 criteria and A1 met by reading; expected values from spec/generator; stubs plausible; check.sh +3 stages only.",
       "evidence": ".incipit/evidence/T-0028-audit.md",
       "sha256": "6e8c12aa057fb63b0c2752a5badfe9c8c4ba10af5e2eba642b37d64ff072cfab"
+    },
+    {
+      "at": "2026-12-22T17:35:55Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Auditor notes: (1) unknown-value message does not name the bad value (SPEC line 53 requires only message, usage text, exit 2); (2) error cases assert non-empty stderr but not the usage text that SPEC line 53 also mentions - minor gap, candidate for a later tester ticket or T-0036-style cleanup."
     }
   ]
 }
