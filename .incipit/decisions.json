@@ -504,5 +504,11 @@
     "at": "2026-12-22T16:56:36Z",
     "kind": "note",
     "text": "Architect filed P-0015: colour icons (G_CICON normal and _sel) transparent pixel (mask bit 0) = (0,0,0,0); one sentence inserted in SPEC section 5 line 57. No conflicts in docs/tests; no tickets needed. Owner to apply: ~/.incipit/bin/incipit spec apply P-0015 and commit SPEC.md. T-0030 tester build running."
+  },
+  {
+    "id": "D-0084",
+    "at": "2026-12-22T17:05:26Z",
+    "kind": "note",
+    "text": "T-0030 closed (receipt 6dff77b, close commit 8c7cc8a): permanent palette test + check.sh stage palette (28 stages). 27 tickets closed. Open (9, all tester): T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024, T-0028, T-0036. Owner still to apply P-0015 and commit SPEC.md; proposed next: T-0028, then T-0036, T-0017, T-0020, T-0023, T-0024; T-0018 after T-0017; T-0016 after pen-mapping answer; T-0019 last."
   }
 ]

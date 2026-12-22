@@ -51,6 +51,9 @@ stage chainmut 1 python3 -I tests/test_chain.py --mutants
 stage cparse "$b" python3 -I tests/test_cparse.py
 stage cparsesan "$b" python3 -I tests/test_cparse.py --san
 stage cparsemut 1 python3 -I tests/test_cparse.py --selftest
+stage palopt "$b" python3 -I tests/test_palopt.py
+stage paloptsan "$b" python3 -I tests/test_palopt.py --san
+stage paloptself "$b" python3 -I tests/test_palopt.py --selftest
 stage realfiles "$b" python3 -I tests/check_real.py
 stage realmut "$b" python3 -I tests/check_real.py --mutate
 stage realself "$b" python3 -I tests/check_real.py --selftest
