@@ -1,7 +1,7 @@
 {
   "id": "T-0034",
   "title": "Tests: no-PNG exit code (F1) and repeated plane count in a chain (F3), with mutant proof",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: new tests (extend tests/test_cicon.py or a small new file) with a stage in scripts/check.sh for the product behaviour of T-0032 (F1, L1) and T-0033 (F3), using generator files of tests/rscgen_cicon.py. Out: parser tests (T-0031), limit tests (T-0024, which keeps L1's limit behaviour), palette (T-0028/T-0030), real files, any src/ change. Start only after T-0032 and T-0033 are closed and P-0014 is applied; also tightens the loose over-8-planes message check of tests/test_cicon.py (T-0011 follow-up F4) to the fixed product text.",
@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T10:55:36Z",
-  "updated": "2026-12-22T12:49:05Z",
+  "updated": "2026-12-22T12:49:08Z",
   "amendments": [
     {
       "n": 1,
@@ -31,6 +31,18 @@
       "text": "A2 (wording corrections after the closing of T-0032 and T-0033, owner confirmed; the closed tickets cannot be amended, this text is the reading to test against): (a) T-0033 criterion 2, 'content of its PNG equals the single-entry case', is imprecise because the generator sizes a chain by its deepest entry. Correct reading: the PNG of the first entry with a given plane count equals the PNG of the same chain without the repeated entries, e.g. chain [4,8,4,8] gives for entries 1 and 2 the same PNGs as chain [4,8], and [4,4] gives the same PNG as single(4). Criterion 2 of this ticket (pixel-exact against the generator grid) already agrees; do not compare against a single-entry file of a different chain depth. (b) T-0032 criterion 4, 'png_out_reserve of an image is called before build_lut and make_path', is imprecise. Correct reading (test and audit PASS of T-0032): png_out_reserve runs before build_lut and before any allocation or decode, and after make_path (its message needs the path); SPEC section 5 says 'before the RGBA buffer is allocated or the image is decoded'. No check of this ticket may demand reserve-before-make_path. Neither this ticket nor T-0024 demands the old literal wording. For further case ideas see the tester comment of 2026-12-22T12:28:12Z on T-0033 (cases incl. [17 planes,1] and [33 planes,1,1], which alone catch the 'invalid entries also set the bit' mutant) and the comment of 2026-12-22T11:47:48Z on T-0032 (stop.rsc case with -DPNG_LIMIT=1)."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T12:49:08Z",
+    "commit": "8755987145f9984bbc9858b50206e2d428e10102",
+    "tree_clean": "yes",
+    "ticket_sha256": "65407a94a8b0d1f1011dced89c6e0cf1cc5003a153474738678ad825dc783a01",
+    "verdict_at": "2026-12-22T12:41:37Z",
+    "verdict_evidence": ".incipit/evidence/T-0034-test.md",
+    "verdict_sha256": "a0f49893e8d5284b124ce36166f66a66aadf83a5e6c38633a100dcdaed0c2731",
+    "audit_at": "2026-12-22T12:43:16Z",
+    "audit_evidence": ".incipit/evidence/T-0034-audit.md",
+    "audit_sha256": "cf6e83c1d78bb5301e29b9e79d7361e84495abb2a6d69e6a20928b97fe9c70bc"
+  },
   "history": [
     {
       "at": "2026-12-22T10:55:36Z",
@@ -80,6 +92,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Audit notes: (1) cosmetic, low: empty 'twins' comment in cases() and no-op 'tw = [...]' copy in mutants() of tests/test_chain.py, optional clean-up later; (2) auditor confirmed weaknesses of tests/check_real.py (lines 200-206/244, 385-391): (a) realmut count mismatch should fail, (b) realself partial skip should be SKIPPED; ticketed as T-0036 (P3); (3) residual oracle risk: same author wrote spec reading and oracle (single point of interpretation); (4) mutants 2, 4, 8 caught by only 1 or 2 cases each, adequate per audit (single-point bugs with dedicated cases); (5) pass counts, mutant counts, stub results, 27 stages and runtime were not re-run by the auditor."
+    },
+    {
+      "at": "2026-12-22T12:49:08Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
