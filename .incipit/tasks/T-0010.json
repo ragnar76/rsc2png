@@ -1,7 +1,7 @@
 {
   "id": "T-0010",
   "title": "CICONBLK / CICON parsing with bounds checks and cycle-safe chain",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon.c/.h parsing of the variable-size CICONBLK (ICONBLK + extension) and its chain of CICON entries (planes, colour data, mask, selected data/mask), every offset and size bounds-checked, chain walk bounded by entry count and visited-offset check, 9-15 planes rejected. Out: pixel decoding and PNG output. Builds on docs/research/colour-icons.md (to be written by the researcher before this ticket starts), T-0004.",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T01:39:09Z",
+  "updated": "2026-12-22T09:30:26Z",
   "amendments": [
     {
       "n": 1,
@@ -89,6 +89,22 @@
       "at": "2026-12-22T01:39:09Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T09:28:57Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 8 criteria checked; check.sh red stages (cicon, ciconsan, realfiles) identical to parent, caused by T-0011 and check_real.py; audit and security pending",
+      "evidence": ".incipit/evidence/T-0010-test.md",
+      "sha256": "51268c25f66d64f84af07f3d5ffb4904ce64ad201c0bf4f6c218abbb63d9dfad"
+    },
+    {
+      "at": "2026-12-22T09:30:26Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Spec-conformant; notes: criterion 2 wording (no pointer chain), entry cap 256 not in SPEC, colour icon table fault class, criterion 6 reading for owner.",
+      "evidence": ".incipit/evidence/T-0010-audit.md",
+      "sha256": "2bad85d05b40cde548b24a15f7f06271859a686e3f5d825a94655ae7025a7f89"
     }
   ]
 }
