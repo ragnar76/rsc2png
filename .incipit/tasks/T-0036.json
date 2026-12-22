@@ -18,7 +18,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T12:47:30Z",
-  "updated": "2026-12-22T17:59:25Z",
+  "updated": "2026-12-22T17:59:43Z",
   "history": [
     {
       "at": "2026-12-22T12:47:30Z",
@@ -56,6 +56,12 @@
       "detail": "All 8 criteria met by code read; python not run by auditor",
       "evidence": ".incipit/evidence/T-0036-audit.md",
       "sha256": "538b5b1dd0cb789821a69ca0453d0de1009f2b152321de77fcbcfcfc84411e50"
+    },
+    {
+      "at": "2026-12-22T17:59:43Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Auditor note: drop1 selftest case sees only 1 failure in 30 runs (enough for detection, thinly sized); the 1157 in criterion 3 came from a larger T-0015 run, default-size seed 7 gives 312 comparable cases with 0 differences."
     }
   ]
 }
