@@ -1,7 +1,7 @@
 {
   "id": "T-0008",
   "title": "check.sh: sanitizer build, timeouts and lint integration",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: scripts/check.sh, scripts/build.sh, scripts/lint.sh and Makefile target(s) as far as the tester may write them: ASan+UBSan build of the product, all runs of tests/run_tests.py also against that binary, a hard timeout per product invocation, cppcheck/clang/gcc -fanalyzer lint as a failing stage with a stage summary and clear SKIPPED messages for missing tools. Out: product code (Makefile edits, if outside tester paths, are requested from the implementer in a comment).",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T00:39:28Z",
+  "updated": "2026-12-22T00:39:50Z",
   "amendments": [
     {
       "n": 1,
@@ -48,6 +48,18 @@
       "text": "scripts/check.sh gains a stage cross (name free) that compiles every src/*.c with m68k-atari-mint-gcc -std=c99 -Wall -Wextra -Werror (-c or -fsyntax-only is enough; no -Wpedantic, that compiler does not know it; libpng headers from /usr/m68k-atari-mint). If the compiler is not found the stage prints SKIPPED with an explicit message naming the missing tool and does not fail. Must not be started to be closed before T-0021 is closed: until then the stage legitimately fails on png_out.c (lstat); evidence shows the stage failing against the pre-T-0021 tree or a scratch copy with the lstat call re-introduced, passing on the current tree, and failing when a deliberate warning is added to a scratch copy (scratch removed). Same summary format as the other stages. (added A5)"
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T00:39:50Z",
+    "commit": "7a1866590a93c153924cebadd0395b668b12ac55",
+    "tree_clean": "no",
+    "ticket_sha256": "c59420c48464e555ccefef7592b07c135e99aea5d348fc4649c45395bdd95c2f",
+    "verdict_at": "2026-12-22T00:38:06Z",
+    "verdict_evidence": ".incipit/evidence/T-0008-test.md",
+    "verdict_sha256": "98ba731d1ca6c782c668977ce3c61696bf143e05be3abcb6b5d6974d94c0d976",
+    "audit_at": "2026-12-22T00:39:28Z",
+    "audit_evidence": ".incipit/evidence/T-0008-audit.md",
+    "audit_sha256": "a63a50b02f5a8e8eec86da9ff3e2cb293827048da1271aadc308b7d90b1feead"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -103,6 +115,11 @@
       "detail": "PASS with notes: test_png_out.py has no timeout; broken PENDING -> 77 is SKIPPED, not fail",
       "evidence": ".incipit/evidence/T-0008-audit.md",
       "sha256": "a63a50b02f5a8e8eec86da9ff3e2cb293827048da1271aadc308b7d90b1feead"
+    },
+    {
+      "at": "2026-12-22T00:39:50Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
