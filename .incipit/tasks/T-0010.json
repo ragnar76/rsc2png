@@ -1,7 +1,7 @@
 {
   "id": "T-0010",
   "title": "CICONBLK / CICON parsing with bounds checks and cycle-safe chain",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon.c/.h parsing of the variable-size CICONBLK (ICONBLK + extension) and its chain of CICON entries (planes, colour data, mask, selected data/mask), every offset and size bounds-checked, chain walk bounded by entry count and visited-offset check, 9-15 planes rejected. Out: pixel decoding and PNG output. Builds on docs/research/colour-icons.md (to be written by the researcher before this ticket starts), T-0004.",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T09:31:19Z",
+  "updated": "2026-12-22T09:31:22Z",
   "amendments": [
     {
       "n": 1,
@@ -50,6 +50,21 @@
       "text": "A5 (after P-0008; do not start before it is applied): 16/24/32 bit colour icons are dropped. In criterion 4 read: any plane count above 8 (9..15, 16, 24, 32) is an object-level defect of that chain entry, with a message and non-zero exit; planes 0 is an error too; there is no 'valid true colour' exception. The entry size is computed from num_planes with overflow-safe arithmetic so the chain can be followed when it lies inside the file; the other entries and objects remain exported."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T09:31:22Z",
+    "commit": "c87c72d1932dcafa11d8ed59a05ff70a8e9e4af3",
+    "tree_clean": "yes",
+    "ticket_sha256": "c912528578ae4281ca6dd368020da10b9041020d18e633b3627af1c9e1ef6499",
+    "verdict_at": "2026-12-22T09:28:57Z",
+    "verdict_evidence": ".incipit/evidence/T-0010-test.md",
+    "verdict_sha256": "51268c25f66d64f84af07f3d5ffb4904ce64ad201c0bf4f6c218abbb63d9dfad",
+    "audit_at": "2026-12-22T09:30:26Z",
+    "audit_evidence": ".incipit/evidence/T-0010-audit.md",
+    "audit_sha256": "2bad85d05b40cde548b24a15f7f06271859a686e3f5d825a94655ae7025a7f89",
+    "security_at": "2026-12-22T09:30:45Z",
+    "security_evidence": ".incipit/evidence/T-0010-security.md",
+    "security_sha256": "fa13aa57e982be625db0d124f49e1bb454f391da0ab548d48dd5ce87664ef00d"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -119,6 +134,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Non-blocking: (1) no pointer chain in format: crit 2 should read 'count larger than data present gives message+non-zero exit, no hang; next_res ignored' (same T-0009 crit 3); (2) CICON_MAX_ENTRIES=256 is implementer's own cap, not in SPEC: spec proposal advised next to FREEIMAGE_MAX; (3) missing/faulty colour-icon table or extension array skips each G_CICON object (object-level); SPEC s5 silent whether file-level: owner/architect confirm; (4) sel_mask long 0 uses normal mask extent; slot bytes skipped when sel_data non-zero; SPEC silent on their meaning: T-0011 decides; (5) crit 6 'check.sh clean' read as 'no new red stage': cicon, ciconsan (T-0011), realfiles (T-0011; check_real.py demands exit 0 for thgtxt*: T-0015) are red; (6) later-object message 'ob_spec is not an index of the colour icon table' after a broken record is misleading; (7) security low: regression test with entry count 0xFFFFFFFF and short file would pin record_end forward progress; permanent --list-objects parser test recommended as small tester ticket (driver in .incipit/evidence not run by check.sh); (8) guarantees T-0011 may rely on (security evidence item 8), must not rely on (item 9)."
+    },
+    {
+      "at": "2026-12-22T09:31:22Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
