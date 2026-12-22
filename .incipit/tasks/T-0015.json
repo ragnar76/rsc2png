@@ -1,7 +1,7 @@
 {
   "id": "T-0015",
   "title": "Real-file runs on rsrc/: AC-1 counts and AC-6 robustness",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/check_real.py so that for all 34 files in rsrc/ the product's PNG count equals the count from tests/count_objects.py (T-0014); object-less thgtxt*.rsc files expect message and non-zero exit; every file also runs under the ASan/UBSan binary with timeout 10 s; AC-6 mutation runs (truncation at several lengths, byte flips with fixed seed) on a subset of real files. Out: frozen PNGs.",
@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T11:22:43Z",
+  "updated": "2026-12-22T11:22:46Z",
   "amendments": [
     {
       "n": 1,
@@ -43,6 +43,18 @@
       "text": "A4 (after the T-0014 audit): T-0014 already delivered and must stay green: tests/check_real.py compares the product's PNG count with count_png()['total'] (tests/count_objects.py), expects message + non-zero exit + no PNG for the six rsrc/thgtxt* files, stage realfiles is green on all 34 files, sum of totals 3017, largest icons/big 780 against PNG_LIMIT 10000. Criteria 2, 7 and 8 are therefore mostly satisfied; T-0015 does not redo the oracle but keeps: (a) criterion 3: ASan/UBSan runs of every real file with timeout 10 s (check_real runs only build/rsc2png with 60 s today); (b) criterion 4: AC-6 mutation runs (deterministic seed, truncations and byte flips; exit 0 or non-zero with message on stderr, never a signal or timeout; seed and counts logged); (c) criterion 5 and 7 stub/scratch-copy proofs: a stub exiting 0 without output must fail both the PNG-count files and the thgtxt files; (d) criteria 2 and 8: the 34-file table and the PNG_LIMIT statement in evidence (take the data from the T-0014 evidence and re-measure, do not just copy); (e) criterion 6: no reliance on PNG file names. Faulty mutated files: count_png raises CountError on object-level faults. check_real must treat a CountError of the oracle on a MUTATED file as 'no expectation': only the robustness rule applies (never a signal or timeout; a message on stderr whenever the exit is non-zero). On the unmutated 34 files a CountError remains a test failure. The state 'realfiles green' on the 34 unmutated files must stay green."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T11:22:46Z",
+    "commit": "35f3f187b428697ec3984a728a8d137e36f50c1a",
+    "tree_clean": "yes",
+    "ticket_sha256": "b6e234ef00e93b1bf9e2e1a14122151a547cd3fdeb7d9752e9e20a852acb74c9",
+    "verdict_at": "2026-12-22T11:20:48Z",
+    "verdict_evidence": ".incipit/evidence/T-0015-test.md",
+    "verdict_sha256": "26055c26026cf369273ae2e73446666f1de7649ff7acbc997f8ac23ad741d095",
+    "audit_at": "2026-12-22T11:22:13Z",
+    "audit_evidence": ".incipit/evidence/T-0015-audit.md",
+    "audit_sha256": "26af36bef3d2d53115bd31ace7ee05ed00a29a5ee0396a16d75c6c6d36222767"
+  },
   "history": [
     {
       "at": "2026-12-21T00:15:29Z",
@@ -104,6 +116,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Follow-ups from audit (non-blocking, no change now): (1) realmut: a PNG count difference on a countable mutated file with exit 0 is only INFO (0 differing today); make it a failure (small tester ticket). (2) realself without rsrc/ or sanitizer binary prints 'e2e stub proofs skipped' but exits 0; should exit 77/SKIPPED. (3) mutation hooks REAL_CHECK_MUTANT live in production check_real.py, env never set by check.sh. (4) broad 'except Exception' around oracle could hide an oracle bug. (5) SKIPPED path with rsrc/ missing only read, not run. (6) PNG_LIMIT: largest real file icons/big 780 < 10000, no blocker."
+    },
+    {
+      "at": "2026-12-22T11:22:46Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
