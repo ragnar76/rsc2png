@@ -1,7 +1,7 @@
 {
   "id": "T-0009",
   "title": "Test generators: colour icons (1-8 planes, 16/24/32 bit), chains and CICON faults",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: extend tests/rscgen.py with G_CICON files: CICONBLK with ICONBLK part, chain of CICON entries of several depths, planes 1..8 (with and without selected variant), 16, 24 and 32 bit true colour, data/mask layout per docs/research/colour-icons.md (to be written by the researcher before this ticket starts), 9-15 plane files, and faulty chains (cyclic, next pointer out of file, planes 0, size overflow, truncated data); run_tests.py cases with expected grids/alpha and AC-6 cases. Which chain entry is exported is fixed in SPEC section 5 after P-0001; cases assert only what that text says. Out: product code.",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T09:22:39Z",
+  "updated": "2026-12-22T09:22:43Z",
   "amendments": [
     {
       "n": 1,
@@ -66,6 +66,18 @@
       "text": "A8 (after P-0010; replaces the plane-count limits of A7; do not start before P-0010 is applied): the palette option affects colour icons with 1 to 8 planes. Expected grids per palette (gem and nvdi) are required for planes 1..8, not only 8: for 1 to 4 planes use pixel values whose pens lie in pens 0-15 where gem.pal and nvdi.pal differ (pens 5, 7, 8-15; identical are 0, 1, 2, 3, 4, 6), plus a control grid with identical pens. Planes 5 to 7: pick pens that differ in 0-15 or 16-255. The pixel-to-pen mapping is an open point of SPEC section 11 (hardware register order per colour-icons.md section 5 for 1, 2 and 4 planes; no source rule for 3 and 5 to 7 planes; for 8 planes VDI pen = pixel versus pen = pixel + 1): the generator must keep the mapping in ONE documented table or function, marked as provisional, so that it can be changed in one place; do not invent a rule for 3 and 5 to 7 planes without recording it as an assumption in the evidence."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T09:22:43Z",
+    "commit": "9775bca71bd5e03c0e1dc0648580652ea2d74d92",
+    "tree_clean": "yes",
+    "ticket_sha256": "b99443ba9b405376909fb2ff38a99316b5c4c158649753ad1ef82642f1eaecc2",
+    "verdict_at": "2026-12-22T01:32:00Z",
+    "verdict_evidence": ".incipit/evidence/T-0009-test.md",
+    "verdict_sha256": "91d6f7001a493d4478cf0d30dffb70788933576e0970821ab3d9627617feb357",
+    "audit_at": "2026-12-22T01:33:50Z",
+    "audit_evidence": ".incipit/evidence/T-0009-audit.md",
+    "audit_sha256": "bd13c47352e682ff4b16c327d73d4573cba4a62d79d7faf568aa98249eb5cd6e"
+  },
   "history": [
     {
       "at": "2026-12-21T00:09:16Z",
@@ -133,6 +145,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor non-blocking points: (1) cyclic chain: format has no next pointer, chain walked by count; two case kinds (count larger than file: error; consistent count: safe only); (2) A8: 1 and 2 plane icons show no palette difference under the provisional mapping (pens 0-3 equal in both palettes); (3) provisional pixel-to-pen mapping and plane layout live only in tests/cicon_map.py; (4) over-8-planes message check is loose until T-0011 fixes the message text, tighten then; (5) selected-mask encoding (sel_mask long 0, normal mask bytes in the slot) is an assumption."
+    },
+    {
+      "at": "2026-12-22T09:22:43Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
