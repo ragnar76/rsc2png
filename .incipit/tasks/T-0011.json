@@ -1,7 +1,7 @@
 {
   "id": "T-0011",
   "title": "Colour icon export, 1-8 planes: normal and _sel images for every chain entry",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon_export.c/.h (or equivalent) decoding colour data of 1..8 planes (planar format and VDI palette per docs/research/colour-icons.md) to RGBA with alpha from the mask, and writing one PNG per chain entry (cicon_<N>bit) plus one per entry with a selected image (cicon_<N>bit_sel, selected mask else normal mask); wiring into main for G_CICON objects. Out: 16/24/32 bit (separate ticket), parsing (T-0010), PNG writer (T-0003).",
@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T10:33:06Z",
+  "updated": "2026-12-22T10:41:52Z",
   "amendments": [
     {
       "n": 1,
@@ -133,6 +133,22 @@
       "at": "2026-12-22T10:33:06Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T10:40:16Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All 10 criteria pass; realfiles red only for T-0015 reasons (check expectation counts objects, product count verified correct). Findings F1-F5 in evidence. Audit and security review pending.",
+      "evidence": ".incipit/evidence/T-0011-test.md",
+      "sha256": "3bfd03909eb1ec344ea7351464ee49e04ebd57745699d1d1889130bb7fbfd9f2"
+    },
+    {
+      "at": "2026-12-22T10:41:52Z",
+      "role": "security",
+      "action": "security:PASS",
+      "detail": "No high/medium; L1 low: work after sticky refusal not stopped",
+      "evidence": ".incipit/evidence/T-0011-security.md",
+      "sha256": "103da48646e3e25d776019b4b9fe502b00774089ddc2d719084e709567385570"
     }
   ]
 }
