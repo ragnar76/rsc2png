@@ -15,13 +15,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T00:11:46Z",
+  "updated": "2026-12-22T00:32:15Z",
   "amendments": [
     {
       "n": 1,
       "at": "2026-12-22T00:11:46Z",
       "kind": "clarification",
       "text": "A1 (after P-0008): the AC-3 row says colour icons with 1 to 8 planes only; list the new limits (PNG_LIMIT, MAX_PIXELS, FREEIMAGE_MAX, T-0024/T-0025), the more-than-8-plane defect, and drop T-0012 from every row (to be withdrawn by the owner). docs/test-plan.md line for AC-3 currently names 16/24/32 bit and must change."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-22T00:32:15Z",
+      "kind": "clarification",
+      "text": "A2 (after P-0009): add the row AC-9 (palette option, T-0026/T-0027/T-0028, T-0016 per-palette references) and the --help/option mention in AC-8; list the open points 'affected plane counts' and 'pen versus register' and the unverified origin/licence of the palettes (SPEC section 11) as open with their reason."
     }
   ],
   "history": [
@@ -35,6 +41,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 clarification"
+    },
+    {
+      "at": "2026-12-22T00:32:15Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A2 clarification"
     }
   ]
 }

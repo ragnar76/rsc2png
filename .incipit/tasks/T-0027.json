@@ -1,0 +1,27 @@
+{
+  "id": "T-0027",
+  "title": "Embedded 8-plane palettes gem and nvdi: src/palette.c with lookup function",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: src/palette.c and the lookup declaration in src/palette.h: two const tables of 256 entries (the Atari TOS palette gem and the NVDI palette nvdi), RGB 0..255, and `palette_lookup(enum pal_id, unsigned pen, unsigned char rgb[3])` (or equivalent) that returns non-zero for an out-of-range pen or pal id. Values only from the confirmed tables of docs/research/palettes-8plane.md. Out: colour export (T-0011), option parsing (CLI ticket), any reading of .pal files at run time.",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Start condition, stop if not met: P-0009 is applied to SPEC.md, and docs/research/palettes-8plane.md contains both 256-entry tables marked CONFIRMED (the researcher's completed version, derived from the owner's dump docs/research/palettes-8plane-dump.txt) including the rounding rule from 0..1000 to 0..255 and the answer on pen order. If the tables are not marked confirmed, report BLOCKED; do not take values from the raw dump on your own or from memory.",
+    "src/palette.c holds exactly two tables of 256 x 3 bytes as static const arrays (no run-time file access, no malloc); every entry equals the confirmed table of the research note; a script or the tester's check compares all 2 x 256 entries to the note (evidence lists the comparison command).",
+    "palette_lookup returns 0 and the entry for pen 0..255 of both ids; returns non-zero without writing for pen >= 256 or an unknown pal id; byte accessors only, no struct overlay.",
+    "Palette data is not copied from ref/ (LGPL) or from legacy/; the file header comment names the source as the owner-supplied palette files and states origin/licence as undetermined per SPEC.md section 11.",
+    "Functions are small (cppcheck 'Limiting analysis of branches' must not appear); builds warning-free with -std=c99 -Wall -Wextra -Werror under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean; the tables add no run-time cost on startup."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-22T00:32:04Z",
+  "updated": "2026-12-22T00:32:04Z",
+  "history": [
+    {
+      "at": "2026-12-22T00:32:04Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "T-0026",
+  "title": "CLI option --pal/-p: parsing, usage text, argument errors, enum passed on",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "In: src/main.c (and a new src/palette.h holding only enum pal_id { PAL_GEM = 0, PAL_NVDI }) parse `--pal NAME` and `-p NAME`, store the choice in the options struct handed to the exporters (no palette data, no colour export yet), usage and --help text. Out: palette tables and lookup (separate ticket), colour export (T-0011), tests beyond what the build and a shell smoke run show (tester ticket).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Do not start before P-0009 is applied to SPEC.md (check section 5 'Command line' and AC-9).",
+    "rsc2png --pal gem f.rsc, -p gem, --pal nvdi, -p nvdi are accepted and set PAL_GEM / PAL_NVDI in the options struct; without the option the value is PAL_GEM; given twice, the last one wins (e.g. -p nvdi --pal gem gives PAL_GEM), no message.",
+    "An unknown value (e.g. `--pal foo`, `--pal GEM`, `--pal /x/gem.pal`, empty string), a missing value (`--pal` or `-p` as last argument, or `--pal` directly followed by the input file so that the file name is taken as value and no input remains) each print a message and the usage text to stderr, exit with code 2, and write no PNG (AC-7), checked by shell invocation.",
+    "--help (stdout, exit 0) names `--pal`, `-p` and both values gem and nvdi; --version output is byte-identical to before (AC-8).",
+    "The option on an input file without colour icons (e.g. a mono-only .rsc) changes neither output files nor exit code nor stderr compared with a run without the option.",
+    "Option parsing is a small function of its own (cppcheck 'Limiting analysis of branches' must not appear); value comparison is an exact string compare against the two names; no path, no file is opened for the option.",
+    "Builds warning-free with -std=c99 -Wall -Wextra -Werror under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean; existing CLI behaviour of T-0001 (acceptance 3, 4, 5) is unchanged."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-22T00:32:04Z",
+  "updated": "2026-12-22T00:32:04Z",
+  "history": [
+    {
+      "at": "2026-12-22T00:32:04Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

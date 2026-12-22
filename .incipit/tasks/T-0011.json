@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T00:11:46Z",
+  "updated": "2026-12-22T00:32:15Z",
   "amendments": [
     {
       "n": 1,
@@ -44,6 +44,18 @@
       "at": "2026-12-22T00:11:46Z",
       "kind": "criterion",
       "text": "Limit cut inside a chain: a build with -DPNG_LIMIT=N (and a run exceeding a lowered MAX_PIXELS) that cuts between the normal and the _sel PNG of one entry yields exactly the PNGs before the cut, one limit message, no further PNG of that or later entries or objects, exit non-zero (shown by a scratch build in evidence, together with the tester's T-0024 case)."
+    },
+    {
+      "n": 5,
+      "at": "2026-12-22T00:32:15Z",
+      "kind": "clarification",
+      "text": "A5 (after P-0009; do not start before it is applied and T-0026, T-0027 are closed): colour export takes the palette from palette_lookup (T-0027) with the pal_id from the options struct (T-0026); default PAL_GEM. Criterion 5 ('colours follow the VDI palette in colour-icons.md') is replaced by: pens follow the selected built-in palette for the plane counts that SPEC section 5 'Palette for colour icons' names as affected (8 planes at least; 1 to 7 planes only if the spec text says so after the researcher's result). Which pen number a pixel value means (VDI pen versus hardware register) is decided from docs/research/colour-icons.md and the researcher's completed note, not here. File names do not contain the palette. No palette tables are written in this ticket."
+    },
+    {
+      "n": 6,
+      "at": "2026-12-22T00:32:15Z",
+      "kind": "criterion",
+      "text": "With --pal gem, --pal nvdi and without the option, the 8-plane PNGs of a T-0009 generator file equal the generator grids mapped through the respective palette (default equals gem); the same file names for both values; palette_lookup failure is handled as an object-level defect (message, non-zero exit), never a read outside a table. (added A6, after P-0009)"
     }
   ],
   "history": [
@@ -69,6 +81,18 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 clarification, A4 criterion"
+    },
+    {
+      "at": "2026-12-22T00:32:15Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A5 clarification"
+    },
+    {
+      "at": "2026-12-22T00:32:15Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A6 criterion"
     }
   ]
 }

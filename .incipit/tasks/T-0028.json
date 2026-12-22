@@ -1,0 +1,28 @@
+{
+  "id": "T-0028",
+  "title": "Tests for the palette option: argument errors, default, both values, ignored without colour icons, help text",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: tests/ cases (shell or run_tests.py) for --pal/-p per SPEC AC-9 against the product built from the CLI ticket: argument errors with exit code 2, default equals gem, -p and --pal equivalent, last one wins, option on a mono-only file changes nothing, --help text, --version unchanged, output file names identical for both values. Pixel comparison of 8-plane files per palette is part of T-0016, not of this ticket. Out: product code.",
+  "spec_ref": "SPEC.md#3",
+  "acceptance": [
+    "Do not start before P-0009 is applied and the CLI ticket for --pal is implemented.",
+    "Cases assert exit code 2, a message on stderr and no PNG for: unknown value (`foo`, `GEM`, a path), `--pal` and `-p` as last argument, `--pal` followed directly by the input file name; each under timeout 10 s, no signal.",
+    "A mono-only synthetic file (T-0002 generator) run with no option, `-p gem`, `--pal nvdi` gives byte-identical PNGs (compared by tests/pngcmp.py or sha256), the same file names, the same exit code and the same stderr.",
+    "`-p nvdi --pal gem` and `--pal gem -p nvdi` both succeed (last one wins; the effect on 8-plane pixels is asserted in T-0016, here only exit code 0 and the file list).",
+    "--help output contains `--pal`, `-p`, `gem` and `nvdi`; --version output equals the pre-option text recorded in evidence.",
+    "A case with an 8-plane file (after T-0009/T-0011 exist) asserts that the set of file names with `--pal gem` equals the set with `--pal nvdi` (no palette suffix); if those tickets are not closed, the case reports PENDING with the reason, not PASS.",
+    "Cases fail against a stub binary that ignores the option (exit 0 for `--pal foo`), shown in evidence; the cases run inside scripts/check.sh's test stage."
+  ],
+  "audit_required": true,
+  "created": "2026-12-22T00:32:04Z",
+  "updated": "2026-12-22T00:32:04Z",
+  "history": [
+    {
+      "at": "2026-12-22T00:32:04Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

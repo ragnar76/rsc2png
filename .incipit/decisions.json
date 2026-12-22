@@ -305,5 +305,11 @@
     "at": "2026-12-22T00:18:00Z",
     "kind": "note",
     "text": "Owner idea (not yet a final decision): support both candidate palettes via CLI option --pal / -p instead of choosing one. Open details to settle: default palette, accepted values (gem, nvdi, maybe a file path), whether palette is embedded in source (licence of the .pal files unknown), effect on frozen reference PNGs and file names, effect on 1-7 plane icons. Needs spec proposal (CLI and output behaviour) after the researcher's palette analysis."
+  },
+  {
+    "id": "D-0051",
+    "at": "2026-12-22T00:25:58Z",
+    "kind": "decision",
+    "text": "Owner: option --pal / -p selects the 8-plane palette. Default (no option) = Atari TOS palette (gem). Accepted values only gem and nvdi, NO file path: the program embeds both palettes so users need no palette files. Output file names are NOT extended with the palette. Licence: owner has no source for the two .pal files but other open-source projects (e.g. FreeMiNT/XaAES) ship both palette files too; owner assumes they carry the licence of those projects; this is an unverified assumption (origin/licence of pal/gem.pal and pal/nvdi.pal not determined by researcher). Embedding needs the 256-entry tables (researcher blocked: needs a dump of pal/*.pal by the owner or tester). Pixel value to palette-entry mapping (VDI pen vs hardware register) still open."
   }
 ]
