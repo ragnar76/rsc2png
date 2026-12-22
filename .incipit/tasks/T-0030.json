@@ -1,7 +1,7 @@
 {
   "id": "T-0030",
   "title": "Permanent palette test: embedded tables against the dump, structure rules, lookup contract, mutant proof",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "tester",
   "scope": "In: a test tests/test_palette.py with a small C driver (compiled in the test like tests/png_out_driver.c is in tests/test_png_out.py) over src/palette.c, and a stage palette in scripts/check.sh. Out: colour generators (T-0009), option tests (T-0028), any change to src/; uses no pal/*.pal and no rsrc/, only docs/research/palettes-8plane-dump.txt, so it works from a clean checkout.",
@@ -18,12 +18,17 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T01:17:45Z",
-  "updated": "2026-12-22T01:17:45Z",
+  "updated": "2026-12-22T17:04:08Z",
   "history": [
     {
       "at": "2026-12-22T01:17:45Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T17:04:08Z",
+      "role": "tester",
+      "action": "status:in_progress"
     }
   ]
 }

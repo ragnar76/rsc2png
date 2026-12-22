@@ -492,5 +492,17 @@
     "at": "2026-12-22T12:28:22Z",
     "kind": "note",
     "text": "T-0031 closed (beede5a), T-0032 closed (c846128), T-0033 closed (57b78f5). F1 (no PNG written -> message + exit 1), L1 (loop stop after sticky refusal) and F3 (repeated plane count = entry-level defect) are implemented and verified. Pushed up to 57d0037. Open owner questions: (1) architect to reword T-0033 criterion 2 / T-0032 criterion 4 wording and ticket a colour-icon export user doc? (2) next tester ticket: proposal T-0034 (F1/F3 permanent cases; must include [17 planes,1] and [33 planes,1,1]) then T-0030, T-0028, T-0020, T-0023, T-0024, T-0017. T-0016 waits for the pixel-to-pen mapping decision on a real 8-plane file. Follow-ups bundle for T-0034: realmut count mismatch as failure, realself partial skip as SKIPPED."
+  },
+  {
+    "id": "D-0082",
+    "at": "2026-12-22T12:50:24Z",
+    "kind": "note",
+    "text": "T-0034 closed (83295a9), T-0035 closed (bb2311a): docs/colour-icon-export.md (owner committed c020b0d). T-0036 created (P3 tester: realmut count mismatch = failure; realself partial skip = SKIPPED/77). Open owner question: transparent colour-icon pixels are written (0,0,0,0) by the code, SPEC 57 gives (255,255,255,0) for mono only: spec proposal (0,0,0,0) recommended vs product change. Doc clean-up notes (palette labels wording, 'no exportable images' wording) recorded as T-0035 comment, no ticket. Open tickets: T-0016 (waits mapping decision), T-0017, T-0018, T-0019, T-0020, T-0023, T-0024, T-0028, T-0030, T-0036. Proposed order: T-0030, T-0028, T-0036, T-0017, T-0020, T-0023, T-0024, T-0018, T-0019 last. Owner still to answer: start T-0030 next? and the transparency spec proposal."
+  },
+  {
+    "id": "D-0083",
+    "at": "2026-12-22T16:56:36Z",
+    "kind": "note",
+    "text": "Architect filed P-0015: colour icons (G_CICON normal and _sel) transparent pixel (mask bit 0) = (0,0,0,0); one sentence inserted in SPEC section 5 line 57. No conflicts in docs/tests; no tickets needed. Owner to apply: ~/.incipit/bin/incipit spec apply P-0015 and commit SPEC.md. T-0030 tester build running."
   }
 ]

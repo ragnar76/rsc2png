@@ -1,0 +1,12 @@
+{
+  "id": "P-0015",
+  "status": "pending",
+  "created": "2026-12-22T16:56:25Z",
+  "reason": "Owner decision: transparent pixels of colour icons (G_CICON, normal and _sel images) are (0,0,0,0), as the code does today; the spec so far fixed the transparent colour (255,255,255,0) only for mono icons. No product change.",
+  "edits": [
+    {
+      "old": "with colour channels 255,255,255. G_IMAGE has no mask:",
+      "new": "with colour channels 255,255,255. Colour icons (G_CICON, normal and _sel images) differ: a pixel with mask bit 0 is fully transparent with all four channels 0, (0,0,0,0), whatever the pixel value is. G_IMAGE has no mask:"
+    }
+  ]
+}
