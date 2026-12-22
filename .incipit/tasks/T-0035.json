@@ -1,7 +1,7 @@
 {
   "id": "T-0035",
   "title": "User documentation: docs/colour-icon-export.md (G_CICON export as built today)",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P3",
   "role": "implementer",
   "scope": "In: new file docs/colour-icon-export.md in the style of docs/mono-icon-export.md, describing the colour icon export exactly as the product does it now, with unconfirmed points marked as unconfirmed. Out: any change to src/, tests/, scripts/, SPEC.md, docs/test-plan.md, other docs; no new behaviour; no guessing of format facts.",
@@ -18,7 +18,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T12:29:31Z",
-  "updated": "2026-12-22T12:50:11Z",
+  "updated": "2026-12-22T12:50:14Z",
+  "receipt": {
+    "closed_at": "2026-12-22T12:50:14Z",
+    "commit": "5fc3b5e092479f975e2277eecf0a99a0a6642522",
+    "tree_clean": "yes",
+    "ticket_sha256": "8a70e3b777c594e3f80027133c9bb113ca8a45fca5c89124cb6f4e83133ee4b0",
+    "verdict_at": "2026-12-22T12:48:35Z",
+    "verdict_evidence": ".incipit/evidence/T-0035-test.md",
+    "verdict_sha256": "b0c450463bb795964f795bdff797b1b68d347dc2d5becdb03674dad5a623bbd0",
+    "audit_at": "2026-12-22T12:49:48Z",
+    "audit_evidence": ".incipit/evidence/T-0035-audit.md",
+    "audit_sha256": "6c4a1682b6ee10d299f3b73b369fef67868121551515e886443d7defe715accc"
+  },
   "history": [
     {
       "at": "2026-12-22T12:29:31Z",
@@ -62,6 +74,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Notes for a later doc clean-up (no ticket yet): (1) palette labels: doc marks 'labels gem/nvdi' Unconfirmed, SPEC 129 says 'labels by the owner'; reword so the labels are the owner's and only the palette-to-mapping match is open (low). (2) doc lines 111-112: file 'without any exportable object' gives 'no exportable images or icons found'; src/main.c:310-312 prints it only if the file has no items and no images at all; all-defective objects give defect messages and non-zero exit, not that text (loose wording, low). (3) implementer comment quotes wrong lines (cicon.h:294/295/296 -> constants at 13-15; png_out.h constants at lines 30 and 36); doc quotes no line numbers. (4) Spec gap for owner: transparent colour-icon pixels are (0,0,0,0) in cicon_export.c:81-84, SPEC 57 gives (255,255,255,0) for mono only; owner decision pending (spec proposal vs product change); doc reports the code behaviour."
+    },
+    {
+      "at": "2026-12-22T12:50:14Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
