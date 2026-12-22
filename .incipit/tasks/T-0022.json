@@ -1,7 +1,7 @@
 {
   "id": "T-0022",
   "title": "Global output limit PNG_LIMIT and FREEIMAGE_MAX defect handling per applied spec",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P2",
   "role": "implementer",
   "scope": "MUST NOT START before proposal P-0007 is applied to SPEC.md (check SPEC.md section 5 contains PNG_LIMIT; otherwise comment and stop). In: a counter of PNG files written per run across export_all, G_ICON, G_IMAGE, CICON entries and free images; at PNG_LIMIT one message, remaining objects skipped, exit non-zero; FREEIMAGE_MAX overflow reported as one object-level defect message, rest skipped, exit non-zero (verify the existing code against the applied text, change only what differs). Out: dedup by content, odd bi_wb handling, portability (separate ticket).",
@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T23:49:37Z",
-  "updated": "2026-12-21T23:59:24Z",
+  "updated": "2026-12-22T00:02:45Z",
   "history": [
     {
       "at": "2026-12-21T23:49:37Z",
@@ -38,6 +38,22 @@
       "at": "2026-12-21T23:59:24Z",
       "role": "implementer",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T00:01:38Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "audit and security review pending; realfiles failure pre-existing (identical on parent)",
+      "evidence": ".incipit/evidence/T-0022-test.md",
+      "sha256": "7c96146c6438383d86ae9a0df317ea23b22b6a7899dc5ce3f8bb5edab6d53d32"
+    },
+    {
+      "at": "2026-12-22T00:02:45Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "counter in png_out_write only path; exit non-zero in all paths; notes for chains, override, F2 worst case",
+      "evidence": ".incipit/evidence/T-0022-audit.md",
+      "sha256": "4fd66b536f27964f66d3dc6f52e0b52099807562f8844a4bc7e1d5bf282660ba"
     }
   ]
 }
