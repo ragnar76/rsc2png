@@ -1,7 +1,7 @@
 {
   "id": "T-0018",
   "title": "Big-endian run of the product in Hatari/EmuTOS (AC-5)",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: cross build rsc2png with m68k-atari-mint-gcc, run it via the starter on the synthetic files (mono, colour 1-8 planes, 16/24/32 bit, free image, chain with _sel) and a selection of real files, compare the PNG sets with the Linux run by content. Out: product code changes (defects become tickets).",
@@ -17,7 +17,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T20:02:53Z",
+  "updated": "2026-12-22T20:02:58Z",
   "amendments": [
     {
       "n": 1,
@@ -26,6 +26,18 @@
       "text": "A1 (after P-0008; do not start before it is applied): 16/24/32 bit colour icons are dropped; read the scope as 'colour 1-8 planes', and drop T-0012 from criterion 1 (T-0012 is to be withdrawn by the owner). Add one synthetic case with an entry of more than 8 planes: same message-free equality is not required, but exit code, PNG set and message presence must be equal on Atari and Linux."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T20:02:58Z",
+    "commit": "8d9a46a5c8a41063888a29b909e949972c6143e3",
+    "tree_clean": "yes",
+    "ticket_sha256": "11c39360130a16df34472cad4baa3b625501991845e188cc621264fdc0949e81",
+    "verdict_at": "2026-12-22T20:01:25Z",
+    "verdict_evidence": ".incipit/evidence/T-0018-test.md",
+    "verdict_sha256": "e6d0eb48fb62431152b90aa79c446a7f453f5e4bbf73cc3821895da7c67d2026",
+    "audit_at": "2026-12-22T20:02:31Z",
+    "audit_evidence": ".incipit/evidence/T-0018-audit.md",
+    "audit_sha256": "3d51945d5cbf02a2b397ad79253655872dba0cde4e387a0fb35ea218d524246f"
+  },
   "history": [
     {
       "at": "2026-12-21T00:15:29Z",
@@ -69,6 +81,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor notes: (1) SPEC has no text on 8.3/short names; colour-icon PNG names collapse on GEMDOS (S07P 16 PNG on Linux vs 1 on Atari, real colortos 118 vs 103); owner decision pending: make colour-icon names 8.3-safe via new ticket or document the limit; shim be_open.c maps only open() in png_out.c, name logic and pixel code unmodified. (2) Correction: rsrc/ has 34 .rsc plus 5 .inf files, so \"39 files, 28 not run\" should read \"34 .rsc files, 23 not run\" (closed evidence not edited). (3) Real-file depth-class claims not independently decoded by auditor. (4) Auditor did not run Hatari, python3 or the cross compiler; no retry on flaky boot; PNG order and names not compared."
+    },
+    {
+      "at": "2026-12-22T20:02:58Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
