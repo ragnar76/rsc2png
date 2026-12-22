@@ -16,13 +16,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-21T23:09:26Z",
+  "updated": "2026-12-22T00:11:46Z",
   "amendments": [
     {
       "n": 1,
       "at": "2026-12-21T23:09:26Z",
       "kind": "criterion",
       "text": "Defect to fix: tests/check_real.py currently expects exit 0 for the object-less rsrc/thgtxt* files; the owner rule is a message on stderr and a non-zero exit (and no PNG). The check must expect exactly that and fail when the product exits 0 for such a file; shown in evidence with a stub binary or a scratch copy."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "clarification",
+      "text": "A2 (after P-0008; do not start before it is applied): criterion 1 no longer depends on T-0012 (16/24/32 bit dropped, T-0012 to be withdrawn by the owner); it builds on T-0006, T-0007, T-0010, T-0011, T-0013, T-0025. If a real file has a CICON entry with more than 8 planes the expected count excludes it and the exit code is non-zero; tests/count_objects.py must count entries with more than 8 planes separately (stated in evidence) and no real file is known to have one."
     }
   ],
   "history": [
@@ -36,6 +42,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 criterion"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A2 clarification"
     }
   ]
 }

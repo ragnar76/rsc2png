@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-21T00:13:20Z",
+  "updated": "2026-12-22T00:11:46Z",
   "amendments": [
     {
       "n": 1,
@@ -40,6 +40,18 @@
       "at": "2026-12-21T00:13:20Z",
       "kind": "criterion",
       "text": "Selected variants: the generator writes chain entries with a selected image (distinct selected data, and a case with a distinct selected mask and a case without one) and entries without; cases assert the _sel PNG exists pixel-exact with alpha for the former, that the latter yields no _sel file and no error, and that the total PNG count equals the sum of 1 (no selected) or 2 (with selected) per chain entry (AC-1 as amended by P-0003)."
+    },
+    {
+      "n": 5,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "clarification",
+      "text": "A5 (after P-0008, owner decision: 16/24/32 bit colour icons dropped; do not start before P-0008 is applied): criterion 1 means planes 1..8 only; ignore 16, 24 and 32 bit generator cases and any 16/24/32 bit expected grids; ignore 'true colour' wording in the scope. Criterion 2 is widened: also a chain entry with 16, 24 or 32 planes is rejected like 9..15."
+    },
+    {
+      "n": 6,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "criterion",
+      "text": "Entries with more than 8 planes: cases for 9..15, 16, 24 and 32 planes, each as the only entry and as one entry in a chain of valid entries (for example 4 planes, N planes, 8 planes): message naming the entry on stderr, exit non-zero, no PNG (normal or _sel) for the entry, the PNGs of the valid entries of the same chain and of other objects present and pixel-exact (object-level defect per applied SPEC section 5); a case where the entry's size lies outside the file skips the whole G_CICON. Run under timeout 10 s, no signal."
     }
   ],
   "history": [
@@ -59,6 +71,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 clarification, A4 criterion"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A5 clarification, A6 criterion"
     }
   ]
 }

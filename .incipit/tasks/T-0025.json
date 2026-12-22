@@ -1,0 +1,31 @@
+{
+  "id": "T-0025",
+  "title": "MAX_PIXELS: total pixel cap in the png_out_write path, checked before allocation",
+  "status": "open",
+  "priority": "P2",
+  "role": "implementer",
+  "scope": "Must not start before P-0008 is applied: check SPEC.md section 5 for MAX_PIXELS first and stop (report BLOCKED) if it is missing. In: a run-wide pixel total in src/png_out.c/.h (MAX_PIXELS default 8388608 under #ifndef, build-time override for tests) and a refusal made before the RGBA buffer is allocated or the image decoded, for every exporter that writes a PNG. Out: colour icon parsing/decoding (T-0010, T-0011), tests (T-0024).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "Before any code: SPEC.md section 5 contains MAX_PIXELS (after P-0008 is applied); otherwise stop and report BLOCKED.",
+    "The pixel total is the sum of w*h over PNGs written, computed overflow-safe (unsigned long long or division check) and compared before malloc/decode: a refused image causes no allocation of its RGBA buffer and no decode (shown by reading the call order in image.c and icon.c, and by a run under ASan with a file whose images would exceed the cap).",
+    "When the pixel total so far plus w*h of the next image would exceed MAX_PIXELS: one message (names MAX_PIXELS and the object), all remaining objects skipped, exit non-zero, PNGs already written stay, no partial file, no symlink removal for the refused name. Also holds for the PNG_LIMIT refusal: it is moved ahead of allocation/decode too (security N1 of T-0022).",
+    "Exactly MAX_PIXELS pixels written and nothing further attempted: no message, exit 0. Exactly PNG_LIMIT files written and nothing further attempted: no message, exit 0.",
+    "A single image of 2048x2048 (4194304 pixels) is still exported with the default MAX_PIXELS; the existing 2048 side cap is unchanged.",
+    "A failed write does not count toward the pixel total or PNG_LIMIT; the counters never overflow.",
+    "-DMAX_PIXELS=N and -DPNG_LIMIT=N override at build time only; no getenv, argv or config read; released defaults are 8388608 and 100000.",
+    "Every PNG writer path (icon, image, free image, and later the colour icon entries incl. _sel) calls the same png_out_write check; no second writer; the return -1 is propagated to the exit code.",
+    "Builds warning-free with -std=c99 -Wall -Wextra -Werror under gcc, clang and m68k-atari-mint-gcc; scripts/check.sh and lint run clean; existing tests still pass."
+  ],
+  "audit_required": true,
+  "security_required": true,
+  "created": "2026-12-22T00:11:27Z",
+  "updated": "2026-12-22T00:11:27Z",
+  "history": [
+    {
+      "at": "2026-12-22T00:11:27Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}

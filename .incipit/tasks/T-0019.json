@@ -15,12 +15,26 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-21T00:15:29Z",
+  "updated": "2026-12-22T00:11:46Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "clarification",
+      "text": "A1 (after P-0008): the AC-3 row says colour icons with 1 to 8 planes only; list the new limits (PNG_LIMIT, MAX_PIXELS, FREEIMAGE_MAX, T-0024/T-0025), the more-than-8-plane defect, and drop T-0012 from every row (to be withdrawn by the owner). docs/test-plan.md line for AC-3 currently names 16/24/32 bit and must change."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:15:29Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }

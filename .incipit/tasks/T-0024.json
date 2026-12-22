@@ -14,12 +14,44 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-21T23:49:49Z",
+  "updated": "2026-12-22T00:11:46Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "clarification",
+      "text": "A1 (after P-0008 is applied and T-0025 and T-0011 are closed): the limits are now PNG_LIMIT = 100000 and MAX_PIXELS = 8388608, both overridable at build time (-DPNG_LIMIT=N, -DMAX_PIXELS=N) for tests only; exactly PNG_LIMIT files (or exactly MAX_PIXELS pixels) written and nothing further attempted is exit 0 without message; the refusal comes before allocation and decode. Depends on the implementer ticket T-0025."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "criterion",
+      "text": "MAX_PIXELS cases (release and ASan/UBSan, timeout): (a) a hand-built file with three G_IMAGE objects of 2048x2048 exports exactly two PNGs with the default build, one message naming MAX_PIXELS, exit non-zero; with exactly two such objects exit is 0 and no message; (b) a build with a lowered -DMAX_PIXELS=N shows the same at a small scale (cut after k images, exactly N pixels is exit 0); (c) the refused image is never allocated: ASan run shows no 16 MiB allocation for it (or a mutant that checks after the decode is killed by a measurable resident-memory or time bound, stated in evidence); (d) each case fails against a scratch mutant (check after allocation, off by one on the sum, overflow in w*h) shown in evidence, scratch removed."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "criterion",
+      "text": "Cut in the middle of a chain: a G_CICON with entries having selected images, run with a lowered -DPNG_LIMIT=N (and again with a lowered -DMAX_PIXELS) so that the cut falls between the normal and the _sel PNG of one entry: exactly the PNGs before the cut exist, one message, non-zero exit, no PNG of later entries or objects; also a chain with an entry of more than 8 planes in the middle is covered by T-0009 and not repeated here."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T23:49:49Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification, A2 criterion"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 criterion"
     }
   ]
 }

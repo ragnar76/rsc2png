@@ -19,7 +19,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-21T23:02:51Z",
+  "updated": "2026-12-22T00:11:46Z",
   "amendments": [
     {
       "n": 1,
@@ -32,6 +32,18 @@
       "at": "2026-12-21T23:02:51Z",
       "kind": "clarification",
       "text": "Correction: the no-skip rule for G_CICON as a whole is the last criterion of T-0012 (criterion 6), not 9."
+    },
+    {
+      "n": 3,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "clarification",
+      "text": "A3 (after P-0008; do not start before it is applied): 16/24/32 bit is dropped, so T-0011 is the only colour icon export ticket (T-0012 is to be withdrawn by the owner); criterion 7 widens to every entry with more than 8 planes (9..15, 16, 24, 32): message, non-zero exit, no PNG for that entry, other entries and objects exported. A1/A2 (skip note for 16/24/32) are void: after this ticket the product prints no 'not exported yet' text for G_CICON and every CICON fault case from T-0009 reports PASS. Inputs from the T-0022 audit: every PNG of a CICON entry, including _sel, is written through png_out_write (no second writer); its -1 is propagated to the exporter's return and to the exit code (rc non-zero), and the exporter must not report success after a refusal; the decode should be preceded by the pixel check of T-0025 (MAX_PIXELS, before allocation); the _sel image counts as its own PNG and its own pixels."
+    },
+    {
+      "n": 4,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "criterion",
+      "text": "Limit cut inside a chain: a build with -DPNG_LIMIT=N (and a run exceeding a lowered MAX_PIXELS) that cuts between the normal and the _sel PNG of one entry yields exactly the PNGs before the cut, one limit message, no further PNG of that or later entries or objects, exit non-zero (shown by a scratch build in evidence, together with the tester's T-0024 case)."
     }
   ],
   "history": [
@@ -51,6 +63,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A2 clarification"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A3 clarification, A4 criterion"
     }
   ]
 }

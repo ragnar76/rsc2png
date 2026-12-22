@@ -275,5 +275,17 @@
     "at": "2026-12-22T00:03:14Z",
     "kind": "note",
     "text": "T-0022: tester PASS (dc48d5c), audit PASS (4776be8), security PASS (4f1a886); close ordered. Owner decisions arising: (1) PNG_LIMIT 100000 inert against hostile files (~69,600 reachable: 65535 G_IMAGE + 4096 free); security recommends MAX_PIXELS = 2^30 total w*h cap (or lower count ~10000, or content dedup of same-BITBLK objects); (2) build-time override wording ('only for tests'); (3) edge: exactly PNG_LIMIT files, exit 0; (4) SPEC.md line 124 still lists limits as recommendations awaiting owner confirmation. For T-0011/T-0012/T-0024: every CICON PNG incl _sel via png_out_write, -1 propagated, lowered-limit test cutting between normal and _sel PNG. Owner asked why new tickets keep appearing; lead admitted deviating from order (T-0008 lowest unblocked id was skipped for T-0021/T-0022); proposed order T-0008, T-0014, T-0017, T-0020; awaiting owner yes. Awaiting owner decisions: 8-plane palette, 16/24/32 bit, Atari symlink spec sentence, hardening ticket."
+  },
+  {
+    "id": "D-0046",
+    "at": "2026-12-22T00:06:31Z",
+    "kind": "decision",
+    "text": "Owner: 16/24/32-bit colour icons are dropped (AC-3 and T-0009/T-0012 to be cut to at most 8 planes via spec proposal; T-0012 to be withdrawn by owner). 8-plane palette: two palettes are known (Atari TOS itself, and NVDI); owner will try to extract both as images and decide after. MAX_PIXELS: owner asked what 2^30 pixels means in size; not decided yet."
+  },
+  {
+    "id": "D-0047",
+    "at": "2026-12-22T00:10:26Z",
+    "kind": "decision",
+    "text": "Owner: MAX_PIXELS to be set from the largest real test file (388 icons): the limit is the pixel total of 512 icons (headroom over 388). Architect to file the spec proposal (colour icons cut to max 8 planes, MAX_PIXELS, Atari symlink sentence, PNG_LIMIT test-only override sentence, exactly-PNG_LIMIT edge case). Pixel value to be derived from the real files by the architect and confirmed by the owner when applying."
   }
 ]

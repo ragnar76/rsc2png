@@ -16,12 +16,26 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-21T00:15:29Z",
+  "updated": "2026-12-22T00:11:46Z",
+  "amendments": [
+    {
+      "n": 1,
+      "at": "2026-12-22T00:11:46Z",
+      "kind": "clarification",
+      "text": "A1 (after P-0008): 'all product export tickets' no longer includes T-0012 (to be withdrawn by the owner); AC-3 means colour icons with 1 to 8 planes. The 8-plane reference palette is still open (owner decides between the Atari TOS and the NVDI palette); real-file golden PNGs of 8-plane icons must not be frozen before that decision is recorded."
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T00:15:29Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T00:11:46Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A1 clarification"
     }
   ]
 }
