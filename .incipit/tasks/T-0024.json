@@ -1,7 +1,7 @@
 {
   "id": "T-0024",
   "title": "Tests for the global output limit and FREEIMAGE_MAX overflow",
-  "status": "implemented",
+  "status": "accepted",
   "priority": "P3",
   "role": "tester",
   "scope": "Must not start before T-0022 is closed (and P-0007 applied). In: tests in tests/ (stage in scripts/check.sh) that build the product with a lowered PNG_LIMIT and check the limit behaviour, and a table with more than 4096 free-image entries. Out: src/, SPEC.md.",
@@ -14,7 +14,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-22T22:25:42Z",
+  "updated": "2026-12-22T22:26:51Z",
   "amendments": [
     {
       "n": 1,
@@ -86,6 +86,22 @@
       "at": "2026-12-22T22:25:42Z",
       "role": "tester",
       "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T22:25:46Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "All criteria 1-6 checked; audit pending",
+      "evidence": ".incipit/evidence/T-0024-test.md",
+      "sha256": "f66a50fa810d933fed024ca3ea28687c35e7f40abc2170bdfe772554beef74b0"
+    },
+    {
+      "at": "2026-12-22T22:26:51Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Read-only audit; run results are the tester's. Notes: 5c covers G_IMAGE only; test-plan rows pending (T-0019).",
+      "evidence": ".incipit/evidence/T-0024-audit.md",
+      "sha256": "e215b13ab07bd0b8c359816531ef250f0bdb0512299c3145e3d5a15c3984bda0"
     }
   ]
 }
