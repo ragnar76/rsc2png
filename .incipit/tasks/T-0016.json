@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:29Z",
-  "updated": "2026-12-22T00:39:50Z",
+  "updated": "2026-12-22T09:40:49Z",
   "amendments": [
     {
       "n": 1,
@@ -35,6 +35,12 @@
       "at": "2026-12-22T00:39:50Z",
       "kind": "clarification",
       "text": "A3 (after P-0010; extends A2): per-palette references apply to colour icons with 1 to 8 planes, not only 8. Real-file references of colour icons with 1 to 8 planes stay PENDING (not PASS) until the pixel-to-pen question (SPEC section 11: pixel to pen for 1 to 7 planes; VDI pen = pixel versus pen = pixel + 1 for 8 planes) is answered with a real file and confirmed by the owner. Real-file candidates: rsrc/thing/thing{0,1,2,5,14}.rsc and rsrc/icons/colortos/icons.rsc; plane counts are not recorded anywhere yet: the tester first lists the num_planes of their chain entries (evidence), then picks an icon with known appearance whose pixels use pens where gem and nvdi differ. Synthetic references per palette for planes 1..8 come from the generator grids (T-0009 A8)."
+    },
+    {
+      "n": 4,
+      "at": "2026-12-22T09:40:49Z",
+      "kind": "clarification",
+      "text": "A4 (architect): under the provisional mapping 1 and 2 plane icons cannot show a palette difference (pens 0 to 3 are equal in both palettes, T-0009 A8 note), so the per-palette real-file comparison needs plane counts 3 to 8 (4 planes use pens that differ) to be informative. Mask rule for _sel (D-0074, P-0013): sel_mask long non-zero uses the selected mask, 0 the normal mask. Chain walk is by entry count, no pointer chain."
     }
   ],
   "history": [
@@ -60,6 +66,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A3 clarification"
+    },
+    {
+      "at": "2026-12-22T09:40:49Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A4 clarification"
     }
   ]
 }

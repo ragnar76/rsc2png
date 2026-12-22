@@ -443,5 +443,11 @@
     "at": "2026-12-22T09:31:10Z",
     "kind": "note",
     "text": "T-0009 closed (receipt 9775bca). T-0010: tester PASS, security PASS (18b2915), audit PASS (aa53ae9), close ordered. Open items for ONE architect order after T-0010 closes: (1) clarify T-0009 crit 3 and T-0010 crit 2 (no pointer chain; count larger than data = error, next_res ignored) and T-0010 crit 6 reading; (2) spec proposal: CICON_MAX_ENTRIES 256 per CICONBLK; colour-icon table/extension fault class (file-level vs object-level, currently object-level skip); selected-mask rule when sel_mask long is 0 but slot bytes differ (needed before T-0011); mono size formula ((w+15)/16)*2*h confirmed SPEC rule; (3) small tester ticket: permanent --list-objects parser test (driver at .incipit/evidence/T-0010-driver.py, plus regression with count 0xFFFFFFFF); (4) 1/2-plane icons cannot show palette difference (A8) note. Then T-0011."
+  },
+  {
+    "id": "D-0074",
+    "at": "2026-12-22T09:39:42Z",
+    "kind": "decision",
+    "text": "Owner: yes, architect gets the bundled order with the mask rule as recommended: sel_mask long 0 means the normal mask is used for the _sel image; bytes in the selected-mask slot are ignored then. Order also covers: clarifications T-0009 crit 3 / T-0010 crit 2 (no pointer chain, next_res ignored, count larger than data = error) and crit 6 reading, A8 note (1/2 planes); one spec proposal (CICON_MAX_ENTRIES 256 per CICONBLK; colour-icon table/extension fault = object-level skip (recommendation: keep); mask rule); small tester ticket for a permanent --list-objects parser test with regression count 0xFFFFFFFF."
   }
 ]

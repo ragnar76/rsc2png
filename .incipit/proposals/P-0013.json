@@ -1,0 +1,28 @@
+{
+  "id": "P-0013",
+  "status": "pending",
+  "created": "2026-12-22T09:40:20Z",
+  "reason": "Owner decision D-0074 (mask rule) and the lead's recommendations after T-0010: CICON_MAX_ENTRIES = 256; colour icon table / extension array faults are object-level defects of each G_CICON; sel_mask long 0 means the normal mask. Mono size rule ((w+15)/16)*2*h is already in section 5 'Mono pixel size', so nothing added for it.",
+  "edits": [
+    {
+      "old": "free-image table or other table the reader needs is truncated, inconsistent or outside the file.",
+      "new": "free-image table or other table the reader needs is truncated, inconsistent or outside the file. The extension array and the colour icon table are not tables the reader needs in this sense: only G_CICON objects use them, so their faults are object-level defects (see below) and mono objects stay exportable."
+    },
+    {
+      "old": "larger is an object-level defect.\n",
+      "new": "larger is an object-level defect. Colour icon table and extension array: if the extension array (at rsh_rssize) or the colour icon table is missing, truncated, inconsistent or outside the file, or the CICONBLK record of a G_CICON object cannot be found or lies outside the file, then each G_CICON object is an object-level defect (one message naming it, no PNG for it, the other objects of the file are still exported, exit code non-zero); the file is not rejected as a whole. A chain is walked by the entry count of its CICONBLK; there is no pointer chain in the format and next_res is ignored. A count larger than the data present is an object-level defect of that G_CICON.\n"
+    },
+    {
+      "old": "the selected image uses the selected mask if the entry has one, otherwise the normal mask;",
+      "new": "the selected image uses the selected mask only if the sel_mask long of the entry is non-zero, otherwise the normal mask (the bytes in the selected-mask slot are then ignored);"
+    },
+    {
+      "old": "At most FREEIMAGE_MAX = 4096 table entries are processed;",
+      "new": "At most CICON_MAX_ENTRIES = 256 chain entries per CICONBLK are accepted; a larger entry count is an object-level defect of that G_CICON (one message, the object is skipped, no PNG for it, other objects exported, exit code non-zero). At most FREEIMAGE_MAX = 4096 table entries are processed;"
+    },
+    {
+      "old": "PNG_LIMIT = 10000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5);",
+      "new": "PNG_LIMIT = 10000, MAX_PIXELS = 8388608, FREEIMAGE_MAX = 4096 and CICON_MAX_ENTRIES = 256 are decided (section 5);"
+    }
+  ]
+}

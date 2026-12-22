@@ -1,0 +1,28 @@
+{
+  "id": "T-0031",
+  "title": "Permanent CICONBLK parser test through --list-objects (stage cparse), from the T-0010 driver",
+  "status": "open",
+  "priority": "P2",
+  "role": "tester",
+  "scope": "In: turn .incipit/evidence/T-0010-driver.py (111 cases, expected offsets from the generator layout) into a committed test tests/test_cparse.py over the hidden --list-objects option, plus a check.sh stage cparse; adds the 0xFFFFFFFF entry-count regression case. Out: any change to src/, the export (T-0011), the other cicon stages (T-0009), palette (T-0030) and option tests (T-0028).",
+  "spec_ref": "SPEC.md#5",
+  "acceptance": [
+    "tests/test_cparse.py exists, derived from .incipit/evidence/T-0010-driver.py (rewritten or moved; the evidence file stays as history) and reproduces its 111 cases with expected entry counts, planes and data/mask/selected extents computed from the generator layout (tests/rscgen_cicon.py), not copied from product output; every product call has a timeout (10 s) and the test reports a timeout as FAIL.",
+    "The test runs the product both plain and as the ASan/UBSan build (-fsanitize=address,undefined, -fno-sanitize-recover=all) built the way tests/test_cicon.py --san does; no sanitizer finding, no signal.",
+    "Regression case from the T-0010 security review (L2): a CICONBLK entry count of 0xFFFFFFFF in a short file gives a message on stderr, non-zero exit, no hang (within the timeout) and no sanitizer finding; further cases for an entry count larger than the data present (message, non-zero exit) and for a count above CICON_MAX_ENTRIES = 256 (object skipped with message; check this case only if P-0013 is applied, otherwise report it as PENDING with the reason). A cyclic next_res with a consistent count is asserted only as safe (no signal, no hang, entries correct); next_res is not asserted otherwise.",
+    "scripts/check.sh has a stage named cparse in the same format as the other stages (stage cparse \"$b\" python3 -I tests/test_cparse.py, plus a selftest stage if mutants are run through it like ciconself), and scripts/check.sh runs it and it passes; the stage is independent of rsrc/ and pal/ and passes in a clean checkout of tracked files only.",
+    "Mutant proof in a scratch copy of src/cicon.c (never in the tree): at least (1) an extent off by one, (2) the bounds check before the entry range removed or weakened, (3) the forward-progress / count bound in record_end removed, (4) valid==0 handling for planes above 8 removed; each makes the test fail; the results are recorded in the test evidence, and the tree is shown unchanged afterwards (git status).",
+    "The test fails against stub binaries (exit 0 without output; SIGSEGV), shown in evidence.",
+    "No duplicate scope: the evidence states in one line each how this stage differs from tests/test_cicon.py (T-0009, export outputs), T-0028 (option tests), T-0030 (palette tables) and T-0015/T-0016 (real files, golden); it depends only on the closed tickets T-0009 and T-0010."
+  ],
+  "audit_required": true,
+  "created": "2026-12-22T09:40:30Z",
+  "updated": "2026-12-22T09:40:30Z",
+  "history": [
+    {
+      "at": "2026-12-22T09:40:30Z",
+      "role": "architect",
+      "action": "created"
+    }
+  ]
+}
