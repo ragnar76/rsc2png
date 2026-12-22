@@ -371,5 +371,11 @@
     "at": "2026-12-22T00:57:40Z",
     "kind": "decision",
     "text": "Owner: yes, architect to propose lowering PNG_LIMIT from 100000 to 10000 (security D1 of T-0025: ~69,600 1x1 objects fit under both caps). Applies to SPEC section 5 and the default in src/png_out.h; tests T-0024 to use the new value."
+  },
+  {
+    "id": "D-0062",
+    "at": "2026-12-22T00:58:26Z",
+    "kind": "note",
+    "text": "Architect filed P-0011 (PNG_LIMIT 100000 -> 10000; commit be2d697): section 5 limits + reason sentence (hostile ~69,600 1x1 objects; assumption: up to 4 depths each with _sel ~8 PNGs per icon, so 388-icon colour file ~3100 PNGs, 10000 ~3x; the '4 depths' is an assumption not a count; colortos/icons.rsc has 71 CICONBLKs); section 11 open point: T-0015 tester counts PNGs of every colour icon file in rsrc/ against 10000. Tickets: T-0029 new (implementer, audit, no security: default in png_out.h to 10000ul; not before P-0011 applied), T-0024/T-0015/T-0019 amended. Only 100000 in tests is a stem length in tests/test_png_out.py 166-167 (unrelated). T-0026 implemented (c0ef07a) and with tester for verify. Owner to apply P-0011."
   }
 ]
