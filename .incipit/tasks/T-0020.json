@@ -1,7 +1,7 @@
 {
   "id": "T-0020",
   "title": "Icon output policy tests: hard-link write-through, symlinked -o directory, exact exit code for link-to-directory",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P3",
   "role": "tester",
   "scope": "In: tests/test_icon.py (and tests/test_icon_more.py if it fits better): tighten the link-to-directory case to the exact exit code 0, and add cases for the two documented behaviours of docs/mono-icon-export.md, \"Output file policy\". Out: product code, the doc text, any change of the behaviour (tests pin the current, documented behaviour).",
@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:09:26Z",
-  "updated": "2026-12-22T21:40:59Z",
+  "updated": "2026-12-22T21:41:01Z",
   "amendments": [
     {
       "n": 1,
@@ -24,6 +24,18 @@
       "text": "A1 (architect, owner decision, spec P-0006): partial export is allowed. Icon policy cases that use a file with one defective object may now see PNGs of the valid objects with a non-zero exit; these three cases use valid files, so nothing changes for them, but any case that mixes in a defective object must follow the T-0007 A9 rule."
     }
   ],
+  "receipt": {
+    "closed_at": "2026-12-22T21:41:01Z",
+    "commit": "45fb3a6af7f7a54aa4f2ce3b2e0d640c13a5d828",
+    "tree_clean": "yes",
+    "ticket_sha256": "ff0c393b76df0941461e8d3a29262160931326d0644b0931c552d82e5c17d4b6",
+    "verdict_at": "2026-12-22T21:31:51Z",
+    "verdict_evidence": ".incipit/evidence/T-0020-test.md",
+    "verdict_sha256": "a4defef424ad36a3ab86f6e4de7c4bccb95840ec0869f6946f7d3f124b4ea7e0",
+    "audit_at": "2026-12-22T21:40:14Z",
+    "audit_evidence": ".incipit/evidence/T-0020-audit.md",
+    "audit_sha256": "3f0f366cc889f8328b3309d1db811bf802aea99ba4c01fc87c98134efc310019"
+  },
   "history": [
     {
       "at": "2026-12-21T23:09:26Z",
@@ -67,6 +79,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor notes: no mutant covers the symlinked -o directory case; with only one binary present test_icon.py runs on that one only."
+    },
+    {
+      "at": "2026-12-22T21:41:01Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
