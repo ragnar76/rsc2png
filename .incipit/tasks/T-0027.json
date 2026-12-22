@@ -1,7 +1,7 @@
 {
   "id": "T-0027",
   "title": "Embedded 8-plane palettes gem and nvdi: src/palette.c with lookup function",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/palette.c and the lookup declaration in src/palette.h: two const tables of 256 entries (the Atari TOS palette gem and the NVDI palette nvdi), RGB 0..255, and `palette_lookup(enum pal_id, unsigned pen, unsigned char rgb[3])` (or equivalent) that returns non-zero for an out-of-range pen or pal id. Values only from the confirmed tables of docs/research/palettes-8plane.md. Out: colour export (T-0011), option parsing (CLI ticket), any reading of .pal files at run time.",
@@ -16,7 +16,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:32:04Z",
-  "updated": "2026-12-22T00:39:50Z",
+  "updated": "2026-12-22T01:09:05Z",
   "amendments": [
     {
       "n": 1,
@@ -36,6 +36,11 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 clarification"
+    },
+    {
+      "at": "2026-12-22T01:09:05Z",
+      "role": "implementer",
+      "action": "status:in_progress"
     }
   ]
 }
