@@ -1,7 +1,7 @@
 {
   "id": "T-0025",
   "title": "MAX_PIXELS: total pixel cap in the png_out_write path, checked before allocation",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "implementer",
   "scope": "Must not start before P-0008 is applied: check SPEC.md section 5 for MAX_PIXELS first and stop (report BLOCKED) if it is missing. In: a run-wide pixel total in src/png_out.c/.h (MAX_PIXELS default 8388608 under #ifndef, build-time override for tests) and a refusal made before the RGBA buffer is allocated or the image decoded, for every exporter that writes a PNG. Out: colour icon parsing/decoding (T-0010, T-0011), tests (T-0024).",
@@ -20,7 +20,22 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T00:11:27Z",
-  "updated": "2026-12-22T00:46:06Z",
+  "updated": "2026-12-22T00:46:25Z",
+  "receipt": {
+    "closed_at": "2026-12-22T00:46:25Z",
+    "commit": "b683407b1206c3cba74749c3d1d397469d3882d9",
+    "tree_clean": "yes",
+    "ticket_sha256": "1c4c09337494a351f216dc5577772af1c96ed32f053ab5dcbcdf967ef540321b",
+    "verdict_at": "2026-12-22T00:44:59Z",
+    "verdict_evidence": ".incipit/evidence/T-0025-test.md",
+    "verdict_sha256": "26007bd6de842d701ddccb317e8dbdc7f64f7ac6a684bf1575b944d5be255ae8",
+    "audit_at": "2026-12-22T00:46:06Z",
+    "audit_evidence": ".incipit/evidence/T-0025-audit.md",
+    "audit_sha256": "3992c8183ccaaf1717f1173dbc02dded0de7b1da7e0be2f5f5697f1f0a5b53a0",
+    "security_at": "2026-12-22T00:45:57Z",
+    "security_evidence": ".incipit/evidence/T-0025-security.md",
+    "security_sha256": "4e481cf40402b263f007cdc0eda5b8594bccd96b7776a8ddb745b8958a556b94"
+  },
   "history": [
     {
       "at": "2026-12-22T00:11:27Z",
@@ -60,6 +75,11 @@
       "detail": "Spec match; reserve before every alloc/decode; owner finding: pal/*.pal swept into 1bdba6b",
       "evidence": ".incipit/evidence/T-0025-audit.md",
       "sha256": "3992c8183ccaaf1717f1173dbc02dded0de7b1da7e0be2f5f5697f1f0a5b53a0"
+    },
+    {
+      "at": "2026-12-22T00:46:25Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
