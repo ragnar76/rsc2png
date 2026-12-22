@@ -1,6 +1,6 @@
 {
   "id": "P-0011",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-22T00:57:59Z",
   "reason": "Owner decision (decision log, 'yes, architect to propose lowering PNG_LIMIT from 100000 to 10000', security finding D1 of T-0025): PNG_LIMIT 100000 plus MAX_PIXELS 8388608 still allows about 69,600 1x1-pixel objects (up to ~280 MB, 69,600 inodes) from a hostile file. Real-file basis: largest real file 388 icons (T-0006/T-0007 evidence); colour icon files in rsrc/ not yet counted (colortos/icons.rsc has 71 CICONBLKs per docs/research/colour-icons.md), so the value is recorded as open for recheck by T-0015.",
   "edits": [
@@ -16,5 +16,6 @@
       "old": "PNG_LIMIT = 100000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5); dedup by BITBLK content instead of start offset is not adopted; accepting an odd bi_wb is not yet decided. Owner to confirm.",
       "new": "PNG_LIMIT = 10000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5); dedup by BITBLK content instead of start offset is not adopted; accepting an odd bi_wb is not yet decided. Owner to confirm.\n- PNG_LIMIT = 10000 against real colour icon files (section 5): the PNG count (normal, _sel and every chain entry) of each colour icon file in rsrc/ has not been counted yet. The tester of T-0015 counts them; if any real file would exceed 10000 PNGs, PNG_LIMIT must be raised again by a new owner decision."
     }
-  ]
+  ],
+  "decided": "2026-12-22T01:00:53Z"
 }
