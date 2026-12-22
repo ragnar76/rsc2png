@@ -1,7 +1,7 @@
 {
   "id": "T-0014",
   "title": "Update tests/count_objects.py and the AC-1 row in docs/test-plan.md to the applied AC-1",
-  "status": "in_progress",
+  "status": "accepted",
   "priority": "P2",
   "role": "tester",
   "scope": "In: tests/count_objects.py counts G_ICON, G_IMAGE, every chain entry of every G_CICON, every chain entry's selected image, and free images (reported separately and as total); independent of the product, cycle-safe. docs/test-plan.md AC-1 row rewritten to the applied AC-1 wording. Out: product runs (see real-file ticket).",
@@ -16,7 +16,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:15:07Z",
-  "updated": "2026-12-22T11:02:19Z",
+  "updated": "2026-12-22T11:03:58Z",
   "history": [
     {
       "at": "2026-12-21T00:15:07Z",
@@ -27,6 +27,27 @@
       "at": "2026-12-22T11:02:19Z",
       "role": "tester",
       "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T11:02:25Z",
+      "role": "tester",
+      "action": "status:implemented"
+    },
+    {
+      "at": "2026-12-22T11:02:28Z",
+      "role": "tester",
+      "action": "verdict:PASS",
+      "detail": "Audit pending; not closed.",
+      "evidence": ".incipit/evidence/T-0014-test.md",
+      "sha256": "06798a84cf3e26d4823f5f9c8a7f451f88dd91cbac7c20fc0e42abe9408dbd03"
+    },
+    {
+      "at": "2026-12-22T11:03:58Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Oracle independent, rules match SPEC 5; check_real.py edit acceptable scope creep; notes for P-0014 and T-0015.",
+      "evidence": ".incipit/evidence/T-0014-audit.md",
+      "sha256": "c4d5a97bdaa76109cbd41f21f4b8b9a9d0602158f6aaa542764ce2625b18dfb0"
     }
   ]
 }
