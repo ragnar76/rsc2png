@@ -1,7 +1,7 @@
 {
   "id": "T-0032",
   "title": "Exit code when no PNG was written (F1) and stop after sticky output refusal in cicon_export (L1)",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: main counts the PNGs actually written (png_out has the counter png_written, static; add a small read accessor in src/png_out.c/.h); if no defect occurred and the count is 0, one fixed message and non-zero exit; in src/cicon_export.c stop the object loop after a refusal of png_out_reserve/png_out_write and call png_out_reserve before build_lut/make_path work. Out: duplicate plane counts (F3, separate ticket), file names, options, other messages, parser.",
@@ -17,12 +17,23 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T10:55:19Z",
-  "updated": "2026-12-22T10:55:19Z",
+  "updated": "2026-12-22T11:31:29Z",
   "history": [
     {
       "at": "2026-12-22T10:55:19Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T11:26:51Z",
+      "role": "implementer",
+      "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T11:31:29Z",
+      "role": "implementer",
+      "action": "comment",
+      "detail": "Scratch builds on 4+8 plane chain ch.rsc (same as T-0011): PNG_LIMIT=1 -> ch_1_cicon_4bit.png only, one message (first skipped 4bit_sel), rc=1; PNG_LIMIT=2 -> 4bit,4bit_sel, message names 8bit, rc=1; PNG_LIMIT=3 -> 4bit,4bit_sel,8bit, message names 8bit_sel, rc=1; MAX_PIXELS=300 -> 4bit only, one message at 4bit_sel, rc=1. Identical to T-0011 comment. F1: 16x16 G_CICON with 0 entries (rscgen_cicon) -> 'rsc2png: 'z.rsc': no PNG written, nothing exportable', rc=1, no PNG. Note: png_out_reserve needs the path for its message, so order in export_one is image_bind, make_path, reserve, build_lut (reserve before build_lut and allocation, but after make_path, to keep the message text). Object loop stop is in main export_all via new accessor png_out_refused(); cicon entry loop already breaks on first -1. check.sh: 20 passed, 0 failed."
     }
   ]
 }

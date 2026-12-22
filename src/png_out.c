@@ -191,3 +191,13 @@ int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsig
     drop_partial(path);
     return -1;
 }
+
+unsigned long png_out_written(void)
+{
+    return png_written;
+}
+
+int png_out_refused(void)
+{
+    return refused;
+}

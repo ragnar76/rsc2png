@@ -480,5 +480,11 @@
     "at": "2026-12-22T10:55:57Z",
     "kind": "note",
     "text": "Architect (commit 1f9e6a7): P-0014 (F3: second and later colour-icon chain entry with the same plane count as an EARLIER VALID entry = entry-level defect: message, no PNG, exit non-zero, names unchanged) filed, owner to apply. Tickets: T-0032 implementer (F1: main counts written PNGs via accessor on png_written; no defect + 0 PNGs -> message 'rsc2png: <file>: no PNG written, nothing exportable' + non-zero exit; L1: stop loop after sticky refusal, png_out_reserve before build_lut), audit+security, can start now; T-0033 implementer (F3 duplicate plane count check, 8 flags per object, message text fixed), needs P-0014 applied and T-0032 closed; T-0034 tester (F1/F3 cases, tighten over-8-planes message check, limit message flood case, mutants) needs T-0032 and T-0033 closed. I started T-0014 first (not T-0015 as the owner said) because T-0015 builds on T-0014's independent counter (tests/count_objects.py); T-0014 tester build running (agent ae5fdd62). Order next: T-0014 verdict -> audit -> close; T-0015; T-0032 (implementer, parallel-safe with tester tickets only if it touches src/ only)."
+  },
+  {
+    "id": "D-0080",
+    "at": "2026-12-22T11:22:57Z",
+    "kind": "note",
+    "text": "T-0014 closed (receipt 1840773), T-0015 closed (receipt 35f3f18/543cd4a). realfiles green on all 34 files (oracle count_png independent; sum 3017; largest icons/big 780 < PNG_LIMIT 10000); new stages realmut (768 runs, 0 failures) and realself. Follow-ups noted for a small tester ticket (bundle with T-0034): realmut count difference on countable mutated file with exit 0 only INFO; realself prints skipped but exits 0 without rsrc/sanitizer binary (should be SKIPPED/77). Open owner items: apply P-0014 (spec apply + commit SPEC.md) before T-0033; owner has not yet said yes to T-0032 (implementer: F1 no-PNG-written message + L1 loop stop); push pending (last push c44d9c4). Remaining open tickets: T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024, T-0028, T-0030, T-0031, T-0032, T-0033, T-0034. T-0016 (frozen reference PNGs) needs owner decision on the pixel-to-pen mapping with a real 8-plane file first."
   }
 ]

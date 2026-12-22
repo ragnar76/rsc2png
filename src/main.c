@@ -17,6 +17,7 @@
 #include "icon.h"
 #include "image.h"
 #include "palette.h"
+#include "png_out.h"
 #include "rsc.h"
 
 #define RSC2PNG_VERSION "0.1.0"
@@ -291,7 +292,7 @@ static int export_all(const struct rsc *r, const struct options *opt)
     int rc = 0;
 
     cicon_table_open(r, &t);
-    for (i = 0; i < r->nitems; i++)
+    for (i = 0; i < r->nitems && !png_out_refused(); i++)
         if (export_item(r, &t, &r->items[i], opt) != 0)
             rc = 1;
     cicon_table_close(&t);
@@ -315,6 +316,10 @@ static int run_export(const struct options *opt)
         rc = list_objects(&r);
     else
         rc = export_all(&r, opt) | freeimage_export_all(&r, opt->input, opt->outdir);
+    if (!opt->list_only && rc == 0 && png_out_written() == 0) {
+        fprintf(stderr, "rsc2png: '%s': no PNG written, nothing exportable\n", opt->input);
+        rc = 1;
+    }
     rsc_close(&r);
     return rc;
 }

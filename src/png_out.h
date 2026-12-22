@@ -52,4 +52,10 @@ int png_out_reserve(const char *path, unsigned w, unsigned h);
  * returned. */
 int png_out_write(const char *path, const unsigned char *rgba, unsigned w, unsigned h);
 
+/* Number of PNG files written successfully so far in this run. */
+unsigned long png_out_written(void);
+
+/* 1 once a limit refused an output (sticky), else 0. */
+int png_out_refused(void);
+
 #endif

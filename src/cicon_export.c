@@ -2,7 +2,7 @@
  * cicon_export.c - colour icon (G_CICON, 1 to 8 planes) to RGBA PNG. Uses only the extents
  * of cicon_parse; every byte read lies inside the extent (checked against the file size).
  * Pixel-to-pen mapping and plane layout are provisional, see cicon_pen.h.
- * Every PNG goes through png_out_reserve (before allocation) and png_out_write.
+ * Every PNG goes through png_out_reserve (before palette work and allocation) and png_out_write.
  * License: GPL-3.0-or-later.
  */
 #include <stdio.h>
@@ -106,14 +106,12 @@ static int image_bind(const struct ctx *x, const struct cicon *c, unsigned plane
     return 0;
 }
 
-/* Reserve, decode and write one PNG. */
+/* Decode and write one PNG; the budget was reserved by the caller. */
 static int write_image(const struct ctx *x, const struct image *im, const char *path)
 {
     unsigned char *rgba;
     int rc;
 
-    if (png_out_reserve(path, im->w, im->h) != 0)
-        return -1;
     /* w, h <= 2048 (parser), so w * h * 4 <= 16 MiB */
     rgba = malloc((size_t)im->w * im->h * 4u);
     if (rgba == NULL) {
@@ -151,10 +149,12 @@ static int export_one(const struct ctx *x, const struct cicon *c, const struct c
 
     if (image_bind(x, c, e->planes, d_off, d_len, m_off, m_len, &im) != 0)
         return fail(x, no, "image data lies outside the file");
-    if (build_lut(&im, x->pal) != 0)
-        return fail(x, no, "no palette colour for a pixel value");
     if (make_path(x, e->planes, sel, path, sizeof path) != 0)
         return -1;
+    if (png_out_reserve(path, im.w, im.h) != 0) /* first refusal: caller stops */
+        return -1;
+    if (build_lut(&im, x->pal) != 0)
+        return fail(x, no, "no palette colour for a pixel value");
     return write_image(x, &im, path);
 }
 
