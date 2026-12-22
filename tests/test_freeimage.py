@@ -164,6 +164,26 @@ def suite(binary):
         check(name("AC-4 bad pointer in the middle (%s): k=1 skipped, k=0 and k=2 exported, exit 1, message" % label),
               ok, "" if r is None else "exit %d %s %r" % (r.returncode, sorted(p), r.stderr[:80]))
 
+    # T-0023: a pointer into the 36-byte RSHDR whose 14 bytes read as a valid BITBLK must be rejected.
+    # Byte layout of a BITBLK: pdata u32, wb u16, hl u16, x, y, color u16 (14 bytes, big-endian).
+    # RSHDR words (u16): w0 vrsn, w1 object, w2 tedinfo, w3 iconblk, w4 bitblk, w5 frstr, w6 string, ...
+    # Pointer 0: pdata = w0:w1 = 0:36 (inside the file), wb = w2 = 2, hl = w3 = 1, i.e. a 16x1 image.
+    # In a file with no objects, no TEDINFO and no ICONBLK, w1..w3 are 0 and free to set; the counts stay 0.
+    # (Offsets above 0 are not usable: w4..w9 and the counts are needed as real values, and the 14 bytes
+    # would then give wb*hl far beyond the file or a pdata beyond it.)
+    blob, exp = g.build([], [(A, 16), (B, 32), (C, 16)])
+    d = bytearray(blob)
+    struct.pack_into(">HHH", d, 2, 36, 2, 1)  # w1 object = 36, w2 tedinfo = 2, w3 iconblk = 1
+    d = set_entry(bytes(d), 1, 0)
+    pdata, wb_, hl_ = struct.unpack_from(">IHH", d, 0)
+    check(name("T-0023 generator: the 14 bytes at offset 0 decode as a valid BITBLK (pdata 36, wb 2, hl 1)"),
+          (pdata, wb_, hl_) == (36, 2, 1) and pdata + wb_ * hl_ <= len(d) and get_entry(d, 1) == 0)
+    r, p = run(binary, d)
+    check(name("T-0023 pointer 0 reads as valid BITBLK: k=1 rejected (no PNG, message, exit 1), k=0 and k=2 exported"),
+          clean(r) and r.returncode == 1 and bool(r.stderr) and sorted(p) == ["t_0_freeimage.png", "t_2_freeimage.png"]
+          and same(p, "t_0_freeimage.png", exp[0]) and same(p, "t_2_freeimage.png", exp[2]),
+          "" if r is None else "exit %d %s %r" % (r.returncode, sorted(p), r.stderr[:80]))
+
     # AC-4 bad BITBLK fields of free image 1
     bbtab = hdrword(blob, 4)
     for label, off, val, size in (("wb 0", 4, 0, "H"), ("height 0", 6, 0, "H"), ("wb 257 (2056 px)", 4, 258, "H"),

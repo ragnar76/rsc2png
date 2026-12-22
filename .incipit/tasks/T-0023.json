@@ -1,7 +1,7 @@
 {
   "id": "T-0023",
   "title": "Test gap: BITBLK crafted inside the 36-byte header must be rejected in free-image export",
-  "status": "open",
+  "status": "implemented",
   "priority": "P3",
   "role": "tester",
   "scope": "In: a case in tests/test_freeimage.py (generator in tests/ as needed): a free-image table entry whose pointer is below 36 (inside RSHDR) and whose 14 header bytes there read as a valid BITBLK (wb, hl nonzero, pdata inside the file), killing the survived mutant 'drop off < RSC_HDR_SIZE' (freeimage.c:54, T-0013 audit). Out: src/, SPEC.md, T-0020 policy tests.",
@@ -14,12 +14,22 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-21T23:49:49Z",
+  "updated": "2026-12-22T21:43:35Z",
   "history": [
     {
       "at": "2026-12-21T23:49:49Z",
       "role": "architect",
       "action": "created"
+    },
+    {
+      "at": "2026-12-22T21:42:37Z",
+      "role": "tester",
+      "action": "status:in_progress"
+    },
+    {
+      "at": "2026-12-22T21:43:35Z",
+      "role": "tester",
+      "action": "status:implemented"
     }
   ]
 }
