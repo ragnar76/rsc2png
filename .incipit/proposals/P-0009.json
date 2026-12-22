@@ -1,6 +1,6 @@
 {
   "id": "P-0009",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-22T00:31:41Z",
   "reason": "Owner decision D-0051 (palette option). APPLY ORDER: apply P-0008 first, then this proposal; the edits below touch only passages that P-0008 does not change, so both apply in either order, but the tickets assume P-0008 (8 planes maximum) is in. Sections touched: 3 (new row AC-9), 5 (Command line; new bullet 'Palette for colour icons' before the licence bullet), 10 (Palette row), 11 (two open points). Decided by the owner: option '--pal <name>' / '-p <name>', values exactly 'gem' (Atari TOS palette) and 'nvdi' (NVDI palette), no file path, default 'gem', both palettes embedded, output names not extended, unknown/missing value is an argument error. My choices, to be confirmed by the owner: (a) option given more than once: the last one wins (simplest; an error would also be possible); (b) option on a file without 8-plane colour icons: accepted and ignored, no message. OPEN, flagged in the text: which plane counts are affected (8 planes only, or also 1 to 7) is 'to be fixed from the researcher's result': docs/research/palettes-8plane.md is not yet complete (its tables are not marked confirmed; the owner's dump docs/research/palettes-8plane-dump.txt is not yet analysed in it), so no palette value or entry-by-entry difference is stated here. The owner's assumption on the origin and licence of both palettes is recorded as unverified in section 11.",
   "edits": [
@@ -24,5 +24,6 @@
       "old": "- Mono icon: data bits set where the mask is 0.",
       "new": "- Palette option (section 5): owner's assumption, unverified: both palettes come from files that FreeMiNT/XaAES also ship; their origin and licence are not determined (the files carry no text), and the product licence stays GPL-3.0-or-later. Owner to confirm, or to supply sources, before the tables are released in a public version.\n- Palette option (section 5): the affected plane counts (8 only, or also 1 to 7), the option given twice (last one wins, chosen by the architect) and the option on files without colour icons (ignored, no message) are to be confirmed by the owner.\n- Mono icon: data bits set where the mask is 0."
     }
-  ]
+  ],
+  "decided": "2026-12-22T00:38:38Z"
 }

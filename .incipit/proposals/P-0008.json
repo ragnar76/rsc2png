@@ -1,6 +1,6 @@
 {
   "id": "P-0008",
-  "status": "pending",
+  "status": "applied",
   "created": "2026-12-22T00:11:18Z",
   "reason": "Owner decisions (decision log): (1) 16/24/32-bit colour icons dropped, at most 8 planes; 9-15 planes stay message plus non-zero exit; (2) total pixel cap MAX_PIXELS per run set from the largest real file (388 icons) with headroom of 512 icons, checked before allocation (also answers security T-0022 N1/D1); (3) Atari/mintlib sentence on symlinks; (4) PNG_LIMIT build-time override for tests only, PNG_LIMIT and MAX_PIXELS no longer recommendations; (5) exactly PNG_LIMIT files is not a limit hit. The 8-plane palette is deliberately left open. The numeric MAX_PIXELS value 8388608 (2^23) is the architect's derivation (512 icons of up to 128x128, at least two full 2048x2048 images) and is to be confirmed by the owner when applying.",
   "edits": [
@@ -40,5 +40,6 @@
       "old": "PNG_LIMIT = 100000 and FREEIMAGE_MAX = 4096 are recommendations; dedup by BITBLK content",
       "new": "PNG_LIMIT = 100000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5); dedup by BITBLK content"
     }
-  ]
+  ],
+  "decided": "2026-12-22T00:38:34Z"
 }
