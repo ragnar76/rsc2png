@@ -14,7 +14,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T23:49:49Z",
-  "updated": "2026-12-22T00:58:06Z",
+  "updated": "2026-12-22T01:07:41Z",
   "amendments": [
     {
       "n": 1,
@@ -39,6 +39,12 @@
       "at": "2026-12-22T00:58:06Z",
       "kind": "clarification",
       "text": "A4: after P-0011 is applied the released PNG_LIMIT is 10000 (was 100000), set by the implementer ticket that changes the default in src/png_out.h. Cases use a lowered -DPNG_LIMIT=N as before; add one check that the default build (no override) stops at exactly 10000 PNGs with one message and non-zero exit, e.g. a hand-built file of 10001 tiny G_IMAGE objects (well under MAX_PIXELS), and exits 0 with exactly 10000. No test currently hard-codes 100000 as the limit (tests/test_png_out.py lines 166-167 use a 100000-char stem, unrelated)."
+    },
+    {
+      "n": 5,
+      "at": "2026-12-22T01:07:41Z",
+      "kind": "clarification",
+      "text": "A5 (generator for the PNG_LIMIT default boundary check of A4): tests/rscgen_objs.py cannot build the 10000/10001-object files because it is limited by the 16-bit header offsets. The tester of this ticket writes and commits its own generator under tests/ (a new script or an extension of an existing tests/ generator); it must not depend on the T-0029 tester's scratchpad script (/tmp/claude-1000/s/497726443441/scratchpad/w/gen2.py), which is not in the repository and may vanish. Derive it from docs/research/core-format.md: the header holds 16-bit offsets and 16-bit counts (nobs fits, 10001 < 65536), but ob_spec, bi_pdata and the trindex entries are 32-bit. The tester must verify, from the format and the product's reader, how an object table that extends past 64 KB is addressed: the table start (rsh_object) is a 16-bit offset and must lie below 64 KB, while the table's end (10001 x 24 bytes = about 240 KB) may lie beyond; the later sections whose header offsets are 16-bit (bitblk, imdata, frimg, string and so on) must be placed below 64 KB, ahead of the long object table, if the file is to be a valid file. If a section cannot be addressed by a 16-bit offset (e.g. rsh_rssize, or any section that must follow the table), the tester says so in the evidence, builds the file the way the product reads it (as the T-0029 tester did: all objects share ONE BITBLK, object table extending past 64 KB), and names in the evidence which header rules the file bends (for example rsh_rssize truncated or inconsistent with the file size, sections out of the usual order). The boundary checks: 10000 objects gives exit 0, exactly 10000 PNGs, no message; 10001 objects gives non-zero exit, exactly 10000 PNGs, one message naming the limit. They run against the default build (no -DPNG_LIMIT) and, with the same generator, against a build with -DPNG_LIMIT=N for small N (N-1/N/N+1 objects). The count oracle for such a file is the generator's own object count, not any count taken from the product; PNGs are counted and their content compared as in criterion 4."
     }
   ],
   "history": [
@@ -64,6 +70,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A4 clarification"
+    },
+    {
+      "at": "2026-12-22T01:07:41Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A5 clarification"
     }
   ]
 }
