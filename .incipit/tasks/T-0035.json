@@ -18,7 +18,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T12:29:31Z",
-  "updated": "2026-12-22T12:48:35Z",
+  "updated": "2026-12-22T12:49:48Z",
   "history": [
     {
       "at": "2026-12-22T12:29:31Z",
@@ -48,6 +48,14 @@
       "detail": "Doc fact-checked against src/, SPEC 5/11 and product runs; no WRONG statement; audit pending.",
       "evidence": ".incipit/evidence/T-0035-test.md",
       "sha256": "b0c450463bb795964f795bdff797b1b68d347dc2d5becdb03674dad5a623bbd0"
+    },
+    {
+      "at": "2026-12-22T12:49:48Z",
+      "role": "auditor",
+      "action": "audit:PASS",
+      "detail": "Doc matches SPEC/src; notes: palette-label flag, transparent value spec gap, F1/no-exportable wording",
+      "evidence": ".incipit/evidence/T-0035-audit.md",
+      "sha256": "6c4a1682b6ee10d299f3b73b369fef67868121551515e886443d7defe715accc"
     }
   ]
 }
