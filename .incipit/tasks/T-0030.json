@@ -1,7 +1,7 @@
 {
   "id": "T-0030",
   "title": "Permanent palette test: embedded tables against the dump, structure rules, lookup contract, mutant proof",
-  "status": "accepted",
+  "status": "closed",
   "priority": "P2",
   "role": "tester",
   "scope": "In: a test tests/test_palette.py with a small C driver (compiled in the test like tests/png_out_driver.c is in tests/test_png_out.py) over src/palette.c, and a stage palette in scripts/check.sh. Out: colour generators (T-0009), option tests (T-0028), any change to src/; uses no pal/*.pal and no rsrc/, only docs/research/palettes-8plane-dump.txt, so it works from a clean checkout.",
@@ -18,7 +18,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T01:17:45Z",
-  "updated": "2026-12-22T17:05:15Z",
+  "updated": "2026-12-22T17:05:18Z",
+  "receipt": {
+    "closed_at": "2026-12-22T17:05:18Z",
+    "commit": "6dff77b9c6abdf7d02b33a5227233d9c9385a853",
+    "tree_clean": "yes",
+    "ticket_sha256": "5f669c3095ba2f46de0c03b42ff16b4124e14bf267fea3dad7b9baba7b2c4a71",
+    "verdict_at": "2026-12-22T17:04:17Z",
+    "verdict_evidence": ".incipit/evidence/T-0030-test.md",
+    "verdict_sha256": "3d97cd7396dd317ddece82d9a3862a0ecc6336589ea7fa82ecc147fa17723291",
+    "audit_at": "2026-12-22T17:04:56Z",
+    "audit_evidence": ".incipit/evidence/T-0030-audit.md",
+    "audit_sha256": "b8cb81113f3a40880468e78f971f6f7015c7782d201e53adb6565da4390a3641"
+  },
   "history": [
     {
       "at": "2026-12-22T01:17:45Z",
@@ -56,6 +68,11 @@
       "role": "tester",
       "action": "comment",
       "detail": "Auditor note: AC-4 wording lists pal ids 0 and 1 as refused, but src/palette.h defines them as valid (gem, nvdi); the test follows palette.h. Ticket wording should read ids 2, -1, 0x7FFFFFFF refused."
+    },
+    {
+      "at": "2026-12-22T17:05:18Z",
+      "role": "tester",
+      "action": "closed"
     }
   ]
 }
