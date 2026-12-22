@@ -14,6 +14,7 @@
 #include "freeimage.h"
 #include "icon.h"
 #include "image.h"
+#include "palette.h"
 #include "rsc.h"
 
 #define RSC2PNG_VERSION "0.1.0"
@@ -21,11 +22,12 @@
 
 static void usage(FILE *out)
 {
-    fputs("Usage: rsc2png [-o OUTPUT_DIR] file.rsc\n"
+    fputs("Usage: rsc2png [-o OUTPUT_DIR] [-p|--pal NAME] file.rsc\n"
           "Export every image and icon of an Atari GEM .rsc file to PNG files.\n"
           "\n"
           "  -o OUTPUT_DIR  write the PNG files to OUTPUT_DIR (created if missing);\n"
           "                 default is the current directory\n"
+          "  -p, --pal NAME palette for colour icons: gem (Atari TOS, default) or nvdi\n"
           "  -h, --help     show this help and exit\n"
           "      --version  show the version and exit\n",
           out);
@@ -71,6 +73,7 @@ static int make_dirs(const char *path)
 struct options {
     const char *outdir;
     const char *input;
+    enum pal_id pal;
     int list_only; /* hidden: print the object list instead of exporting */
 };
 
@@ -94,6 +97,25 @@ static int take_outdir(int argc, char **argv, int *idx, struct options *opt)
         return -1;
     *idx += 1;
     opt->outdir = argv[*idx];
+    return 0;
+}
+
+/* Take the value of -p / --pal (a separate argument, exact names only).
+ * Returns 0 on success, -1 if it is missing or unknown. */
+static int take_pal(int argc, char **argv, int *idx, struct options *opt)
+{
+    const char *v;
+
+    if (*idx + 1 >= argc)
+        return -1;
+    v = argv[*idx + 1];
+    if (strcmp(v, "gem") == 0)
+        opt->pal = PAL_GEM;
+    else if (strcmp(v, "nvdi") == 0)
+        opt->pal = PAL_NVDI;
+    else
+        return -1;
+    *idx += 1;
     return 0;
 }
 
@@ -128,6 +150,11 @@ static int parse_option(int argc, char **argv, int *idx, struct options *opt)
 
     if (done)
         return rc;
+    if (strcmp(a, "-p") == 0 || strcmp(a, "--pal") == 0) {
+        if (take_pal(argc, argv, idx, opt) != 0)
+            return fail_usage("option needs the value gem or nvdi:", a);
+        return -1;
+    }
     if (strncmp(a, "-o", 2) != 0)
         return fail_usage("unknown option", a);
     if (take_outdir(argc, argv, idx, opt) != 0)
@@ -258,6 +285,7 @@ int main(int argc, char **argv)
 
     opt.outdir = NULL;
     opt.input = NULL;
+    opt.pal = PAL_GEM;
     opt.list_only = 0;
     rc = parse_args(argc, argv, &opt);
     if (rc >= 0)

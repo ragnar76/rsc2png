@@ -1,0 +1,20 @@
+{
+  "id": "P-0011",
+  "status": "pending",
+  "created": "2026-12-22T00:57:59Z",
+  "reason": "Owner decision (decision log, 'yes, architect to propose lowering PNG_LIMIT from 100000 to 10000', security finding D1 of T-0025): PNG_LIMIT 100000 plus MAX_PIXELS 8388608 still allows about 69,600 1x1-pixel objects (up to ~280 MB, 69,600 inodes) from a hostile file. Real-file basis: largest real file 388 icons (T-0006/T-0007 evidence); colour icon files in rsrc/ not yet counted (colortos/icons.rsc has 71 CICONBLKs per docs/research/colour-icons.md), so the value is recorded as open for recheck by T-0015.",
+  "edits": [
+    {
+      "old": "at most PNG_LIMIT = 100000 PNG files, and at most MAX_PIXELS",
+      "new": "at most PNG_LIMIT = 10000 PNG files, and at most MAX_PIXELS"
+    },
+    {
+      "old": "the released values are 100000 and 8388608.",
+      "new": "the released values are 10000 and 8388608. PNG_LIMIT is 10000 (was 100000) because the many-small-objects case of a hostile file (about 69,600 1x1-pixel objects fit under 100000 files and MAX_PIXELS, about 280 MB and as many inodes) is not bounded well by the pixel cap; the largest real file has 388 icons, and a colour icon file with chain entries (1 to 8 planes, up to about 4 depths) and _sel images gives at most about 8 PNGs per icon, so a 388-icon colour file would give about 3100 PNGs: 10000 is about three times that. Colour icon files in rsrc/ have not yet been counted (open point, section 11)."
+    },
+    {
+      "old": "PNG_LIMIT = 100000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5); dedup by BITBLK content instead of start offset is not adopted; accepting an odd bi_wb is not yet decided. Owner to confirm.",
+      "new": "PNG_LIMIT = 10000, MAX_PIXELS = 8388608 and FREEIMAGE_MAX = 4096 are decided (section 5); dedup by BITBLK content instead of start offset is not adopted; accepting an odd bi_wb is not yet decided. Owner to confirm.\n- PNG_LIMIT = 10000 against real colour icon files (section 5): the PNG count (normal, _sel and every chain entry) of each colour icon file in rsrc/ has not been counted yet. The tester of T-0015 counts them; if any real file would exceed 10000 PNGs, PNG_LIMIT must be raised again by a new owner decision."
+    }
+  ]
+}
