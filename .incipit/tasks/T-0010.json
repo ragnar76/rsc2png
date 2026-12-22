@@ -1,7 +1,7 @@
 {
   "id": "T-0010",
   "title": "CICONBLK / CICON parsing with bounds checks and cycle-safe chain",
-  "status": "open",
+  "status": "in_progress",
   "priority": "P2",
   "role": "implementer",
   "scope": "In: src/cicon.c/.h parsing of the variable-size CICONBLK (ICONBLK + extension) and its chain of CICON entries (planes, colour data, mask, selected data/mask), every offset and size bounds-checked, chain walk bounded by entry count and visited-offset check, 9-15 planes rejected. Out: pixel decoding and PNG output. Builds on docs/research/colour-icons.md (to be written by the researcher before this ticket starts), T-0004.",
@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T00:11:46Z",
+  "updated": "2026-12-22T01:32:52Z",
   "amendments": [
     {
       "n": 1,
@@ -79,6 +79,11 @@
       "role": "architect",
       "action": "amended",
       "detail": "A5 clarification"
+    },
+    {
+      "at": "2026-12-22T01:32:52Z",
+      "role": "implementer",
+      "action": "status:in_progress"
     }
   ]
 }

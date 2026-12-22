@@ -11,6 +11,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include "cicon.h"
 #include "freeimage.h"
 #include "icon.h"
 #include "image.h"
@@ -223,14 +224,49 @@ static int prepare_outdir(const char *outdir)
     return 0;
 }
 
-/* Hidden test option --list-objects: print the object list. */
-static void list_objects(const struct rsc *r)
+/* Hidden test option --list-objects: one line per colour icon entry, in chain order. */
+static int list_cicon(const struct rsc *r, const struct cicon_table *t, const struct rsc_item *it)
 {
-    size_t i;
+    struct cicon c;
+    size_t k;
 
+    if (cicon_parse(r, t, it, &c) != 0)
+        return 1;
+    printf("  cicon %ux%u entries %lu\n", c.w, c.h, (unsigned long)c.n);
+    for (k = 0; k < c.n; k++) {
+        const struct cicon_entry *e = &c.entries[k];
+
+        printf("  entry %lu planes %u %s data %lu+%lu mask %lu+%lu", (unsigned long)k + 1,
+               e->planes, e->valid ? "ok" : "defect", e->data_off, e->data_len, e->mask_off,
+               e->mask_len);
+        if (e->has_sel)
+            printf(" sel data %lu+%lu mask %lu+%lu\n", e->sel_data_off, e->sel_data_len,
+                   e->sel_mask_off, e->sel_mask_len);
+        else
+            printf(" sel none\n");
+    }
+    k = c.defects;
+    cicon_free(&c);
+    return k != 0;
+}
+
+/* Hidden test option --list-objects: print the object list. Returns 1 if a colour
+ * icon had a defect. */
+static int list_objects(const struct rsc *r)
+{
+    struct cicon_table t;
+    size_t i;
+    int rc = 0;
+
+    cicon_table_open(r, &t);
     printf("objects: %lu\n", (unsigned long)r->nitems);
-    for (i = 0; i < r->nitems; i++)
+    for (i = 0; i < r->nitems; i++) {
         printf("%u %u\n", r->items[i].index, r->items[i].type);
+        if (r->items[i].type == RSC_G_CICON)
+            rc |= list_cicon(r, &t, &r->items[i]);
+    }
+    cicon_table_close(&t);
+    return rc;
 }
 
 /* Export one object. Types without an exporter yet are skipped with a note. */
@@ -271,7 +307,7 @@ static int run_export(const struct options *opt)
         return 1;
     }
     if (opt->list_only)
-        list_objects(&r);
+        rc = list_objects(&r);
     else
         rc = export_all(&r, opt) | freeimage_export_all(&r, opt->input, opt->outdir);
     rsc_close(&r);

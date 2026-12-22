@@ -425,5 +425,11 @@
     "at": "2026-12-22T01:32:51Z",
     "kind": "note",
     "text": "End of day state. T-0009 (tester, colour generators) is accepted (tester PASS, evidence T-0009-test.md); stages cicon/ciconsan FAIL by design until T-0010/T-0011; audit of T-0009 started (auditor). T-0010 (implementer, CICON parsing, security_required) started. Open for next session: after T-0010 implemented: tester verify, then auditor+security in parallel, then tester close; after T-0009 audit PASS: tester close T-0009. Then T-0011 (export), T-0030 (palette test, needs P-0012 applied first? no: independent), T-0028, T-0014, T-0017, T-0020, T-0023, T-0024, T-0015, T-0016, T-0018, T-0019. Owner to apply P-0012 (~/.incipit/bin/incipit spec apply P-0012, then commit SPEC.md) and push. Open owner decision from T-0009: a cyclic next_res with a consistent entry count is only 'safe' (format walks by count, no next pointer) - confirm or require an error."
+  },
+  {
+    "id": "D-0071",
+    "at": "2026-12-22T01:34:07Z",
+    "kind": "note",
+    "text": "T-0009 audit PASS (evidence T-0009-audit.md, commit c44d9c4); ticket accepted, NOT yet closed (owner called it a day). Next session: tester order close for T-0009. Auditor notes needing an architect clarification (T-0009 criterion 3 and T-0010 criterion 2: cycles are count-driven, no next pointer; A8: 1/2-plane icons cannot show the palette difference under the provisional mapping: SPEC section 5 says 1-4 planes 'can differ', true only for 3 and 4 planes; over-8 message regex loose until T-0011 sets the message text; sel_mask encoding assumption). T-0010 implementer still running at time of note."
   }
 ]
