@@ -40,6 +40,9 @@ stage freeimage "$b" python3 -I tests/test_freeimage.py
 stage broken "$b" python3 -I tests/test_broken.py
 stage brokensan "$b" python3 -I tests/test_broken.py --san
 stage brokenself 1 python3 -I tests/test_broken.py --selftest
+stage cicon "$b" python3 -I tests/test_cicon.py
+stage ciconsan "$b" python3 -I tests/test_cicon.py --san
+stage ciconself 1 python3 -I tests/test_cicon.py --selftest
 stage realfiles "$b" python3 -I tests/check_real.py
 printf 'summary: %d passed, %d skipped, %d failed\n' "$npass" "$nskip" "$nfail"
 exit $bad

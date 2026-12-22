@@ -413,5 +413,11 @@
     "at": "2026-12-22T01:17:28Z",
     "kind": "decision",
     "text": "Owner: yes, architect to create a tester ticket for a permanent palette test and file ONE spec proposal with: rounding rule (round-half-up of v*255/1000, 9 tie values gem raw 500 = 128 as in the dump); arguments processed left to right (first --help/--version/argument error ends parsing); only '-p NAME' / '--pal NAME' accepted (not '--pal=NAME', '-pNAME')."
+  },
+  {
+    "id": "D-0069",
+    "at": "2026-12-22T01:17:51Z",
+    "kind": "note",
+    "text": "Architect filed P-0012 (commit e92fa9a): 3 edits in SPEC section 5 (rounding rule round-half-up with 9 tie values = 128; left-to-right argument processing; -p NAME / --pal NAME as separate arguments only) and created T-0030 (tester, P2, audit; permanent palette test + check.sh stage 'palette', mutant proof, clean checkout). Owner to apply P-0012. T-0009 (colour generators) still with tester."
   }
 ]
