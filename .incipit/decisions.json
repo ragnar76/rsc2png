@@ -486,5 +486,11 @@
     "at": "2026-12-22T11:22:57Z",
     "kind": "note",
     "text": "T-0014 closed (receipt 1840773), T-0015 closed (receipt 35f3f18/543cd4a). realfiles green on all 34 files (oracle count_png independent; sum 3017; largest icons/big 780 < PNG_LIMIT 10000); new stages realmut (768 runs, 0 failures) and realself. Follow-ups noted for a small tester ticket (bundle with T-0034): realmut count difference on countable mutated file with exit 0 only INFO; realself prints skipped but exits 0 without rsrc/sanitizer binary (should be SKIPPED/77). Open owner items: apply P-0014 (spec apply + commit SPEC.md) before T-0033; owner has not yet said yes to T-0032 (implementer: F1 no-PNG-written message + L1 loop stop); push pending (last push c44d9c4). Remaining open tickets: T-0016, T-0017, T-0018, T-0019, T-0020, T-0023, T-0024, T-0028, T-0030, T-0031, T-0032, T-0033, T-0034. T-0016 (frozen reference PNGs) needs owner decision on the pixel-to-pen mapping with a real 8-plane file first."
+  },
+  {
+    "id": "D-0081",
+    "at": "2026-12-22T12:28:22Z",
+    "kind": "note",
+    "text": "T-0031 closed (beede5a), T-0032 closed (c846128), T-0033 closed (57b78f5). F1 (no PNG written -> message + exit 1), L1 (loop stop after sticky refusal) and F3 (repeated plane count = entry-level defect) are implemented and verified. Pushed up to 57d0037. Open owner questions: (1) architect to reword T-0033 criterion 2 / T-0032 criterion 4 wording and ticket a colour-icon export user doc? (2) next tester ticket: proposal T-0034 (F1/F3 permanent cases; must include [17 planes,1] and [33 planes,1,1]) then T-0030, T-0028, T-0020, T-0023, T-0024, T-0017. T-0016 waits for the pixel-to-pen mapping decision on a real 8-plane file. Follow-ups bundle for T-0034: realmut count mismatch as failure, realself partial skip as SKIPPED."
   }
 ]

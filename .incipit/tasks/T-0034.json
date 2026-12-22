@@ -16,13 +16,19 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T10:55:36Z",
-  "updated": "2026-12-22T11:04:44Z",
+  "updated": "2026-12-22T12:29:31Z",
   "amendments": [
     {
       "n": 1,
       "at": "2026-12-22T11:04:44Z",
       "kind": "clarification",
       "text": "A1 (after the T-0014 audit): once P-0014 is applied, count_png in tests/count_objects.py must subtract duplicate-depth entries and their selected images (as the product does after T-0033); its selftest case 'duplicate depth reported, not subtracted' (expected total 4) must change accordingly to the subtracting count, and the tests of this ticket keep the oracle independent: expected PNG sets come from the generator layout (and may be cross-checked with count_png), never from product output. Files with object-level faults are handled separately: count_png raises CountError on them, so such cases here take their expectation from the generator, not from count_png; and in check_real (T-0015) a CountError on a mutated file means 'no expectation', only the robustness rule applies."
+    },
+    {
+      "n": 2,
+      "at": "2026-12-22T12:29:31Z",
+      "kind": "clarification",
+      "text": "A2 (wording corrections after the closing of T-0032 and T-0033, owner confirmed; the closed tickets cannot be amended, this text is the reading to test against): (a) T-0033 criterion 2, 'content of its PNG equals the single-entry case', is imprecise because the generator sizes a chain by its deepest entry. Correct reading: the PNG of the first entry with a given plane count equals the PNG of the same chain without the repeated entries, e.g. chain [4,8,4,8] gives for entries 1 and 2 the same PNGs as chain [4,8], and [4,4] gives the same PNG as single(4). Criterion 2 of this ticket (pixel-exact against the generator grid) already agrees; do not compare against a single-entry file of a different chain depth. (b) T-0032 criterion 4, 'png_out_reserve of an image is called before build_lut and make_path', is imprecise. Correct reading (test and audit PASS of T-0032): png_out_reserve runs before build_lut and before any allocation or decode, and after make_path (its message needs the path); SPEC section 5 says 'before the RGBA buffer is allocated or the image is decoded'. No check of this ticket may demand reserve-before-make_path. Neither this ticket nor T-0024 demands the old literal wording. For further case ideas see the tester comment of 2026-12-22T12:28:12Z on T-0033 (cases incl. [17 planes,1] and [33 planes,1,1], which alone catch the 'invalid entries also set the bit' mutant) and the comment of 2026-12-22T11:47:48Z on T-0032 (stop.rsc case with -DPNG_LIMIT=1)."
     }
   ],
   "history": [
@@ -36,6 +42,12 @@
       "role": "architect",
       "action": "amended",
       "detail": "A1 clarification"
+    },
+    {
+      "at": "2026-12-22T12:29:31Z",
+      "role": "architect",
+      "action": "amended",
+      "detail": "A2 clarification"
     }
   ]
 }
