@@ -17,7 +17,7 @@
   "audit_required": true,
   "security_required": true,
   "created": "2026-12-22T10:55:19Z",
-  "updated": "2026-12-22T11:47:11Z",
+  "updated": "2026-12-22T11:47:48Z",
   "history": [
     {
       "at": "2026-12-22T10:55:19Z",
@@ -63,6 +63,12 @@
       "detail": "Conforms to SPEC s5; order deviation meets intent; later-defect silence follows 'skips all remaining objects'",
       "evidence": ".incipit/evidence/T-0032-audit.md",
       "sha256": "69af9ec9c2ef13efe2e80d2f5962f485e2e9b87d17261e4273f52989da5e62a3"
+    },
+    {
+      "at": "2026-12-22T11:47:48Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Audit/security notes: (1) architect should reword criterion 4 to 'png_out_reserve before build_lut and allocation' (reserve runs after make_path, its message needs the path); no FAIL. (2) After a limit refusal later object defects are no longer reported; audit reads SPEC.md l.56 'skips all remaining objects' as conforming, no owner question. (3) png_out_refused() added beyond ticket wording (object loop is in main export_all): accepted scope extension; one input file per run, so counter and flag are per run. (4) Open for T-0034: permanent test for stop-after-refusal with stop.rsc [chain 4 plane, defective 9-plane CICON, mono icon] with PNG_LIMIT=1 build (1 stderr line, exit 1, 1 PNG) plus the F1 cases from T-0032 evidence; auditor did not read whether freeimage_export_all stops on the sticky refusal (security: it does, reserve refuses silently before allocation, image.c:91). (5) Security: no high/medium findings; L2 (parser stderr flood up to 16.7M lines) unchanged and still open."
     }
   ]
 }
