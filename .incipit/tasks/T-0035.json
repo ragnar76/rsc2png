@@ -18,7 +18,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-22T12:29:31Z",
-  "updated": "2026-12-22T12:49:48Z",
+  "updated": "2026-12-22T12:50:11Z",
   "history": [
     {
       "at": "2026-12-22T12:29:31Z",
@@ -56,6 +56,12 @@
       "detail": "Doc matches SPEC/src; notes: palette-label flag, transparent value spec gap, F1/no-exportable wording",
       "evidence": ".incipit/evidence/T-0035-audit.md",
       "sha256": "6c4a1682b6ee10d299f3b73b369fef67868121551515e886443d7defe715accc"
+    },
+    {
+      "at": "2026-12-22T12:50:11Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Notes for a later doc clean-up (no ticket yet): (1) palette labels: doc marks 'labels gem/nvdi' Unconfirmed, SPEC 129 says 'labels by the owner'; reword so the labels are the owner's and only the palette-to-mapping match is open (low). (2) doc lines 111-112: file 'without any exportable object' gives 'no exportable images or icons found'; src/main.c:310-312 prints it only if the file has no items and no images at all; all-defective objects give defect messages and non-zero exit, not that text (loose wording, low). (3) implementer comment quotes wrong lines (cicon.h:294/295/296 -> constants at 13-15; png_out.h constants at lines 30 and 36); doc quotes no line numbers. (4) Spec gap for owner: transparent colour-icon pixels are (0,0,0,0) in cicon_export.c:81-84, SPEC 57 gives (255,255,255,0) for mono only; owner decision pending (spec proposal vs product change); doc reports the code behaviour."
     }
   ]
 }
