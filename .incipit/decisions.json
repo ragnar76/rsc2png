@@ -534,5 +534,11 @@
     "at": "2026-12-22T20:03:08Z",
     "kind": "question",
     "text": "T-0018 closed (receipt commit f175dec): product runs identically on Hatari/EmuTOS big-endian in 39 jobs (be-product, check.sh 35 stages, ~10m51s). Open SPEC gap for owner: colour-icon PNG names collapse on GEMDOS 8.3 (synthetic 16 PNG on Linux vs 1 on Atari; real colortos 118 vs 103); tests use shim be_open.c. Options: (1) make colour-icon names 8.3-safe via a new ticket/spec change (changes the owner-set name scheme); (2) document the limit in SPEC section 11/7 and docs/colour-icon-export.md, optionally warn (lead recommendation). Open tickets (5, all tester): T-0016, T-0019, T-0020, T-0023, T-0024."
+  },
+  {
+    "id": "D-0089",
+    "at": "2026-12-22T22:36:57Z",
+    "kind": "note",
+    "text": "Owner supplied ref/Bildschirmfoto.png: Hatari screenshot (Falcon, EmuTOS 1.4.0, VGA) of the INTERFACE icon editor with an 8-plane colour icon 'FARBICON' (floppy disk, normal and selected image) and its 256-colour palette grid at bottom left (16 columns; first row looks like VDI pens 0-15: white, black, red, green, blue, cyan, yellow, magenta, greys, dark colours; second row greys; then colour ramps). Possible use: reference for the 8-plane pen/palette mapping (T-0016 open question) and which palette (gem or nvdi) the system shows. Not yet analysed; the icon itself may be an rsrc/ file. Proposed: researcher compares the screenshot palette cells with docs/research/palettes-8plane.md."
   }
 ]
