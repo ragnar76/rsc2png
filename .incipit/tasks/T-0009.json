@@ -15,7 +15,7 @@
   ],
   "audit_required": true,
   "created": "2026-12-21T00:09:16Z",
-  "updated": "2026-12-22T01:33:50Z",
+  "updated": "2026-12-22T09:22:39Z",
   "amendments": [
     {
       "n": 1,
@@ -127,6 +127,12 @@
       "detail": "PASS; notes: criterion 3 cycle and A8 1/2-plane reinterpretations need a clarification; over-8 message regex loose",
       "evidence": ".incipit/evidence/T-0009-audit.md",
       "sha256": "bd13c47352e682ff4b16c327d73d4573cba4a62d79d7faf568aa98249eb5cd6e"
+    },
+    {
+      "at": "2026-12-22T09:22:39Z",
+      "role": "tester",
+      "action": "comment",
+      "detail": "Auditor non-blocking points: (1) cyclic chain: format has no next pointer, chain walked by count; two case kinds (count larger than file: error; consistent count: safe only); (2) A8: 1 and 2 plane icons show no palette difference under the provisional mapping (pens 0-3 equal in both palettes); (3) provisional pixel-to-pen mapping and plane layout live only in tests/cicon_map.py; (4) over-8-planes message check is loose until T-0011 fixes the message text, tighten then; (5) selected-mask encoding (sel_mask long 0, normal mask bytes in the slot) is an assumption."
     }
   ]
 }

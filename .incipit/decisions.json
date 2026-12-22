@@ -431,5 +431,11 @@
     "at": "2026-12-22T01:34:07Z",
     "kind": "note",
     "text": "T-0009 audit PASS (evidence T-0009-audit.md, commit c44d9c4); ticket accepted, NOT yet closed (owner called it a day). Next session: tester order close for T-0009. Auditor notes needing an architect clarification (T-0009 criterion 3 and T-0010 criterion 2: cycles are count-driven, no next pointer; A8: 1/2-plane icons cannot show the palette difference under the provisional mapping: SPEC section 5 says 1-4 planes 'can differ', true only for 3 and 4 planes; over-8 message regex loose until T-0011 sets the message text; sel_mask encoding assumption). T-0010 implementer still running at time of note."
+  },
+  {
+    "id": "D-0072",
+    "at": "2026-12-22T01:39:24Z",
+    "kind": "note",
+    "text": "T-0010 implemented (commit d735c22): src/cicon.c/.h parser, hidden --list-objects shows cicon entries. Implementer's own choices needing confirmation: CICON_MAX_ENTRIES 256 per CICONBLK (not in spec/research); selected-mask fallback when sel_mask long is 0 (real file colortos/icons.rsc shows same offset for normal and selected mask); mono size formula ((w+15)/16)*2*h vs research note (w/8)*h; bad table offset/rssize = object-level skip (maybe file-level). Next: tester verify T-0010 (then auditor+security in parallel, then close); T-0009 tester close. Owner stopped for the day."
   }
 ]
