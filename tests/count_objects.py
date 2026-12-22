@@ -29,8 +29,10 @@ reported as 'unexportable': width or height 0 or above 2048, data outside the fi
 entries with planes 0 or above 8 (neither normal nor _sel), free-table entries outside the
 file or beyond FREEIMAGE_MAX. Faults that make the file or a whole colour icon unreadable
 raise CountError (header or table outside the file, colour icon index or entry count
-outside the data, count above CICON_MAX_ENTRIES). 'duplicate-depth entries' (a second valid
-entry with the same plane count in one chain) are only reported, NOT subtracted.
+outside the data, count above CICON_MAX_ENTRIES). A 'duplicate-depth entry' (a second valid
+entry with the same plane count in one chain, SPEC.md section 5, P-0013/P-0014) is skipped by the
+product with a message: it is reported in 'dup_depth' and NOT counted, neither it nor its selected
+image (A1 of T-0034). An invalid entry (planes 0 or above 8) does not reserve its plane count.
 
   count_objects.py [--table] [FILE|DIR]...   table of all .rsc files (default: rsrc/)
   count_objects.py --selftest                selftest on generated files
@@ -130,11 +132,12 @@ def _chain(d, rec):
             raise CountError("colour icon chain: entry count %d is larger than the data "
                              "present" % cnt)
         if 1 <= planes <= 8 and _dim_ok(w, h):
+            if planes in seen:      # repeated plane count: entry and its _sel image skipped
+                dup += 1
+                continue
+            seen.add(planes)
             valid += 1
             sel += 1 if has_sel else 0
-            if planes in seen:
-                dup += 1
-            seen.add(planes)
         else:
             unexp += 1
     return valid, sel, unexp, dup
@@ -335,9 +338,22 @@ def _selftest_cases():
                   g.mono_icon(1), g.mono_icon(2)])
     add("two cicons, 5 entries, 3 sel, 2 icons", cm.blob, (2, 0, 5, 3, 0, 0, 0, 10))
     add("single 8 planes with sel", g.single(8).blob, (0, 0, 1, 1, 0, 0, 0, 2))
-    # second chain entry with the same plane count: reported, not subtracted
+    # second chain entry with the same plane count: reported and subtracted (A1 of T-0034)
     cm = g.build([("cicon", g.chain([(4, "distinct"), (4, None), (8, None)]))])
-    add("duplicate depth reported, not subtracted", cm.blob, (0, 0, 3, 1, 0, 0, 1, 4))
+    add("duplicate depth subtracted, reported", cm.blob, (0, 0, 2, 1, 0, 0, 1, 3))
+    cm = g.build([("cicon", g.chain([(4, None), (4, "distinct")]))])
+    add("duplicate depth with selected image: _sel subtracted too", cm.blob, (0, 0, 1, 0, 0, 0, 1, 1))
+    cm = g.build([("cicon", g.chain([(8, "distinct"), (8, "distinct"), (8, "distinct")]))])
+    add("same plane count three times: 2 duplicates", cm.blob, (0, 0, 1, 1, 0, 0, 2, 2))
+    h4 = g.chain_height([4])
+    cm = g.build([("cicon", g.CIcon(16, h4, [g.Entry(9), g.entry_n(4, 16, None, h4),
+                                              g.entry_n(4, 16, None, h4)]))])
+    add("9 planes then 4, 4: invalid does not reserve, second 4 is a duplicate", cm.blob,
+        (0, 0, 1, 0, 0, 1, 1, 1))
+    cm = g.build([("cicon", g.CIcon(16, h4, [g.Entry(17), g.entry_n(1, 16, None, h4)]))])
+    add("17 planes then 1: 17 does not reserve plane count 1", cm.blob, (0, 0, 1, 0, 0, 1, 0, 1))
+    cm = g.build([("cicon", g.chain([(4, None)])), ("cicon", g.chain([(4, None)]))])
+    add("same plane count in two objects: no duplicate", cm.blob, (0, 0, 2, 0, 0, 0, 0, 2))
     # unexportable entries: planes 0 and 9; neither normal nor _sel counted
     h4 = g.chain_height([4])
     e9 = g.Entry(9, sel_pix=True)
@@ -350,7 +366,8 @@ def _selftest_cases():
     e = [g.Entry(1, g.default_pix(1), g.make_mask(g.default_pix(1), 1), next_res=cyc),
          g.Entry(1, g.default_pix(1), g.make_mask(g.default_pix(1), 1), next_res=cyc)]
     cm = g.build([("cicon", g.CIcon(16, 4, e))])
-    add("cyclic next_res: terminates, counted by count", cm.blob, (0, 0, 2, 0, 0, 0, 1, 2))
+    add("cyclic next_res: terminates, counted by count (second entry is a duplicate)", cm.blob,
+        (0, 0, 1, 0, 0, 0, 1, 1))
     # errors
     good = g.build([("cicon", g.chain([(1, None), (4, None)]))])
     gb = good.blob

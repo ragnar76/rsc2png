@@ -217,8 +217,8 @@ def main(argv):
                     break
                 pl, m = e["planes"], e["m"]
                 if (pl < 1 or pl > 8) and MUT != "over8-exported":
-                    defect("object %d: chain entry %d has %d planes, not supported, skipped"
-                           % (idx, j, pl))
+                    defect("colour icon object %d: entry %d has %d planes (1 to 8 are supported), "
+                           "entry skipped" % (idx, j + 1, pl))
                     continue
                 if MUT == "over8-exported" and pl > 8:
                     pl = 8

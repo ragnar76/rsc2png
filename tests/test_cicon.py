@@ -77,12 +77,16 @@ SAN_TEXT = (b"Sanitizer", b"runtime error", b"==ERROR")
 PENDING_TEXTS = (b"not implemented", b"not exported yet")
 VARIANTS = [([], "gem"), (["--pal", "gem"], "gem"), (["--pal", "nvdi"], "nvdi"), (["-p", "nvdi"], "nvdi")]
 OVER8 = (9, 10, 11, 12, 13, 14, 15, 16, 24, 32)
+# fixed product text of an entry with an unsupported plane count (T-0011 follow-up F4, T-0034)
+OVER8_MSG = ("rsc2png: colour icon object %d: entry %d has %d planes (1 to 8 are supported), "
+             "entry skipped")
 
 
 class Case:
     def __init__(self, name, aspect, kind, cf, required=None, allowed=None, hint=None,
-                 blob=None, variants=None):
+                 blob=None, variants=None, lines=None):
         self.name, self.aspect, self.kind, self.cf = name, aspect, kind, cf
+        self.lines = lines                # exact stderr lines (fixed product text), or None
         self.blob = blob if blob is not None else cf.blob
         self.required = required if required is not None else {}
         self.allowed = allowed if allowed is not None else {}
@@ -126,14 +130,14 @@ def cases():
         e = g.Entry(n, sel_pix=True if n % 2 == 0 else None)
         cf = g.build([("cicon", g.CIcon(16, 4, [e]))])
         cs.append(Case("over8-%d-alone" % n, "A6 only entry with %d planes" % n, "defect", cf,
-                       hint=r"\b(1|%d)\b" % n))
+                       lines=[OVER8_MSG % (1, 1, n)]))
         e4 = g.entry_n(4, 16, "distinct", 16)
         e8 = g.entry_n(8, 16, "samemask", 16)
         en = g.Entry(n, sel_pix=True if n % 2 else None)
         cf = g.build([g.mono_icon(0), ("cicon", g.CIcon(16, 16, [e4, en, e8])), g.mono_icon(1)])
         exp = g.expected(cf, "gem")
         cs.append(Case("over8-%d-in-chain" % n, "A6 entry with %d planes between valid entries" % n,
-                       "defect", cf, required=exp, allowed=exp, hint=r"\b(2|%d|1)\b" % n))
+                       "defect", cf, required=exp, allowed=exp, lines=[OVER8_MSG % (2, 2, n)]))
     for n in (9, 16, 32):
         e4 = g.entry_n(4, 16, "distinct", 16)
         cf = g.build([g.mono_icon(0), ("cicon", g.CIcon(16, 16, [e4, g.Entry(n, cut=10)]))])
@@ -318,6 +322,8 @@ def judge(case, pal, r):
             return "FAIL", "defective file: exit %d with empty stderr" % rc
         if case.hint and not re.search(case.hint, err.decode("latin-1")):
             return "FAIL", "message does not name the entry (%s): %r" % (case.hint, err[:160])
+        if case.lines is not None and err.decode("latin-1").splitlines() != case.lines:
+            return "FAIL", "stderr is not exactly %r: %r" % (case.lines, err[:240])
     elif rc != 0 and not err.strip():
         return "FAIL", "exit %d with empty stderr" % rc
     extra = sorted(names - set(case.allowed))
